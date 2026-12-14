@@ -1,0 +1,112 @@
+{
+  "curl-assis-halteres": {
+    "bilan": "e8ef02979245879d3a073ad365b6404499fa9ac67ad831247ba774d1457b1016",
+    "squelette": "157bddc7effcbe7c12575443fc10ce168f00093e4c7f7217e829638ddce0a9e7",
+    "croquis": "c5b3004e42e93edcb355e7e89140ec5e5f1e9df7f0888da939a8f7dfcde9f3df"
+  },
+  "curl-barre": {
+    "bilan": "2e27d39eda7c81a765eeabddb9d0c8b596bf208430f72eaa5d3093b9f8136b7f",
+    "squelette": "6630048eb28616269b1b46628f7a355c24715738d172c64ef958ddb38f902875",
+    "croquis": "4e7f7847320af85acf35149903d0ac7c88504cf31f9a4f0ef687c0aa6d4643ca"
+  },
+  "curl-halteres": {
+    "bilan": "90acbae59cb09dcd5fec4c44e116013cb7fd9376a7771f2fb0eb908fa9c552b5",
+    "squelette": "c32da83b4e5dd0c91718df2659e76c3e66af4de9a34985b21f575a90f8724835",
+    "croquis": "dbb7d7d40fa7c6ef9b5c274e20fbed9337702b21b64f710302c066648d2c6823"
+  },
+  "curl-marteau": {
+    "bilan": "9b164150aa26ab3a745c026288dfb4033709aa0e96eed35274174d954a948165",
+    "squelette": "aacfaaccd02adb8ff8e5580cd99514c33119fd3d8b4fc222bb28be5da3c71aa7",
+    "croquis": "47fae4f8711f814f67e9a04e7325c528bc67186bd088828f21b2708513ae8810"
+  },
+  "developpe-couche-barre": {
+    "bilan": "ffd2745c0dfbe9942fe0d8ef0aa79287b1b474f4ca2f9148696af1315a54b1f8",
+    "squelette": "43eeb39cd0fbc76211bcd3402383cc503a7e16299d1125545edf03e16f395d67",
+    "croquis": "cb57b1def863de28b64d5118a261b53eb1413962ea24bc0543e9f38588bef67c"
+  },
+  "developpe-epaules-assis-halteres": {
+    "bilan": "a947046f1b8a820ddc56fdbbbe0cb18e3cdad4f4a967995bc7e968849335023a",
+    "squelette": "2fe9cd5a409eb89624d9186e4db9576a90863d5a22482c68412c55de4f2c1bf6",
+    "croquis": "da09ff5530faec7e6866bb9fdcaaaa5d885b18d8a05c0199607c67002b20368f"
+  },
+  "developpe-epaules-barre": {
+    "bilan": "dcb2a07fb49f8e0a03f53092f9484145cd4e88f22e317d5387e1a410edde34d5",
+    "squelette": "e14cd38f3cc0acae42f941daf043496f9785464a652197b290fd8513e31300da",
+    "croquis": "21bf32700c9372db44b9d572dab804720a790bea83a52765e04afa54c3fa8447"
+  },
+  "elevations-frontales": {
+    "bilan": "5a552d38547040b12f616c7f654bffa60a914671fffafcc98353cb392c51521b",
+    "squelette": "d37e7b609621b164f4ea51a391e415220c89a9f28049c6342aa840a787ec167c",
+    "croquis": "bfb2197009f9b2b8113931be816e78073e3864d448484c6e394dd1b02bcaa325"
+  },
+  "elevations-laterales": {
+    "bilan": "34deb29d48ebb42cd1084da301e84a86f4bda7c2f71c5c037b7bbc3f64554b11",
+    "squelette": "c932e226bc5260dfea5bfc33e874b8a62150839750ebad8129e93cc0a3496950",
+    "croquis": "17792695628b639f1f29dcdc629109943294127a878ea2ef18de2c6e980cf21f"
+  },
+  "hip-thrust-barre": {
+    "bilan": "89c8e951961f77ea616efc3f6b120ad46b3fcd7e7bca5da4215474f17cb586b4",
+    "squelette": "5c5135e2733201082a59fc54196cf6410b06575cb9d6a0e4a73279c045bdb861",
+    "croquis": "b084221fcd6be432172ae6b1695da820050f04226e0becd9ec553219514cbcb2"
+  },
+  "leg-extension": {
+    "bilan": "77ca33187609230b6aa239e7875d78976e02b490826132564f3e89bd6ada187a",
+    "squelette": "7922fa26c93799550e665dd45cf08991d236f2a26650355748a8b29ab74cb39c",
+    "croquis": "34d32458668e7e3e07fd51f6e7301a5008154a5bc5cff42176902d10a146f2f0"
+  },
+  "machine-chest-press": {
+    "bilan": "66acc52c60795adba517ddc6de6ed947ee099daa5685f4e3ec86196670e016c5",
+    "squelette": "e81ca2b17e1227d40254186a0309c92c0e4a8803fee9ef933caf6ef5ba23970d",
+    "croquis": "56a1cc892fa1ca190c96cfe537b87a369f31d5b5af37b074075d95367c55c0cc"
+  },
+  "machine-leg-press": {
+    "bilan": "88fe58db6afac8319f567ec63ebc3e786b266deb0a70d8d4a534c40df1011e88",
+    "squelette": "f72d97c0f779424553bc783a458e60f7de3ca3e42158eabbdfcf2d17d846e63c",
+    "croquis": "b4a412c8781f86f30f6310ced88639ad48ead704e3d47cb7153bd6a05009b07a"
+  },
+  "machine-seated-cable-row": {
+    "bilan": "696f677dd1cb3551dc78057e18145cd97b69d67ef15dc4d93fc346b6fd555260",
+    "squelette": "bf6280ed593b69b6f814fae3bfab60ccaa8f60496d9b0397e9c6fecc672b8903",
+    "croquis": "784e62b543efc859a046d447a250a4972774e49c77bb773b34249f080eaa7906"
+  },
+  "pompe": {
+    "bilan": "218adf30bfc510cf57921ad7c42e918de6e45250f16d2f2fb67d9a9929a85be8",
+    "squelette": "bbb5f932c4ac326d2a840e1d1ced11a50c67913f8b0af3f56eb748b4bcc84c37",
+    "croquis": "b8e090da362256b82b3331482e5b0d17f699b32f2cd5ccb679533ea98b9235a0"
+  },
+  "rowing-barre": {
+    "bilan": "f2fdf160cb09d23a81da398a521456df5b425d69a2eb41f9c16cdfc2559cc3c5",
+    "squelette": "efc459e73157172fe799a1eb06385a23b8b65f024d0c016e453e65e55be5334b",
+    "croquis": "294f46eab1a208af496631c4a7cacef8734bc52f97017c823ba83d0c028a22c6"
+  },
+  "souleve-de-terre-roumain": {
+    "bilan": "d41491fdcbc4562e26752be66e39c159bdbb35cc3da6fcb371bfd461808adbfe",
+    "squelette": "5b6e2c07df86d22ef45941fb9c6914982923793af12ed38fbfe21d4c867ef0eb",
+    "croquis": "200e1ab35858aec18cf1f11a16996b364cca6d0207cc7a9519252f26133df04a"
+  },
+  "souleve-de-terre": {
+    "bilan": "551e41f8fc69a8598d7372d620a4239aa969500464dc5c393b39177b653476eb",
+    "squelette": "d67da047d2aad3bf29bcd2bb4ced0af79a423d0da2f5ca3de125c4fffe005d0e",
+    "croquis": "a7d3b9f0c671ff5b4e25f2028c6f414c6b20839688bd9a61d5da173a28471049"
+  },
+  "squat-barre": {
+    "bilan": "33b449a6c5ba08fc4df39e51b81bc4eca233b01e5bbf65fb11e4f873bc9fc21f",
+    "squelette": "5d3b330b0cadcf5cba0b589b5828e0f3e998568e02335f87d7448a9e8afbc9c6",
+    "croquis": "bc4d349e1502a79c4969f98b5c5e544607faa8c14c1034c76ae4104660e46940"
+  },
+  "tirage-poitrine": {
+    "bilan": "0ecc6a355b5312f19f51ee40526a141d362f5d883faf4a2c68caa6cfdacddd0a",
+    "squelette": "2711706b01f2dfe81fc33fb79e187c9a493d0aaeb60066bff5c1fd9279c6eb6e",
+    "croquis": "a09fffeecf70616be8c8aaa69c3f7bd6732b87048a714445d5578a2350f7f5ef"
+  },
+  "traction": {
+    "bilan": "a61939f656bbb18dfce57335b22088e913ad9e78ba20e73bfa8ea840c02960df",
+    "squelette": "62e7fdc84c6a29be072b59ac9ee08bde04d8fffc6fd419f4b033e654d09469ef",
+    "croquis": "9784522b160c862fc0bc12b8b3b49efa71d0cad5103a7ca18383ac3729889df1"
+  },
+  "wide-grip-barbell-curl": {
+    "bilan": "a80f3acf9cb598813d88ac7c14203581528180daf05a20fbf4796374f53724b4",
+    "squelette": "f2fb21225079f83a6d9588496b34c74ca25ff82d42aa3bd049f1573293557376",
+    "croquis": "1ae0ccbe50ad4ea0b71add946a147ad3c280a155e654476bc03452e466a69745"
+  }
+}
