@@ -1,0 +1,4 @@
+# Étiquettes des runners auto-hébergés du pool XaironOrg (tuf).
+self-hosted-runner:
+  labels:
+    - tuf

@@ -1,0 +1,67 @@
+{
+  "cle": "machine-seated-cable-row",
+  "catalogue": 191,
+  "nom": "Tirage horizontal à la poulie basse",
+  "geste": "tirage-horizontal",
+  "position": "assis",
+  "effort": "aller",
+  "tempo": {
+    "depart": 0.25,
+    "aller": 1.4,
+    "arrivee": 0.3,
+    "retour": 2.2
+  },
+  "bassin": {
+    "y": 0.5,
+    "z": 0,
+    "angle": [10, -6]
+  },
+  "dos": {
+    "flexion": [8, -4],
+    "tete": [-4, -4],
+    "omoplates": [14, -16]
+  },
+  "mains": {
+    "mode": "prise",
+    "largeur": 0.06,
+    "prise": 90,
+    "poignet": 0,
+    "coudes": {
+      "x": 0.25,
+      "y": -1,
+      "z": -0.4
+    },
+    "bascule": [66, 90]
+  },
+  "jambes": {
+    "mode": "pose",
+    "ecart": 0.16,
+    "avance": 0.72,
+    "hauteur": 0.22,
+    "ouverture": 4,
+    "genoux": 4,
+    "poleHaut": 2,
+    "pied": 60
+  },
+  "charge": {
+    "sur": "libre",
+    "kg": 50,
+    "y": [0.84, 0.74],
+    "z": [0.68, 0.24],
+    "resistance": "cable"
+  },
+  "materiel": [
+    {
+      "type": "machine",
+      "cle": "poulie-basse-assise"
+    }
+  ],
+  "muscles": {
+    "principaux": ["dorsaux", "haut-dos"],
+    "secondaires": ["biceps", "epaules-arriere", "trapezes", "lombaires"]
+  },
+  "camera": {
+    "azimut": 55,
+    "hauteur": 14
+  }
+}

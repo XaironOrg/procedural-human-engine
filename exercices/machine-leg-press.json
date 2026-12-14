@@ -1,0 +1,70 @@
+{
+  "cle": "machine-leg-press",
+  "catalogue": 184,
+  "nom": "Presse à cuisses à plateau mobile",
+  "geste": "presse",
+  "position": "assis-dossier",
+  "effort": "retour",
+  "tempo": {
+    "depart": 0.3,
+    "aller": 2,
+    "arrivee": 0.15,
+    "retour": 1.4
+  },
+  "appuiDos": true,
+  "bassin": {
+    "y": 0.42,
+    "z": 0,
+    "angle": -42
+  },
+  "dos": {
+    "flexion": 4,
+    "tete": 4,
+    "omoplates": 0
+  },
+  "mains": {
+    "mode": "prise",
+    "largeur": 0.28,
+    "prise": 90,
+    "y": 0.36,
+    "z": 0.02,
+    "poignet": 0,
+    "coudes": {
+      "x": 0.3,
+      "y": 0,
+      "z": -1
+    },
+    "bascule": 28
+  },
+  "jambes": {
+    "mode": "pose",
+    "ecart": 0.16,
+    "avance": [0.93, 0.555],
+    "hauteur": 0.6,
+    "ouverture": 8,
+    "genoux": 10,
+    "poleHaut": 1.5,
+    "pied": 84
+  },
+  "charge": {
+    "sur": "fixe",
+    "kg": 120,
+    "y": 0.36,
+    "z": 0.02,
+    "resistance": "pieds"
+  },
+  "materiel": [
+    {
+      "type": "machine",
+      "cle": "presse-cuisses"
+    }
+  ],
+  "muscles": {
+    "principaux": ["fessiers", "quadriceps"],
+    "secondaires": ["ischios", "mollets"]
+  },
+  "camera": {
+    "azimut": 62,
+    "hauteur": 12
+  }
+}

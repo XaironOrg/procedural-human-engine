@@ -2,6 +2,8 @@
   "cle": "traction",
   "catalogue": 197,
   "nom": "Traction",
+  "geste": "tirage-vertical",
+  "position": "suspendu",
   "effort": "aller",
   "tempo": {
     "depart": 0.3,
@@ -11,29 +13,14 @@
   },
   "equilibre": "mains",
   "bassin": {
-    "y": [
-      1.15,
-      1.7
-    ],
+    "y": [1.15, 1.7],
     "z": 0,
-    "angle": [
-      0,
-      -14
-    ]
+    "angle": [0, -14]
   },
   "dos": {
-    "flexion": [
-      0,
-      -8
-    ],
-    "tete": [
-      -4,
-      -14
-    ],
-    "omoplates": [
-      0,
-      -14
-    ]
+    "flexion": [0, -8],
+    "tete": [-4, -14],
+    "omoplates": [0, -14]
   },
   "mains": {
     "mode": "prise",
@@ -43,22 +30,13 @@
     "coudes": {
       "x": 1,
       "y": -0.6,
-      "z": [
-        0.5,
-        0.15
-      ]
+      "z": [0.5, 0.15]
     }
   },
   "jambes": {
     "mode": "libre",
-    "hanche": [
-      4,
-      8
-    ],
-    "genou": [
-      60,
-      70
-    ],
+    "hanche": [4, 8],
+    "genou": [60, 70],
     "ecart": 2,
     "cheville": 25
   },
@@ -76,15 +54,8 @@
     }
   ],
   "muscles": {
-    "principaux": [
-      "dorsaux"
-    ],
-    "secondaires": [
-      "biceps",
-      "trapezes",
-      "epaules-arriere",
-      "avant-bras"
-    ]
+    "principaux": ["dorsaux"],
+    "secondaires": ["biceps", "trapezes", "epaules-arriere", "avant-bras"]
   },
   "camera": {
     "azimut": 145,

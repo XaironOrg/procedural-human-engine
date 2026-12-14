@@ -3,14 +3,14 @@
 // Les repères d'effort FORCE sont des réglages de départ, pas des mesures : ils servent à classer les muscles entre eux.
 import * as THREE from 'three';
 import { V } from './corps.js';
-import { COTES, MASSE } from './mouvement.js';
+import { COTES, MASSE, val } from './mouvement.js';
 import { distances } from './materiel.js';
-import { GROUPES, DU_CATALOGUE } from './muscles.js';
+import { GROUPES, DU_CATALOGUE, CARTE, ACTIONS, capables, groupeDe, simple } from './muscles.js';
 
 const G = 9.81, deg = THREE.MathUtils.radToDeg, croix = (a, b) => new THREE.Vector3().crossVectors(a, b), angle = (a, b) => deg(a.angleTo(b));
-export const LIMITES = { genou: ['Genou', -2, 150], coude: ['Coude', -2, 150], hanche: ['Hanche', -25, 128], cheville: ['Cheville', -50, 40], poignet: ['Poignet', 0, 40], epaule: ['Épaule', 0, 180], dos: ['Dos', -30, 45] };
+export const LIMITES = Object.fromEntries(Object.entries(CARTE.articulations).filter(([, a]) => a.limites).map(([k, a]) => [k, [a.nom, ...a.limites]]));
 /** Couple de référence par groupe, pour un côté (N·m). Réglage à affiner avec des mesures publiées. */
-export const FORCE = { pectoraux: 110, 'epaules-avant': 85, 'epaules-cote': 60, 'epaules-arriere': 50, dorsaux: 120, biceps: 80, triceps: 80, quadriceps: 260, fessiers: 230, ischios: 170, mollets: 170, tibial: 50, 'flechisseurs-hanche': 130, lombaires: 380, abdos: 220 };
+export const FORCE = Object.fromEntries(Object.entries(CARTE.muscles).filter(([, m]) => m.force).map(([k, m]) => [k, m.force]));
 // Point d'où chaque muscle tire le bras, vu de l'épaule (m) : vers l'extérieur, vers le haut, vers l'avant.
 const EPAULE = { pectoraux: [-0.07, -0.05, 0.13], 'epaules-avant': [-0.01, 0.08, 0.06], 'epaules-cote': [0.03, 0.09, 0], 'epaules-arriere': [-0.04, 0.03, -0.09], dorsaux: [-0.14, -0.26, -0.1] };
 
@@ -27,7 +27,8 @@ function forceMain(e, f, mat) {
   const r = f.charge?.resistance || 'poids', L = e.cotes['.L'];
   if (r === 'corps') { if (f.jambes.ancre) { const zp = L.avantPied.z, zm = L.prise.z; return () => V(0, MASSE * G * (e.com.z - zp) / (zm - zp) / 2, 0); } return () => V(0, MASSE * G / 2, 0); }
   if (r === 'cable' && mat?.cablePoint) { const d = mat.cablePoint.clone().sub(e.charge).normalize().multiplyScalar((e.kg * G) / 2); return () => d; }
-  if (r === 'tibia' || f.charge?.sur === 'dos') return () => V(0, 0, 0);
+  if (r === 'direction') { const [y, z] = f.charge.direction || [-1, 0], d = V(0, y, z).normalize().multiplyScalar((e.kg * G) / 2); return () => d; } // machine : sens dans lequel la poignée repousse les mains
+  if (r.startsWith('tibia') || r === 'pieds' || r === 'bassin' || f.charge?.sur === 'dos') return () => V(0, 0, 0);
   return () => V(0, (-e.kg * G) / 2, 0);
 }
 
@@ -39,6 +40,7 @@ function repartit(M, d1, qT, s) {
   return Object.fromEntries(noms.map((n, i) => [n, a[i]]));
 }
 
+const C0 = (seg) => seg.find((x) => x.nom === 'haut').p; // le haut du dos, là où il s'appuie
 /** Effort relatif de chaque groupe à l'instant courant (1 = couple de référence). */
 export function efforts(e, f, mat) {
   const out = {}, plus = (k, v) => { out[k] = Math.max(out[k] || 0, v); }, Fm = forceMain(e, f, mat), seg = e.segments, P = (m) => V(0, -m * G, 0), soutenu = f.appuiDos, rigide = f.mains.mode === 'prise' || f.mains.mode === 'paume';
@@ -53,14 +55,19 @@ export function efforts(e, f, mat) {
     for (const [n, v] of Object.entries(bon.r)) plus(n, v);
     // jambes : on remonte depuis le sol (ou depuis le boudin de la machine)
     let R = null, pt = null; const J = f.jambes;
-    if (f.charge?.resistance === 'tibia') { const t = k.cheville.clone().sub(k.genou).normalize(); R = croix(t, k.axeGenou).multiplyScalar(1).normalize(); R.multiplyScalar(-(e.kg * G) / 2); pt = k.genou.clone().lerp(k.cheville, 0.85); if (croix(pt.clone().sub(k.genou), R).dot(k.axeGenou) < 0) R.negate(); }
+    const tib = f.charge?.resistance === 'tibia' ? 1 : f.charge?.resistance === 'tibia-arriere' ? -1 : 0;
+    if (f.charge?.resistance === 'pieds') { R = V(0, 1, 0).applyQuaternion(k.quatPied).multiplyScalar((e.kg * G * Math.sin(THREE.MathUtils.degToRad(f.charge.pente ?? 90))) / 2); pt = k.cheville.clone().lerp(k.avantPied, 0.4); } // plateau poussé par les pieds
+    else if (f.charge?.resistance === 'bassin') { // corps en pont entre le haut du dos et les pieds
+      const zd = C0(seg).z, zp = k.cheville.z * 0.6 + k.avantPied.z * 0.4; pt = V(k.cheville.x, 0, zp); R = V(0, (G * (MASSE * (e.comCorps.z - zd) + e.kg * (e.charge.z - zd))) / (zp - zd) / 2, 0);
+    }
+    else if (tib) { const t = k.cheville.clone().sub(k.genou).normalize(); R = croix(t, k.axeGenou).multiplyScalar(1).normalize(); R.multiplyScalar(-(e.kg * G) / 2); pt = k.genou.clone().lerp(k.cheville, 0.85); if (croix(pt.clone().sub(k.genou), R).dot(k.axeGenou) * tib < 0) R.negate(); }
     else if (J.mode !== 'libre') { if (J.ancre) { const zp = k.avantPied.z, zm = k.prise.z; R = V(0, (MASSE * G * (zm - e.com.z)) / (zm - zp) / 2, 0); pt = k.avantPied; } else if (f.equilibre === true || f.equilibre === 'pieds') { R = V(0, ((e.masse || MASSE) * G) / 2, 0); pt = V(k.cheville.x * 0.6 + k.avantPied.x * 0.4, 0, e.com.z); } }
     const moment = (noms, o) => { const M = poids(noms, o); if (R) M.add(croix(pt.clone().sub(o), R)); return M; }, ax = k.axeGenou;
     const Mg = moment(['lowerleg01', 'foot'], k.genou).dot(ax), Mh = moment(['upperleg01', 'lowerleg01', 'foot'], k.hanche).dot(ax), Ma = moment(['foot'], k.cheville).dot(ax), pli = angle(k.genou.clone().sub(k.hanche), k.cheville.clone().sub(k.genou));
     // sens de ax : tourner le tibia dans ce sens plie le genou ; tourner la cuisse dans ce sens étend la hanche
     let ischio = 0;
-    if (!R && !(f.charge?.resistance === 'tibia')) { if (J.mode === 'libre') { if (Mg > 0) plus('quadriceps', Mg / FORCE.quadriceps); else plus('ischios', -Mg / FORCE.ischios); if (Mh > 0) plus('flechisseurs-hanche', Mh / FORCE['flechisseurs-hanche']); } continue; }
-    if (f.charge?.resistance === 'tibia') { plus('quadriceps', Math.max(0, Mg) / FORCE.quadriceps); continue; }
+    if (!R) { if (J.mode === 'libre') { if (Mg > 0) plus('quadriceps', Mg / FORCE.quadriceps); else plus('ischios', -Mg / FORCE.ischios); if (Mh > 0) plus('flechisseurs-hanche', Mh / FORCE['flechisseurs-hanche']); } continue; }
+    if (tib) { plus(Mg > 0 ? 'quadriceps' : 'ischios', Math.abs(Mg) / FORCE[Mg > 0 ? 'quadriceps' : 'ischios']); continue; }
     if (Mh < 0) { const part = THREE.MathUtils.lerp(0.5, 0.2, THREE.MathUtils.clamp((pli - 20) / 80, 0, 1)); ischio = -Mh * part; plus('ischios', ischio / FORCE.ischios); plus('fessiers', (-Mh * (1 - part)) / FORCE.fessiers); } else plus('flechisseurs-hanche', Mh / FORCE['flechisseurs-hanche']);
     const quad = Mg + ischio * 0.5; if (quad > 0) plus('quadriceps', quad / FORCE.quadriceps); else plus('ischios', -quad / FORCE.ischios); if (Ma < 0) plus('mollets', -Ma / FORCE.mollets); else plus('tibial', Ma / FORCE.tibial);
   }
@@ -72,41 +79,77 @@ export function efforts(e, f, mat) {
   return out;
 }
 
+/** Actions faites par les articulations pendant la phase d'effort, en degrés (plus de 12°). */
+export function actions(a, b) { // deux instantanés { A: angles, bras: bras gauche vu du buste, dos, omoplates }
+  const o = {}, met = (plus, moins, v) => { if (Math.abs(v) >= 12) o[v > 0 ? plus : moins] = Math.round(Math.abs(v)); };
+  for (const j of ['genou', 'coude', 'hanche', 'cheville']) met(`${j}-flexion`, `${j}-extension`, b.A[j] - a.A[j]);
+  met('buste-flexion', 'buste-extension', b.dos - a.dos); met('omoplate-protraction', 'omoplate-retraction', b.omoplates - a.omoplates);
+  const t = deg(a.bras.angleTo(b.bras)), x = croix(a.bras, b.bras).normalize(); met('epaule-extension', 'epaule-flexion', t * x.x); met('epaule-abduction', 'epaule-adduction', t * x.z); met('epaule-abduction-horizontale', 'epaule-adduction-horizontale', t * x.y); return o;
+}
+/** Muscles proposés : effort calculé, mais un muscle n'est principal que s'il produit une action vue dans le geste (25° au moins). */
+export function propose(efforts, faites) {
+  const vues = Object.keys(faites).filter((a) => faites[a] >= 25 || (a.startsWith('omoplate') || a.startsWith('cheville'))), sert = (g) => vues.some((a) => CARTE.muscles[g].actions[a] >= 0.5);
+  const m = efforts.filter((x) => !x.maintien && sert(x.groupe)), h = m[0]?.valeur || 0, pr = m.filter((x) => x.valeur > 0.6 * h).slice(0, 3).map((x) => x.groupe), se = efforts.filter((x) => x.valeur > (sert(x.groupe) && !x.maintien ? 0.25 : 0.6) * h).map((x) => x.groupe);
+  for (const a of vues) for (const g of capables(a).moteurs) if (!FORCE[g]) se.push(g);
+  return { principaux: pr, secondaires: [...new Set(se)].filter((g) => !pr.includes(g)).slice(0, 6) };
+}
+
 const PAS = 41;
+/** Actions que le contrôle sait mesurer. Les autres (rotations, poignets, cuisses écartées) restent à vérifier à l'œil. */
+export const MESUREES = new Set(['genou', 'coude', 'hanche', 'cheville', 'buste', 'epaule'].flatMap((a) => [`${a}-flexion`, `${a}-extension`]).concat(['omoplate-retraction', 'omoplate-protraction', 'epaule-abduction', 'epaule-adduction', 'epaule-abduction-horizontale', 'epaule-adduction-horizontale']));
 /** Articulation qui travaille pour chaque groupe : si elle ne bouge presque pas, le muscle maintient la position. */
 const ARTICULATION = { pectoraux: 'bras', 'epaules-avant': 'bras', 'epaules-cote': 'bras', 'epaules-arriere': 'bras', dorsaux: 'bras', biceps: 'coude', triceps: 'coude', quadriceps: 'genou', fessiers: 'hanche', ischios: 'hanche', 'flechisseurs-hanche': 'hanche', mollets: 'cheville', tibial: 'cheville', lombaires: 'buste', abdos: 'buste' };
 /** Contrôle complet. Renvoie { controles:[{ok,niveau,titre,detail}], efforts:{groupe:max}, angles }. */
 export function controle(mv, mat, f = mv.f, { instants = 9 } = {}) {
-  const c = mv.c, d = c.d, R = [], dit = (ok, titre, detail, niveau = 'erreur') => R.push({ ok, titre, detail, niveau: ok ? 'ok' : niveau }), mm = (v) => `${(v * 100).toFixed(1).replace('.', ',')} cm`;
+  const c = mv.c, d = c.d, R = [], dit = (ok, titre, detail, niveau = 'erreur', ecart = 1) => R.push({ ok, titre, detail, niveau: ok ? 'ok' : niveau, ecart: ok ? 0 : ecart }), mm = (v) => v > 0.6 ? 'plus de 60 cm' : `${(v * 100).toFixed(1).replace('.', ',')} cm`;
   if (!c.echantillon) { c.echantillon = []; for (let i = 0; i < d.n; i += PAS) { let b = 0, w = 0; for (let k = 0; k < 4; k++) if (d.sw[i * 4 + k] > w) { w = d.sw[i * 4 + k]; b = d.si[i * 4 + k]; } c.echantillon.push({ i, main: /^(wrist|finger)/.test(d.os[b][0]), av: /^lowerarm/.test(d.os[b][0]) }); } }
-  let main = 0, pied = 0, jambe = 0, solMin = 9, eq = 0, appuiMin = 9, appuiMax = 0; let b0, bras = 0, buste = [999, -999]; const ext = {}, pene = new Map(), contact = new Map(), eff = {};
+  let main = 0, pied = 0, jambe = 0, solMin = 9, eq = 0, tenue = 0; let b0, bras = 0, avant = null; const tr = { charge: 0, corps: 0 }, vues = []; let buste = [999, -999]; let depart; const bustes = [], hauteurs = [], devant = ['bras', 'bassin', 'arc'].includes(f.charge?.sur) && f.charge.resistance !== 'bassin'; // une barre posée sur les hanches passe au-dessus des cuisses
+  const ext = {}, pene = new Map(), contact = new Map(), eff = {}; mat.prepare(mv);
   for (let n = 0; n < instants; n++) {
     const p = n / (instants - 1), e = mv.pose(p); c.mesh.updateMatrixWorld(true); mat.maj(e); main = Math.max(main, e.ecartMain); pied = Math.max(pied, e.ecartPied);
-    const A = angles(e, f); A.dos = null; for (const k of Object.values(A)) if (k) for (const [a, v] of Object.entries(k)) { const x = (ext[a] ||= [999, -999]); x[0] = Math.min(x[0], v); x[1] = Math.max(x[1], v); }
+    const A = angles(e, f), G1 = e.cotes['.L'], vue = { A: A['.L'], bras: G1.coude.clone().sub(G1.epaule).applyQuaternion(e.tronc.clone().invert()).normalize(), dos: val(f.dos?.flexion, p), omoplates: val(f.dos?.omoplates, p), epaule: G1.epaule.clone(), main: G1.prise.clone(), bassin: c.pos('root'), genou: G1.genou.clone(), cheville: G1.cheville.clone() }; vues.push(vue);
+    { // travail : force de la charge suivie le long de son trajet, et montée du poids du corps (allée positive = vers l'arrivée)
+      const r = f.charge?.resistance, fm = forceMain(e, f, mat)(), pied = G1.avantPied.clone(), t = G1.cheville.clone().sub(G1.genou), an = Math.atan2(t.z, -t.y), n1 = { m: G1.prise.clone(), y: e.comCorps.y, k: e.charge.y, pied: pied.sub(vue.bassin), an, fm };
+      if (avant) { if (r === 'pieds') tr.charge += e.kg * G * Math.sin(THREE.MathUtils.degToRad(f.charge.pente ?? 90)) * (n1.pied.length() - avant.pied.length()); else if (r?.startsWith('tibia')) tr.charge += e.kg * G * 0.85 * t.length() * (n1.an - avant.an) * (r === 'tibia' ? 1 : -1); else if (f.charge?.sur === 'dos' || r === 'bassin') tr.charge += e.kg * G * (n1.k - avant.k); else if (r !== 'corps') tr.charge -= 2 * n1.m.clone().sub(avant.m).dot(avant.fm.clone().add(fm).multiplyScalar(0.5)); tr.corps += MASSE * G * (n1.y - avant.y); } avant = n1; }
+    A.dos = null; for (const k of Object.values(A)) if (k) for (const [a, v] of Object.entries(k)) { const x = (ext[a] ||= [999, -999]); x[0] = Math.min(x[0], v); x[1] = Math.max(x[1], v); }
+    const poignees = mat.solides.filter((s) => s.tenu); if (poignees.length) for (const [c] of COTES) tenue = Math.max(tenue, Math.min(...poignees.map((s) => distances(s, [e.cotes[c].prise]).min)));
     if (f.equilibre) eq = Math.max(eq, Math.abs(e.com.z - e.appuiZ));
     for (const [g, v] of Object.entries(efforts(e, f, mat))) eff[g] = (eff[g] || 0) + (v * v) / instants;
-    const br = e.cotes['.L'].coude.clone().sub(e.cotes['.L'].epaule).applyQuaternion(e.tronc.clone().invert()).normalize(); b0 ??= br; bras = Math.max(bras, angle(b0, br)); const bu = deg(Math.atan2(V(0, 1, 0).applyQuaternion(e.tronc).z, V(0, 1, 0).applyQuaternion(e.tronc).y)); buste = [Math.min(buste[0], bu), Math.max(buste[1], bu)];
-    if (['bras', 'bassin', 'arc'].includes(f.charge?.sur) && f.jambes.mode !== 'libre') for (const [a, b, r] of [['hanche', 'genou', 0.06], ['genou', 'cheville', 0.045]]) { const A0 = e.cotes['.L'][a], B0 = e.cotes['.L'][b], u = (e.charge.y - A0.y) / (B0.y - A0.y); if (u >= 0 && u <= 1) jambe = Math.max(jambe, A0.z + (B0.z - A0.z) * u + r - e.charge.z); } // la barre passe devant les jambes, jamais au travers
+    const br = e.cotes['.L'].coude.clone().sub(e.cotes['.L'].epaule).applyQuaternion(e.tronc.clone().invert()).normalize(); b0 ??= br; bras = Math.max(bras, angle(b0, br)); const bu = deg(Math.atan2(V(0, 1, 0).applyQuaternion(e.tronc).z, V(0, 1, 0).applyQuaternion(e.tronc).y)); bustes.push(bu); hauteurs.push(mv.c.pos('root').y); depart ??= { main: e.cotes['.L'].prise.clone(), epaule: e.cotes['.L'].epaule.clone(), devant: e.charge ? e.charge.clone().sub(e.cotes['.L'].epaule).applyQuaternion(e.tronc.clone().invert()).z : 0 }; buste = [Math.min(buste[0], bu), Math.max(buste[1], bu)];
+    if (devant && f.jambes.mode !== 'libre') for (const [a, b, r] of [['hanche', 'genou', 0.06], ['genou', 'cheville', 0.045]]) { const A0 = e.cotes['.L'][a], B0 = e.cotes['.L'][b], u = (e.charge.y - A0.y) / (B0.y - A0.y); if (u >= 0 && u <= 1) jambe = Math.max(jambe, A0.z + (B0.z - A0.z) * u + r - e.charge.z); } // la barre passe devant les jambes, jamais au travers
     const m = c.matrices(), pts = c.echantillon.map((q) => ({ ...q, p: c.sommet(q.i, m) })), tout = pts.map((q) => q.p), sans = pts.filter((q) => !q.main).map((q) => q.p); for (const q of tout) solMin = Math.min(solMin, q.y);
     for (const s of mat.solides) { const r = distances(s, s.tenu ? sans : tout); if (-r.min > s.tol && -r.min > (pene.get(s.nom)?.v || 0)) pene.set(s.nom, { v: -r.min, p, y: r.ou.y }); if (s.appui) { const k = contact.get(s.o) || { nom: s.nom, v: -9 }; k.v = Math.max(k.v, r.min); contact.set(s.o, k); } if (s.nom === 'un disque') { const y = s.o.getWorldPosition(V(0, 0, 0)).y - s.r; if (y < -0.004) pene.set('le sol (disque)', { v: -y, p }); } }
   }
   const fl = [].concat(f.dos?.flexion ?? 0); ext.dos = [Math.min(...fl), Math.max(...fl)];
-  dit(main < 0.01, 'Les mains tiennent la charge', main < 0.01 ? `Écart maximal ${mm(main)}` : `Les bras sont trop courts de ${mm(main)} : rapproche la charge ou la prise`);
-  if (f.jambes.mode !== 'libre') dit(pied < 0.01, 'Les pieds restent posés', pied < 0.01 ? `Écart maximal ${mm(pied)}` : `Les jambes sont trop courtes de ${mm(pied)} : baisse le bassin ou avance les pieds`);
-  for (const [a, [mi, ma]] of Object.entries(ext)) { const L = a === 'poignet' && f.mains.mode === 'paume' ? ['Poignet', 0, 95] : LIMITES[a], ok = mi >= L[1] && ma <= L[2]; dit(ok, `${L[0]} dans ses limites`, `${Math.round(mi)}° à ${Math.round(ma)}° (permis ${L[1]}° à ${L[2]}°)`, a === 'poignet' ? 'attention' : 'erreur'); }
-  if (f.equilibre) dit(eq < 0.015, 'Équilibre', eq < 0.015 ? 'Le poids reste au-dessus de l’appui' : `Le poids sort de ${mm(eq)}`);
-  dit(solMin > -0.015, 'Rien ne traverse le sol', solMin > -0.015 ? `Point le plus bas ${mm(solMin)}` : `Le corps descend de ${mm(-solMin)} sous le sol`);
-  if (['bras', 'bassin', 'arc'].includes(f.charge?.sur)) dit(jambe < 0.02, 'La barre passe devant les jambes', jambe < 0.02 ? 'Trajet libre' : `Les jambes gênent la barre de ${mm(jambe)} : recule les hanches ou plie moins les genoux`);
-  dit(pene.size === 0, 'Le corps ne traverse pas le matériel', pene.size ? [...pene].map(([n, q]) => `${n} : ${mm(q.v)} à ${Math.round(q.p * 100)} % du geste`).join(' ; ') : `${mat.solides.length} pièces testées`);
-  for (const k of contact.values()) dit(k.v < 0.015, `Contact avec ${k.nom}`, k.v < 0.015 ? 'Le corps reste appuyé' : `Le corps décolle de ${mm(k.v)}`, 'attention');
+  dit(main < 0.01, 'Les mains tiennent la charge', main < 0.01 ? `Écart maximal ${mm(main)}` : `Les bras sont trop courts de ${mm(main)} : rapproche la charge ou la prise`, 'erreur', main * 100);
+  if (tenue > 0) dit(tenue < 0.025, 'Les mains suivent la poignée', tenue < 0.025 ? 'La poignée reste dans les mains' : `La poignée s’écarte des mains de ${mm(tenue)} : donne aux mains le même trajet que la poignée (charge.y, charge.z) ou déplace son pivot`, 'erreur', tenue * 50);
+  if (f.jambes.mode !== 'libre') dit(pied < 0.01, 'Les pieds restent posés', pied < 0.01 ? `Écart maximal ${mm(pied)}` : `Les jambes sont trop courtes de ${mm(pied)} : baisse le bassin ou avance les pieds`, 'erreur', pied * 100);
+  for (const [a, [mi, ma]] of Object.entries(ext)) { const L = a === 'poignet' && f.mains.mode === 'paume' ? ['Poignet', 0, 95] : LIMITES[a], ok = mi >= L[1] && ma <= L[2]; dit(ok, `${L[0]} dans ses limites`, `${Math.round(mi)}° à ${Math.round(ma)}° (permis ${L[1]}° à ${L[2]}°)`, a === 'poignet' ? 'attention' : 'erreur', Math.max(L[1] - mi, ma - L[2], 0) / 4); }
+  if (f.equilibre) dit(eq < 0.015, 'Équilibre', eq < 0.015 ? 'Le poids reste au-dessus de l’appui' : `Le poids sort de ${mm(eq)}`, 'erreur', eq * 100);
+  dit(solMin > -0.015, 'Rien ne traverse le sol', solMin > -0.015 ? `Point le plus bas ${mm(solMin)}` : `Le corps descend de ${mm(-solMin)} sous le sol`, 'erreur', -solMin * 100);
+  if (devant) dit(jambe < 0.02, 'La barre passe devant les jambes', jambe < 0.02 ? 'Trajet libre' : `Les jambes gênent la barre de ${mm(jambe)} : recule les hanches ou plie moins les genoux`, 'erreur', jambe * 100);
+  dit(pene.size === 0, 'Le corps ne traverse pas le matériel', pene.size ? [...pene].map(([n, q]) => `${n} : ${mm(q.v)} à ${Math.round(q.p * 100)} % du geste`).join(' ; ') : `${mat.solides.length} pièces testées`, 'erreur', [...pene.values()].reduce((t, q) => t + q.v * 100, 0));
+  for (const k of contact.values()) if (f.position !== 'assis' || k.nom !== 'le dossier du banc') dit(k.v < 0.015, `Contact avec ${k.nom}`, k.v < 0.015 ? 'Le corps reste appuyé' : `Le corps décolle de ${mm(k.v)}`, 'attention', k.v * 100);
+  if (f.charge?.resistance === 'cable' && !mat.cablePoint) dit(false, 'Câble relié à une poulie', 'Ajoute la poulie haute, ou une machine avec une pièce « cable »');
   for (const a of mat.alertes) dit(false, 'Matériel', a);
   const bouge = { bras, buste: f.appuiDos ? 0 : buste[1] - buste[0], coude: ext.coude[1] - ext.coude[0], genou: ext.genou[1] - ext.genou[0], hanche: ext.hanche[1] - ext.hanche[0], cheville: ext.cheville[1] - ext.cheville[0] };
   const bilan = Object.entries(eff).map(([g, v]) => ({ groupe: g, valeur: Math.sqrt(v), maintien: bouge[ARTICULATION[g]] < 15 })).sort((x, y) => y.valeur - x.valeur);
-  const tri = bilan.filter((x) => !x.maintien), haut = tri[0], pr = f.muscles.principaux || [], se = f.muscles.secondaires || [];
+  const tri = bilan.filter((x) => !x.maintien), haut = tri[0], pr = (f.muscles.principaux || []).map(groupeDe), se = (f.muscles.secondaires || []).map(groupeDe);
   if (haut && haut.valeur > 0.02) {
     const noms = (l) => l.map((x) => GROUPES[x.groupe].nom.toLowerCase()).join(', '), cles = tri.filter((x) => x.valeur > 0.6 * haut.valeur), oublies = tri.filter((x) => x.valeur > 0.5 * haut.valeur && !pr.includes(x.groupe) && !se.includes(x.groupe));
     dit(pr.some((g) => cles.some((x) => x.groupe === g)), 'Muscles en rouge cohérents avec l’effort calculé', `Effort calculé le plus fort : ${noms(cles)}`, 'attention'); if (oublies.length) dit(false, 'Muscles peut-être oubliés', noms(oublies), 'attention');
   }
-  return { controles: R, efforts: bilan, amplitudes: ext, ok: R.every((x) => x.niveau !== 'erreur') };
+  const monte = f.effort !== 'retour', [va, vb] = monte ? [vues[0], vues.at(-1)] : [vues.at(-1), vues[0]], faites = actions(va, vb), s = monte ? 1 : -1, J = Math.round(s * (tr.charge + tr.corps));
+  for (const g of pr) if (!Object.keys(faites).some((a) => CARTE.muscles[g]?.actions[a]) && !bilan.some((x) => x.groupe === g && x.valeur > 0.1)) dit(false, `${GROUPES[g]?.nom || g} en rouge sans raison`, `Aucune action faite ne vient de ce muscle (vu : ${Object.keys(faites).map((a) => ACTIONS[a]).join(', ') || 'rien ne bouge'})`, 'attention');
+  const geste = CARTE.gestes[f.geste], prevu = geste?.actions.filter((a) => MESUREES.has(a)) || [], haute = Math.max(0, ...Object.values(faites)), fort = Math.max(0, ...prevu.map((a) => faites[a] || 0));
+  if (prevu.length && f.geste !== 'gainage') dit(fort >= 12 && fort >= 0.5 * haute, 'Le mouvement est bien celui du geste', `« ${geste.nom} » demande : ${prevu.map((a) => ACTIONS[a]).join(', ')}. Vu : ${Object.entries(faites).map(([a, v]) => `${ACTIONS[a]} ${v}°`).join(', ') || 'rien ne bouge'}`, 'erreur', 1 + (0.5 * haute - fort) / 10);
+  const place = CARTE.positions[f.position]; if (place?.buste) { const [a, b] = place.buste, loin = (v) => Math.max(a - v, v - b, 0), ec = Math.min(...bustes.map(loin)); dit(ec === 0, 'La posture est bien celle annoncée', `« ${place.nom} » demande un buste entre ${a}° et ${b}° (0 droit, négatif vers l’arrière). Vu : ${Math.round(bustes[0])}° à ${Math.round(bustes.at(-1))}°. Change bassin.angle, ou pars d’un modèle de cette position`, 'erreur', 1 + ec / 10); }
+  // Ce que le nom promet doit se voir : prise large, front squat, assis, incliné…
+  const promis = simple(f.nom || ''), D = depart, mesures = { 'ecart-mains': () => D.main.x - D.epaule.x, 'charge-devant': () => D.devant, prise: () => val(f.mains.prise ?? 0, 1), banc: () => f.materiel?.find((m) => m.type === 'banc')?.angle ?? 0, assis: () => +/^assis/.test(f.position), impossible: () => NaN };
+  for (const x of CARTE.exigences) if (new RegExp(` (${x.mots}) `).test(promis) && !(x.sauf && new RegExp(x.sauf).test(promis))) { const v = mesures[x.mesure](), ec = Number.isNaN(v) ? 1 : Math.max((x.min ?? -1e9) - v, v - (x.max ?? 1e9), 0); dit(ec <= 1e-6, 'Le nom est respecté', `Le nom annonce : ${x.dit}. ${x.regle}`, 'erreur', 1 + Math.min(1, ec)); }
+  if (place?.hauteur) { const [a, b] = place.hauteur, ec = Math.min(...hauteurs.map((v) => Math.max(a - v, v - b, 0))); dit(ec === 0, 'Le bassin est à la hauteur annoncée', `« ${place.nom} » demande un bassin entre ${a} et ${b} m du sol à un moment du geste. Vu : ${hauteurs[0].toFixed(2)} à ${hauteurs.at(-1).toFixed(2)} m. Redonne la position avec modifier, elle place le corps`, 'erreur', 1 + ec * 10); }
+  const n2 = (v) => [v.x, v.y, v.z].map((x) => Math.round(x * 100) / 100), rep = (v) => Object.fromEntries(['epaule', 'main', 'bassin', 'genou', 'cheville'].map((k) => [k, n2(v[k])]));
+  const travail = { charge: Math.round(s * tr.charge), corps: Math.round(s * tr.corps), total: J, puissance: Math.round(J / (monte ? f.tempo.aller : f.tempo.retour)) };
+  return { actions: faites, travail, muscles: propose(bilan, faites), reperes: { depart: rep(vues[0]), arrivee: rep(vues.at(-1)) }, controles: R, efforts: bilan, amplitudes: ext, ok: R.every((x) => x.niveau !== 'erreur') };
 }
 export const depuisCatalogue = (t) => [...new Set((t || '').split(/,\s*/).flatMap((m) => DU_CATALOGUE[m] || []))];

@@ -2,6 +2,8 @@
   "cle": "curl-barre",
   "catalogue": 23,
   "nom": "Curl à la barre",
+  "geste": "flexion-coude",
+  "position": "debout",
   "effort": "aller",
   "tempo": {
     "depart": 0.2,
@@ -45,10 +47,7 @@
     "y": 1.17,
     "z": 0.045,
     "rayon": 0.335,
-    "angle": [
-      12,
-      128
-    ]
+    "angle": [12, 128]
   },
   "materiel": [
     {
@@ -56,12 +55,8 @@
     }
   ],
   "muscles": {
-    "principaux": [
-      "biceps"
-    ],
-    "secondaires": [
-      "avant-bras"
-    ]
+    "principaux": ["biceps"],
+    "secondaires": ["avant-bras"]
   },
   "camera": {
     "azimut": 48,

@@ -21,6 +21,9 @@ export const MATERIEL = {
   'leg-extension': { nom: 'Machine leg extension', champs: { siegeY: ['Hauteur du siège', 0.55, 0.45, 0.75, 0.01], dossierZ: ['Position du dossier', -0.1, -0.6, 0.3, 0.01], bord: ['Bord avant du siège', 0.35, 0, 0.8, 0.01], boudin: ['Hauteur du boudin au-dessus de la cheville', 0.06, 0, 0.2, 0.01] } },
 };
 
+/** Machines décrites par leurs pièces (dossier machines/), remplies au chargement : clé -> { cle, nom, pieces }. */
+export const MACHINES = {};
+
 function lisse(g) { // normales lissées sauf aux arêtes vives
   const P = g.attributes.position, N = g.attributes.normal, m = new Map(), k = (i) => [P.getX(i), P.getY(i), P.getZ(i)].map((v) => Math.round(v * 2e4)).join();
   for (let i = 0; i < P.count; i++) { const c = k(i); m.has(c) || m.set(c, []); m.get(c).push(i); }
@@ -36,10 +39,29 @@ export const materiaux = () => {
   return { mousse: m('#54595f', 0.62), cadre: m('#878c92', 0.42, 0.25), caoutchouc: m('#2c2f33', 0.8), acier: m('#c3c7cb', 0.3, 0.85), fonte: m('#4b5056', 0.5, 0.05), cable: m('#22262b', 0.5) };
 };
 
+const milieu = (k) => (e) => e.cotes['.L'][k].clone().lerp(e.cotes['.R'][k], 0.5);
+/** Ce qu'une pièce de machine peut suivre. */
+export const CIBLES = { charge: (e) => e.charge.clone(), mains: milieu('prise'), coudes: milieu('coude'), pieds: milieu('avantPied'), chevilles: milieu('cheville'), genoux: milieu('genou') };
+export const FORMES = { boite: ['p', 'd'], coussin: ['p', 'd'], tube: ['a', 'b'], rouleau: ['p'], disque: ['p'], poulie: ['p'], pile: ['p'], cable: ['a'] };
+const MATIERES = ['mousse', 'cadre', 'caoutchouc', 'acier', 'fonte', 'cable'], CHAMPS = ['forme', 'nom', 'matiere', 'p', 'd', 'a', 'b', 'r', 'l', 'h', 'angle', 'miroir', 'appui', 'tenu', 'decor', 'suit', 'pivot', 'cible'];
+/** Première faute trouvée dans une liste de pièces, ou '' si tout est lisible. */
+export function fautePieces(pieces) {
+  if (!Array.isArray(pieces) || !pieces.length) return 'aucune pièce'; if (pieces.length > 80) return '80 pièces au maximum';
+  const trois = (a) => Array.isArray(a) && a.length === 3 && a.every((v) => Number.isFinite(v) && Math.abs(v) <= 4);
+  for (const [i, q] of pieces.entries()) {
+    const ou = `pièce ${i + 1}`; if (!q || typeof q !== 'object' || !Object.hasOwn(FORMES, q.forme)) return `${ou} : forme inconnue (${Object.keys(FORMES).join(', ')})`;
+    for (const k of Object.keys(q)) if (!CHAMPS.includes(k)) return `${ou} : champ inconnu « ${k} »`;
+    for (const k of FORMES[q.forme]) if (!trois(q[k])) return `${ou} (${q.forme}) : « ${k} » doit être [x, y, z] en mètres`;
+    if (q.d && q.d.some((v) => v < 0.004)) return `${ou} : dimensions trop petites`; for (const k of ['r', 'l', 'h']) if (q[k] !== undefined && !(q[k] > 0.002 && q[k] <= 4)) return `${ou} : « ${k} » doit être entre 0,002 et 4 m`;
+    if (q.angle !== undefined && !Number.isFinite(q.angle)) return `${ou} : « angle » doit être un nombre de degrés`; if (q.matiere && !MATIERES.includes(q.matiere)) return `${ou} : matière inconnue (${MATIERES.join(', ')})`;
+    for (const k of ['suit', 'cible']) if (q[k] && !Object.hasOwn(CIBLES, q[k])) return `${ou} : « ${k} » vaut ${Object.keys(CIBLES).join(', ')}`; if (q.pivot && !(Array.isArray(q.pivot) && q.pivot.length === 2 && q.pivot.every(Number.isFinite))) return `${ou} : « pivot » doit être [y, z]`;
+  } return '';
+}
+
 export class Materiel {
   constructor(fiche, mats = materiaux()) {
-    this.f = fiche; this.m = mats; this.groupe = new THREE.Group(); this.solides = []; this.mobiles = []; this.alertes = [];
-    for (const o of fiche.materiel || []) { const c = {}; for (const [k, v] of Object.entries(MATERIEL[o.type]?.champs || {})) c[k] = o[k] ?? v[1]; const fn = this[o.type]; if (MATERIEL[o.type] && fn) fn.call(this, c); else this.alertes.push(`Matériel inconnu : ${o.type}`); }
+    this.f = fiche; this.m = mats; this.groupe = new THREE.Group(); this.solides = []; this.mobiles = []; this.alertes = []; this.depart = {};
+    for (const o of fiche.materiel || []) { if (o.type === 'machine') { this.machine(o); continue; } const c = {}; for (const [k, v] of Object.entries(MATERIEL[o.type]?.champs || {})) c[k] = o[k] ?? v[1]; const fn = this[o.type]; if (MATERIEL[o.type] && fn) fn.call(this, c); else this.alertes.push(`Matériel inconnu : ${o.type}`); }
   }
   piece(geo, mat, pos, parent = this.groupe) { const o = new THREE.Mesh(geo, this.m[mat]); o.position.copy(pos); o.castShadow = o.receiveShadow = true; parent.add(o); return o; }
   /** Boîte arrondie ; `nom` la rend solide pour le contrôle, `appui` exige que le corps la touche. */
@@ -65,7 +87,7 @@ export class Materiel {
   halteres() {
     const kg = (this.f.charge?.kg || 16) / 2, tete = Math.max(0.3, (kg - 0.7) / 2), r = Math.cbrt(tete / 6200 / (1.1 * Math.PI)), l = 1.1 * r;
     for (const [c, s] of [['.L', 1], ['.R', -1]]) {
-      const g = new THREE.Group(); this.groupe.add(g); this.rond(0.014, 0.15, 'acier', V(0, 0, 0), { parent: g });
+      const g = new THREE.Group(); this.groupe.add(g); this.rond(0.014, 0.15, 'acier', V(0, 0, 0), { parent: g, nom: 'un haltère', tenu: true });
       for (const t of [-1, 1]) { this.rond(0.024, 0.012, 'acier', V(t * 0.068, 0, 0), { parent: g, b: 0.003 }); this.rond(r, l, 'fonte', V(t * (0.073 + l / 2), 0, 0), { parent: g, b: 0.006, nom: 'un haltère', tol: 0.02, tenu: true }); }
       this.mobiles.push((e) => { const k = e.cotes[c]; g.position.copy(k.prise); g.quaternion.setFromUnitVectors(X, k.axePrise.clone().multiplyScalar(s)); });
     }
@@ -103,9 +125,9 @@ export class Materiel {
     // barre large coudée : partie droite au centre, poignées légèrement tombantes
     const g = new THREE.Group(); this.groupe.add(g); this.tube(V(-0.3, 0, 0), V(0.3, 0, 0), 0.014, 'acier', { parent: g, nom: 'la barre', tenu: true }); for (const s of [-1, 1]) this.tube(V(s * 0.3, 0, 0), V(s * 0.6, -0.0, 0), 0.0145, 'caoutchouc', { parent: g, nom: 'la barre', tenu: true });
     this.tube(V(0, 0, 0), V(0, 0.07, 0), 0.008, 'acier', { parent: g });
-    const cable = this.piece(cylindre(0.003, 1), 'cable', V(0, 0, 0)), p0 = V(0, poulieY, poulieZ - 0.1), cpile = this.piece(cylindre(0.003, 1), 'cable', V(0, 0, 0)); let L0;
+    const cable = this.piece(cylindre(0.003, 1), 'cable', V(0, 0, 0)), p0 = V(0, poulieY, poulieZ - 0.1), cpile = this.piece(cylindre(0.003, 1), 'cable', V(0, 0, 0));
     const tend = (o, a, b) => { o.position.copy(a).lerp(b, 0.5); o.scale.x = a.distanceTo(b); o.quaternion.setFromUnitVectors(X, b.clone().sub(a).normalize()); };
-    this.cablePoint = p0; this.mobiles.unshift((e) => { const a = e.charge.clone(), dir = p0.clone().sub(a).normalize(); g.position.copy(a); g.quaternion.setFromUnitVectors(Y, V(0, dir.y, dir.z).normalize()); a.addScaledVector(dir, 0.07); L0 ??= this.course0 ?? a.distanceTo(p0); e.course = Math.max(0, a.distanceTo(p0) - L0); tend(cable, a, p0); tend(cpile, V(0, 0.12 + 16 * 0.028 + e.course, zt), V(0, poulieY, zt)); });
+    this.cablePoint = p0; this.mobiles.unshift((e) => { const a = e.charge.clone(), dir = p0.clone().sub(a).normalize(); g.position.copy(a); g.quaternion.setFromUnitVectors(Y, V(0, dir.y, dir.z).normalize()); a.addScaledVector(dir, 0.07); this.depart.cable ??= a.distanceTo(p0); e.course = Math.max(0, a.distanceTo(p0) - this.depart.cable); tend(cable, a, p0); tend(cpile, V(0, 0.12 + 16 * 0.028 + e.course, zt), V(0, poulieY, zt)); });
   }
   'leg-extension'({ siegeY, dossierZ, bord, boudin }) {
     const zs = (dossierZ + bord) / 2, l = bord - dossierZ, kg = this.f.charge?.kg || 40;
@@ -115,11 +137,35 @@ export class Materiel {
     for (const s of [-1, 1]) { const x = s * 0.29, z = val(this.f.mains.z, 0), y = val(this.f.mains.y, 0); this.tube(V(x, y, z - 0.09), V(x, y, z + 0.09), 0.014, 'caoutchouc', { nom: 'une poignée', tenu: true }); this.tube(V(x, y, z - 0.08), V(s * 0.17, siegeY - 0.09, z - 0.08), 0.013, 'acier'); }
     const zp = dossierZ - 0.5, xp = -0.1; for (const s of [-1, 1]) this.boite([0.05, 1.35, 0.06], 'cadre', V(xp + s * 0.14, 0.7, zp)); this.boite([0.33, 0.06, 0.06], 'cadre', V(xp, 1.38, zp)); this.boite([0.4, 0.05, 0.3], 'cadre', V(xp, 0.037, zp)); this.pile(xp, zp, 1.36, 16, Math.max(1, Math.min(16, Math.round(kg / 5))));
     // bras mobile : son axe est celui du genou, le boudin reste devant le tibia
-    const bras = new THREE.Group(); this.groupe.add(bras); const R = 0.05, roul = this.rond(R, 0.36, 'mousse', V(0, 0, 0), { parent: bras, nom: 'le boudin', appui: true, b: 0.014 }), barreau = this.piece(cylindre(0.013, 0.62), 'acier', V(-0.06, 0, 0), bras), levier = this.boite([0.03, 1, 0.05], 'cadre', V(-0.35, 0, 0), { parent: bras }), axe = this.piece(cylindre(0.06, 0.05), 'cadre', V(-0.35, 0, 0), bras), moyeu = this.piece(cylindre(0.035, 0.2), 'acier', V(-0.3, 0, 0), bras); this.boite([0.2, 0.06, 0.06], 'cadre', V(-0.25, siegeY - 0.11, bord - 0.12)); let a0;
+    const bras = new THREE.Group(); this.groupe.add(bras); const R = 0.05, roul = this.rond(R, 0.36, 'mousse', V(0, 0, 0), { parent: bras, nom: 'le boudin', appui: true, b: 0.014 }), barreau = this.piece(cylindre(0.013, 0.62), 'acier', V(-0.06, 0, 0), bras), levier = this.boite([0.03, 1, 0.05], 'cadre', V(-0.35, 0, 0), { parent: bras }), axe = this.piece(cylindre(0.06, 0.05), 'cadre', V(-0.35, 0, 0), bras), moyeu = this.piece(cylindre(0.035, 0.2), 'acier', V(-0.3, 0, 0), bras); this.boite([0.2, 0.06, 0.06], 'cadre', V(-0.25, siegeY - 0.11, bord - 0.12));
     this.mobiles.push((e) => { const k = e.cotes['.L'], g = k.genou, t = k.cheville.clone().sub(g).setX(0), lg = t.length(); t.normalize(); const n = V(0, t.z, -t.y).multiplyScalar(-1); if (n.z < 0 && t.y < -0.2) n.negate(); if (t.y >= -0.2 && n.y < 0) n.negate();
       const d = lg - boudin, m = V(0, g.y, g.z), c = m.clone().addScaledVector(t, d).addScaledVector(n, R + 0.045); roul.position.copy(c); barreau.position.set(-0.06, c.y, c.z); axe.position.set(-0.35, m.y, m.z); moyeu.position.set(-0.32, m.y, m.z);
-      const v = c.clone().sub(m); levier.position.set(-0.35, (c.y + m.y) / 2, (c.z + m.z) / 2); levier.scale.y = v.length() + 0.04; levier.rotation.x = Math.atan2(v.z, v.y); const an = Math.atan2(t.z, -t.y); a0 ??= this.course0 ?? an; e.course = Math.max(0, an - a0) * 0.2; });
+      const v = c.clone().sub(m); levier.position.set(-0.35, (c.y + m.y) / 2, (c.z + m.z) / 2); levier.scale.y = v.length() + 0.04; levier.rotation.x = Math.atan2(v.z, v.y); const an = Math.atan2(t.z, -t.y); this.depart.tibia ??= an; e.course = Math.max(0, an - this.depart.tibia) * 0.2; });
   }
+  /** Machine décrite par ses pièces, toutes données à leur place au départ du geste (mètres, x côté, y haut, z devant).
+   *  `suit` déplace une pièce avec une partie du corps ou la charge ; avec `pivot`, elle tourne autour de ce point au lieu de glisser. */
+  machine({ cle, nom, pieces }) {
+    if (cle && !pieces) { const m = Object.hasOwn(MACHINES, cle) && MACHINES[cle]; if (!m) { this.alertes.push(`Machine inconnue : ${cle}`); return; } ({ nom, pieces } = m); } nom ||= 'la machine';
+    const faute = fautePieces(pieces); if (faute) { this.alertes.push(`${nom} : ${faute}`); return; }
+    pieces.forEach((q, i) => {
+      const n = q.nom || nom, pos = q.p ? V(...q.p) : null, mat = q.matiere || (q.forme === 'coussin' || q.forme === 'rouleau' ? 'mousse' : 'cadre'); let g = this.groupe;
+      if (q.suit) { const cle = `${q.suit}/${q.pivot || ''}`, id = 'g' + i + cle, piv = q.pivot && V(0, ...q.pivot); g = new THREE.Group(); this.groupe.add(g);
+        this.mobiles.push((e) => { const c = CIBLES[q.suit](e), c0 = (this.depart[id] ??= c.clone()); if (!piv) return void g.position.copy(c).sub(c0).setX(0); const a = Math.atan2(c0.z - piv.z, c0.y - piv.y), b = Math.atan2(c.z - piv.z, c.y - piv.y); g.rotation.x = b - a; g.position.copy(piv).sub(piv.clone().applyAxisAngle(X, b - a)); }); }
+      const opt = { parent: g, nom: q.decor ? undefined : n, appui: q.appui, tenu: q.tenu };
+      for (const s of q.miroir ? [1, -1] : [1]) {
+        const en = (a) => V(a[0] * s, a[1], a[2]);
+        if (q.forme === 'boite' || q.forme === 'coussin') this.boite(q.d, mat, en(q.p), { ...opt, rx: THREE.MathUtils.degToRad(q.angle || 0), r: q.forme === 'coussin' ? 0.028 : 0.006 });
+        else if (q.forme === 'tube') this.tube(en(q.a), en(q.b), q.r || 0.016, q.matiere || 'acier', opt);
+        else if (q.forme === 'rouleau') this.rond(q.r || 0.05, q.l || 0.2, mat, en(q.p), { ...opt, b: 0.012 });
+        else if (q.forme === 'disque') { const o = this.piece(disque(q.r || 0.225, q.l || 0.042), 'fonte', en(q.p), g); this.solides.push({ o, forme: 'cylindre', r: q.r || 0.225, l: (q.l || 0.042) / 2, nom: n, tol: 0.005 }); }
+        else if (q.forme === 'poulie') this.rond(q.r || 0.05, 0.022, 'caoutchouc', en(q.p), { parent: g });
+      }
+      if (q.forme === 'pile') { const c = CIBLES[q.cible || 'charge'], k = 'pile' + i, h = q.h || 1.5; this.mobiles.push((e) => { const x = c(e); e.course = Math.min(h - 0.65, x.distanceTo((this.depart[k] ??= x.clone()))); }); this.pile(pos.x, pos.z, h, 16, Math.max(1, Math.min(16, Math.round((this.f.charge?.kg || 40) / 5)))); }
+      if (q.forme === 'cable') { const o = this.piece(cylindre(0.003, 1), 'cable', V(0, 0, 0)), a = V(...q.a); this.cablePoint ??= a; this.mobiles.push((e) => { const b = CIBLES[q.cible || 'charge'](e); o.position.copy(a).lerp(b, 0.5); o.scale.x = a.distanceTo(b); o.quaternion.setFromUnitVectors(X, b.clone().sub(a).normalize()); }); }
+    });
+  }
+  /** À appeler quand la fiche change : retient la position de départ des pièces mobiles. */
+  prepare(mv) { this.depart = {}; const e = mv.pose(0); mv.c.mesh.updateMatrixWorld(true); this.maj(e); }
   maj(etat) { for (const m of this.mobiles) m(etat); this.groupe.updateMatrixWorld(true); }
 }
 /** Distance signée d'un point (m, négative = dedans) à un volume. */

@@ -2,6 +2,8 @@
   "cle": "squat-barre",
   "catalogue": 38,
   "nom": "Squat à la barre",
+  "geste": "squat",
+  "position": "debout",
   "effort": "retour",
   "tempo": {
     "depart": 0.4,
@@ -11,25 +13,13 @@
   },
   "equilibre": true,
   "bassin": {
-    "y": [
-      1.0,
-      0.55
-    ],
+    "y": [1.0, 0.57],
     "z": 0,
-    "angle": [
-      5,
-      47
-    ]
+    "angle": [5, 44]
   },
   "dos": {
-    "flexion": [
-      -4,
-      -6
-    ],
-    "tete": [
-      -2,
-      -18
-    ],
+    "flexion": [-4, -6],
+    "tete": [-2, -18],
     "omoplates": -18
   },
   "mains": {
@@ -61,15 +51,8 @@
     }
   ],
   "muscles": {
-    "principaux": [
-      "quadriceps",
-      "fessiers"
-    ],
-    "secondaires": [
-      "ischios",
-      "adducteurs",
-      "lombaires"
-    ]
+    "principaux": ["quadriceps", "fessiers"],
+    "secondaires": ["ischios", "adducteurs", "lombaires"]
   },
   "camera": {
     "azimut": 40,

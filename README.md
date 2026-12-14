@@ -1,33 +1,81 @@
 # Procedural Human Engine
 
-Outil de création d'exercices de musculation en 3D. Une fiche JSON décrit un exercice ; le moteur place le corps, les muscles, la charge et les machines, puis contrôle que le geste est possible.
+Boîte à outils pour créer des exercices de musculation animés en 3D. On choisit un geste, une position, une machine et un poids ; le moteur place le corps, calcule les contacts et les efforts, colore les muscles et signale ce qui est impossible.
 
-**État : en construction.** Le moteur et les contrôles tournent, 11 fiches pilotes sont en réglage. Le studio (interface) et l'export vidéo ne sont pas encore là.
+Un humain s'en sert dans le studio. Un modèle de langage s'en sert par MCP. Les deux passent par les mêmes fiches et les mêmes contrôles.
+
+## Démarrer
+
+```sh
+npm ci
+npm start      # construit la page, puis ouvre le studio sur http://127.0.0.1:8750
+npm test       # tous les contrôles
+```
+
+`dist/index.html` (créé par `npm run build`) marche aussi seul, sans serveur.
+
+## Piloter avec un LLM
+
+Serveur MCP local, sans dépendance ni réseau :
+
+```json
+{ "mcpServers": { "exercices": { "command": "node", "args": ["/chemin/vers/procedural-human-engine/ia/mcp.mjs"] } } }
+```
+
+| Outil | Rôle |
+| --- | --- |
+| `guide` | mode d'emploi court, gestes, positions, modèles prêts |
+| `chercher` | trouver dans les 697 exercices, par mot, muscle ou geste |
+| `lire` | résumé d'une fiche |
+| `creer` | nouvelle fiche, en partant du modèle le plus proche |
+| `modifier` | changer quelques réglages |
+| `ajuster` | réparation automatique des contacts, sans IA |
+| `machine` | dessiner ou lire une machine |
+| `voir` | petit croquis de contrôle |
+| `valider` | marque la fiche terminée, refusé s'il reste une erreur |
+
+Le modèle ne donne que des choix. Les calculs, les contrôles et les réparations se font sans IA.
 
 ## Dossiers
 
 | Dossier | Contenu |
 | --- | --- |
-| `moteur/` | corps, mouvement, matériel, contrôle biomécanique |
+| `savoir/ontologie.json` | muscles, articulations, gestes, positions, résistances, et leurs liens |
 | `exercices/` | une fiche JSON par exercice |
+| `machines/` | une machine JSON, faite de pièces simples |
 | `catalogue/` | les 697 exercices à couvrir |
-| `outils/` | contrôle en ligne de commande, fabrication du corps |
+| `moteur/` | corps, mouvement, matériel, contrôle biomécanique |
+| `studio/` | l'interface, l'export image et vidéo |
+| `ia/` | les outils pour LLM : MCP et serveur local |
+| `outils/` | contrôle en ligne de commande, fabrication de la page et du corps |
 
-## Commandes
+## Ce qui est contrôlé
 
-```sh
-npm ci
-node outils/controle.mjs      # contrôle toutes les fiches
-node outils/controle.mjs -v   # avec le détail
-```
+- Les mains tiennent la charge, les pieds et le corps touchent leurs appuis.
+- Rien ne traverse le corps, l'équilibre tient, les articulations restent dans leurs limites.
+- Le mouvement est bien celui du geste annoncé, et la posture celle annoncée.
+- Le nom dit vrai : « prise large », « assis », « incliné » ou « front squat » doivent se voir dans le mouvement.
+- Les muscles colorés correspondent au geste et aux efforts calculés.
 
-## Limites du calcul d'effort
+## Limites
 
-Calcul simplifié : corps immobile à chaque instant, un seul sujet de 80 kg. Les forces de référence sont des réglages de départ, sans source publiée à ce stade. Il sert à repérer les incohérences, pas à donner un avis médical.
+- Calcul d'effort simplifié : corps immobile à chaque instant, un seul sujet de 80 kg et 1,80 m. Les forces de référence sont des réglages de départ, sans source publiée. Ce n'est pas un avis médical.
+- Les liens entre muscles et gestes sont à faire relire par une personne du métier.
+- « Valide » veut dire cohérent pour ces contrôles, pas approuvé par un coach. Il faut toujours regarder l'image.
+- Les deux côtés du corps bougent pareil : fentes, alternés et exercices à un bras ou une jambe ne sont pas encore possibles. Le contrôle les refuse.
+- Pas d'intégration continue : lance `npm test` avant d'envoyer.
+- Le catalogue est une liste de travail : seuls les exercices du dossier `exercices/` existent en 3D.
 
 ## Droits
 
-- Corps : données MakeHuman, CC0. Le code AGPL de MakeHuman n'est pas utilisé.
-- Catalogue : Exercise data by MoveKit (https://movekit.com), licensed under CC BY 4.0. Voir `catalogue/ATTRIBUTION.md`.
-- Aucune image ni vidéo MoveKit dans ce dépôt.
-- three.js : MIT.
+Aucune image ni vidéo MoveKit dans ce dépôt. Les mouvements sont réglés ici.
+
+| Source | Usage | Licence |
+| --- | --- | --- |
+| [MakeHuman](https://static.makehumancommunity.org/) | données du corps (le code AGPL n'est pas utilisé) | CC0 |
+| [MoveKit](https://movekit.com) | liste des exercices | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Uberon](https://obofoundry.org/ontology/uberon) | identifiants des muscles et articulations | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [MuscleExerciseOntology](https://github.com/MichLadd/MuscleExerciseOntology) | inspiration des relations, aucun fichier repris | MIT |
+| [three.js](https://threejs.org) | affichage 3D | MIT |
+
+Exercise data by MoveKit (https://movekit.com), licensed under CC BY 4.0. Voir `catalogue/ATTRIBUTION.md`.

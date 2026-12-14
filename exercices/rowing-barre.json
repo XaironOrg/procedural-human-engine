@@ -2,6 +2,8 @@
   "cle": "rowing-barre",
   "catalogue": 20,
   "nom": "Rowing buste penché en supination à la barre",
+  "geste": "tirage-horizontal",
+  "position": "penche",
   "effort": "aller",
   "tempo": {
     "depart": 0.2,
@@ -18,10 +20,7 @@
   "dos": {
     "flexion": -4,
     "tete": -18,
-    "omoplates": [
-      6,
-      -16
-    ]
+    "omoplates": [6, -16]
   },
   "mains": {
     "mode": "prise",
@@ -45,14 +44,8 @@
   "charge": {
     "sur": "bassin",
     "kg": 60,
-    "y": [
-      -0.36,
-      -0.06
-    ],
-    "z": [
-      0.37,
-      0.22
-    ]
+    "y": [-0.36, -0.06],
+    "z": [0.37, 0.22]
   },
   "materiel": [
     {
@@ -60,16 +53,8 @@
     }
   ],
   "muscles": {
-    "principaux": [
-      "dorsaux",
-      "haut-dos"
-    ],
-    "secondaires": [
-      "biceps",
-      "epaules-arriere",
-      "trapezes",
-      "lombaires"
-    ]
+    "principaux": ["dorsaux", "haut-dos"],
+    "secondaires": ["biceps", "epaules-arriere", "trapezes", "lombaires"]
   },
   "camera": {
     "azimut": 130,

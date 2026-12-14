@@ -1,0 +1,67 @@
+{
+  "cle": "machine-chest-press",
+  "catalogue": 180,
+  "nom": "Développé pectoraux à la machine",
+  "geste": "poussee-horizontale",
+  "position": "assis-dossier",
+  "effort": "aller",
+  "tempo": {
+    "depart": 0.2,
+    "aller": 1.3,
+    "arrivee": 0.4,
+    "retour": 2.2
+  },
+  "appuiDos": true,
+  "bassin": {
+    "y": 0.552,
+    "z": 0,
+    "angle": -16
+  },
+  "dos": {
+    "flexion": 4,
+    "tete": 4,
+    "omoplates": [-6, 6]
+  },
+  "mains": {
+    "mode": "prise",
+    "largeur": 0.32,
+    "prise": 0,
+    "poignet": 0,
+    "coudes": {
+      "x": 1,
+      "y": -0.4,
+      "z": -0.2
+    }
+  },
+  "jambes": {
+    "mode": "pose",
+    "ecart": 0.2,
+    "avance": 0.42,
+    "hauteur": 0,
+    "ouverture": 8,
+    "genoux": 10,
+    "poleHaut": 1
+  },
+  "charge": {
+    "sur": "libre",
+    "kg": 50,
+    "y": [0.98, 0.987, 1.02],
+    "z": [0.22, 0.36, 0.5],
+    "resistance": "direction",
+    "direction": [0, -1]
+  },
+  "materiel": [
+    {
+      "type": "machine",
+      "cle": "developpe-assis"
+    }
+  ],
+  "muscles": {
+    "principaux": ["pectoraux"],
+    "secondaires": ["epaules-avant", "triceps", "dentele"]
+  },
+  "camera": {
+    "azimut": 50,
+    "hauteur": 14
+  }
+}

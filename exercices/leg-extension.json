@@ -2,6 +2,8 @@
   "cle": "leg-extension",
   "catalogue": 183,
   "nom": "Leg extension à la machine",
+  "geste": "extension-genou",
+  "position": "assis-dossier",
   "effort": "aller",
   "tempo": {
     "depart": 0.2,
@@ -35,14 +37,8 @@
   },
   "jambes": {
     "mode": "libre",
-    "hanche": [
-      78,
-      78
-    ],
-    "genou": [
-      95,
-      8
-    ],
+    "hanche": [78, 78],
+    "genou": [95, 8],
     "ecart": 3,
     "cheville": 0
   },
@@ -62,9 +58,7 @@
     }
   ],
   "muscles": {
-    "principaux": [
-      "quadriceps"
-    ],
+    "principaux": ["quadriceps"],
     "secondaires": []
   },
   "camera": {
