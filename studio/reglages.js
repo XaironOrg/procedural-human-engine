@@ -24,6 +24,8 @@ export const GESTE = [
     deg('jambes.pied', 'Semelle inclinée (0 sol, 90 mur)', 0, 170, { si: pose }), deg('jambes.ouverture', 'Pointes ouvertes', -20, 60, { d: 10, si: pose }), deg('jambes.genoux', 'Genoux ouverts', -30, 80, { d: 10, si: pose }), deg('jambes.talon', 'Talon levé', 0, 85, { si: pose }),
     deg('jambes.hanche', 'Hanche pliée', -30, 130, { si: libre }), deg('jambes.genou', 'Genou plié', 0, 150, { si: (f) => libre(f) || genouPose(f) }), deg('jambes.ecart', 'Cuisses écartées', -10, 60, { d: 4, si: libre }), deg('jambes.cheville', 'Cheville', -40, 60, { si: libre }), deg('jambes.orteils', 'Orteils pliés', 0, 95, { si: libre }) ] },
 ];
+/** Côté droit réglé à part (un bras, alterné, fente). Ses réglages de bras et de jambes reprennent ceux de GESTE sous « droite. ». */
+export const DROITE = { titre: 'Côté droit', l: [oui('droite.inverse', 'Fait le geste à contretemps (alterné)'), oui('droite.mainLibre', 'La main droite ne tient rien')] };
 export const CHARGE = { titre: 'Charge', l: [
   { c: 'charge.kg', n: 'Poids total', min: 0, max: 250, pas: 2.5, u: 'kg', fixe: true },
   choix('charge.sur', 'La charge suit', [['libre', 'une trajectoire'], ['bras', 'les bras tendus'], ['dos', 'le haut du dos'], ['tronc', 'le buste'], ['bassin', 'le bassin'], ['arc', 'un arc de cercle'], ['mains', 'les mains'], ['fixe', 'rien, elle est fixe']]),

@@ -41,3 +41,4 @@ dialog{border:0;border-radius:10px;padding:20px;width:min(430px,94vw);color:inhe
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .place{display:flex;flex-wrap:wrap;gap:6px}
+#contenu h3{font-size:13px;margin:14px 0 4px;font-weight:600;color:var(--doux)}.pareil{margin-top:10px}.segments.cotes{margin:4px 0 8px}

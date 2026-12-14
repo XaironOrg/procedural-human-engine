@@ -7,7 +7,7 @@ import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { HorizontalBlurShader } from 'three/addons/shaders/HorizontalBlurShader.js';
 import { VerticalBlurShader } from 'three/addons/shaders/VerticalBlurShader.js';
-import { Corps, V } from './corps.js'; import { Mouvement, phase } from './mouvement.js'; import { Materiel, materiaux } from './materiel.js'; import { activation } from './muscles.js';
+import { Corps, V } from './corps.js'; import { Mouvement, phase, cote } from './mouvement.js'; import { Materiel, materiaux } from './materiel.js'; import { activation } from './muscles.js';
 
 export const FOND = '#e9e9e7';
 // Ombres plus douces : 16 échantillons au lieu de 5
@@ -81,7 +81,7 @@ export class Rendu {
   charge(f) {
     this.f = f; const sig = JSON.stringify([f.materiel, f.charge?.kg, f.charge?.sur === 'dos', f.materiel?.some((m) => m.type === 'leg-extension') && f.mains]);
     if (sig !== this.sig) { this.sig = sig; if (this.materiel) { this.scene.remove(this.materiel.groupe); this.materiel.groupe.traverse((o) => o.geometry?.dispose()); } this.materiel = new Materiel(f, this.mats); this.scene.add(this.materiel.groupe); }
-    this.corps.colore(activation(f.muscles)); this.mouvement.charge(f); this.mesure(); return this;
+    this.corps.colore(activation(f.muscles), activation(cote(f, '.R').muscles)); this.mouvement.charge(f); this.mesure(); return this;
   }
   /** Volume occupé pendant tout le geste : sert au cadrage et aux ombres. */
   mesure() {

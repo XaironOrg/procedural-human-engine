@@ -56,14 +56,31 @@ Le modèle ne donne que des choix. Les calculs, les contrôles et les réparatio
 - Le mouvement est bien celui du geste annoncé, et la posture celle annoncée.
 - Le nom dit vrai : « prise large », « assis », « incliné » ou « front squat » doivent se voir dans le mouvement.
 - Les muscles colorés correspondent au geste et aux efforts calculés.
+- Chaque côté du corps est calculé à part : contacts, limites, efforts, muscles colorés, et l'équilibre aussi sur le côté. « Un bras », « unilatéral », « alterné » ou « fente » dans le nom exigent des côtés différents, et des côtés différents exigent un nom qui le dit.
+
+## Un seul côté
+
+Par défaut, les deux côtés font la même chose. Le bloc `droite` d'une fiche ne change que le côté droit :
+
+| Réglage | Effet |
+| --- | --- |
+| `droite.mains`, `droite.jambes` | mêmes réglages que `mains` et `jambes`, pour le côté droit seulement |
+| `droite.inverse` | le côté droit fait le geste à contretemps (alterné) |
+| `droite.mainLibre` | la main droite ne tient rien ; toute la charge est à gauche |
+| `droite.muscles` | muscles colorés du côté droit |
+
+Exemples : `exercices/barbell-split-squat.json` (fente), `alternating-hammer-curl.json` (alterné), `dumbbell-standing-single-arm-curl.json` (un bras). Une fiche sans bloc `droite` donne exactement le même résultat qu'avant : `tests/symetrie.test.mjs` le vérifie sur les 22 premières fiches.
 
 ## Limites
 
 - Calcul d'effort simplifié : corps immobile à chaque instant, un seul sujet de 80 kg et 1,80 m. Les forces de référence sont des réglages de départ, sans source publiée. Ce n'est pas un avis médical.
 - Les liens entre muscles et gestes sont à faire relire par une personne du métier.
 - « Valide » veut dire cohérent pour ces contrôles, pas approuvé par un coach. Il faut toujours regarder l'image.
-- Les deux côtés du corps bougent pareil : fentes, alternés et exercices à un bras ou une jambe ne sont pas encore possibles. Le contrôle les refuse.
-- Pas d'intégration continue : lance `npm test` avant d'envoyer.
+- Un alterné est un va-et-vient : quand un bras monte, l'autre descend. Un alterné où chaque côté fait sa répétition à son tour, comme la fente avant alternée, n'est pas encore possible.
+- En fente, le pied posé à plat porte deux fois plus que le pied sur la pointe. C'est un réglage de départ, sans mesure publiée. Quand les pieds sont presque au même niveau, la répartition passe peu à peu du partage sous le centre de gravité au levier entre les pieds, sur 30 cm de décalage.
+- Une jambe droite réglée à part est refusée avec un plateau poussé par les pieds, un pont sur les hanches ou un boudin (`charge.resistance` `pieds`, `bassin`, `tibia`, `tibia-arriere`), et un côté droit réglé à part avec le corps porté par la pointe des pieds (`jambes.ancre`) : ces appuis partagent encore la charge moitié-moitié entre les côtés.
+- La jambe droite réglée à part empêche de changer de position d'un clic ; le pli du genou imposé (`jambes.genou`) se règle sur la jambe gauche.
+- L'intégration continue (`.github/workflows/ci.yml`, job `controles`) lance les tests et la fabrication de la page sur chaque PR ; lance quand même `npm test` avant d'envoyer.
 - Le catalogue est une liste de travail : seuls les exercices du dossier `exercices/` existent en 3D.
 
 ## Droits

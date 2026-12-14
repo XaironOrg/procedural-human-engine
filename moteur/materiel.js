@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { V } from './corps.js';
-import { val } from './mouvement.js';
+import { val, cote } from './mouvement.js';
 
 const Y = V(0, 1, 0), X = V(1, 0, 0);
 /** Disques en fonte : [kg, rayon, épaisseur] (m). */
@@ -87,6 +87,7 @@ export class Materiel {
   halteres() {
     const kg = (this.f.charge?.kg || 16) / 2, tete = Math.max(0.3, (kg - 0.7) / 2), r = Math.cbrt(tete / 6200 / (1.1 * Math.PI)), l = 1.1 * r;
     for (const [c, s] of [['.L', 1], ['.R', -1]]) {
+      if (!cote(this.f, c).tient) continue; // main libre : pas d'haltère
       const g = new THREE.Group(); this.groupe.add(g); this.rond(0.014, 0.15, 'acier', V(0, 0, 0), { parent: g, nom: 'un haltère', tenu: true });
       for (const t of [-1, 1]) { this.rond(0.024, 0.012, 'acier', V(t * 0.068, 0, 0), { parent: g, b: 0.003 }); this.rond(r, l, 'fonte', V(t * (0.073 + l / 2), 0, 0), { parent: g, b: 0.006, nom: 'un haltère', tol: 0.02, tenu: true }); }
       this.mobiles.push((e) => { const k = e.cotes[c]; g.position.copy(k.prise); g.quaternion.setFromUnitVectors(X, k.axePrise.clone().multiplyScalar(s)); });

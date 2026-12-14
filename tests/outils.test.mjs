@@ -27,8 +27,8 @@ test('HTTP : réservé à cette machine', async () => {
 test('HTTP : mêmes outils que MCP', async () => { const r = await http('/api/outil/chercher', { corps: { texte: 'curl', limite: 3 } }); assert.equal(r.code, 200); assert.match(JSON.parse(r.t).texte, /curl/i); });
 /* Défauts trouvés en laissant un petit modèle se servir de l'outil. */
 test('outil : matériel en écriture courte', async () => { const r = await outil('creer', { modele: 'elevations-laterales', cle: 'court', nom: 'Court', changements: { materiel: ['halteres'] } }); assert.ok(!r.isError, r.content[0].text); });
-test('outil : le modèle proposé suit le geste, le matériel et la posture', async () => {
-  for (const [catalogue, attendu] of [[136, /marteau/i], [108, /hip thrust/i], [404, /curl .*à la barre/i]]) { const r = await outil('creer', { catalogue, cle: `essai-${catalogue}` }); assert.ok(!r.isError, r.content[0].text); assert.match(r.content[0].text.split('\n')[0], attendu); }
+test('outil : le modèle proposé suit le geste, le matériel et la posture', async () => { // 136, curl marteau à un bras : le modèle à un bras passe avant le marteau à deux bras
+  for (const [catalogue, attendu] of [[136, /unilatéral/i], [94, /^Point de départ : Curl biceps aux haltères$/], [108, /hip thrust/i], [404, /curl .*à la barre/i]]) { const r = await outil('creer', { catalogue, cle: `essai-${catalogue}` }); assert.ok(!r.isError, r.content[0].text); assert.match(r.content[0].text.split('\n')[0], attendu); }
 });
 test('outil : un réglage sans effet est signalé', async () => { const r = await outil('creer', { modele: 'curl-barre', cle: 'sans-effet', nom: 'Sans effet', changements: { 'mains.coude': [10, 120] } }); assert.match(r.content[0].text, /SANS EFFET ici : mains\.coude/); });
 test('outil : mauvais geste ou mauvaise posture, jamais validé', async () => {
@@ -54,4 +54,13 @@ test('outil : le nom promet, le contrôle vérifie', async () => {
   assert.match(await cas(279, 'fs', {}), faute); assert.doesNotMatch(await cas(279, 'fs', { 'charge.cote': 'avant', 'bassin.angle': [4, 36], 'mains.largeur': 0.26, 'mains.poignet': -20, 'mains.prise': 0, 'mains.coudes': { x: 0.2, y: 0.1, z: 1 }, 'dos.omoplates': 10 }), faute); // barre derrière, puis devant
   assert.match(await cas(404, 'large', { 'mains.largeur': 0.24 }), faute); assert.doesNotMatch(await cas(404, 'large', { 'mains.largeur': 0.32 }), /ERREUR/);
   assert.match(await cas(351, 'uni', {}), faute); assert.equal((await outil('valider', { cle: 'uni' })).isError, true);
+});
+test('outil : régler un seul côté', async () => {
+  assert.match((await outil('guide', {})).content[0].text, /droite\.inverse/); assert.match((await outil('guide', { sujet: 'reglages' })).content[0].text, /droite\.mainLibre/);
+  const ch = { 'charge.kg': 12, 'droite.mainLibre': true, 'droite.mains.elevation': 4, 'droite.mains.plan': 90, 'droite.mains.coude': 8, 'droite.mains.prise': 90, 'droite.muscles.principaux': [], 'droite.muscles.secondaires': [] };
+  let r = await outil('creer', { modele: 'curl-halteres', cle: 'un-bras', nom: 'Curl à un bras', changements: ch }); assert.ok(!r.isError, r.content[0].text); assert.doesNotMatch(r.content[0].text, /ERREUR|SANS EFFET/);
+  assert.match((await outil('lire', { cle: 'un-bras' })).content[0].text, /"droite":\{"mainLibre":true/);
+  r = await outil('ajuster', { cle: 'un-bras', changements: { 'droite.mains.coude': 30 }, secondes: 2 }); assert.ok(!r.isError, r.content[0].text); assert.doesNotMatch(r.content[0].text, /ERREUR/);
+  r = await outil('modifier', { cle: 'un-bras', changements: { droite: null } }); assert.match(r.content[0].text, /ERREUR Le nom est respecté/); assert.equal((await outil('valider', { cle: 'un-bras' })).isError, true);
+  for (const c of [{ 'droite.mains.coude': 400 }, { 'droite.tete': 1 }, { 'droite.mains.toString': 1 }]) assert.equal((await outil('modifier', { cle: 'un-bras', changements: c })).isError, true, JSON.stringify(c));
 });
