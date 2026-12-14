@@ -36,6 +36,10 @@ test('un bras : les muscles colorés suivent chaque côté', () => {
 test('nom : « un bras », « unilatéral » ou « alterné » avec deux côtés pareils, refusé', () => {
   for (const [cle, n] of [['curl-halteres', 'Curl debout unilatéral à l’haltère'], ['curl-halteres', 'Curl à un bras'], ['curl-marteau', 'Curl marteau alterné aux haltères'], ['squat-barre', 'Fente statique à la barre']]) assert.ok(nom(essai(cle, n), false), n);
 });
+test('nom : « croisé », « chaque bras » ou « fente latérale » avec deux côtés pareils, refusé ; accepté quand les côtés diffèrent', () => {
+  for (const [cle, n] of [['curl-halteres', 'Curl croisé aux haltères'], ['curl-halteres', 'Curl chaque bras aux haltères'], ['squat-barre', 'Fente latérale à la barre']]) assert.ok(nom(essai(cle, n), false), n);
+  for (const [cle, n] of [[ALTERNE, 'Curl marteau croisé aux haltères'], [ALTERNE, 'Curl marteau chaque bras']]) assert.ok(!nom(essai(cle, n), false), n);
+});
 test('nom : des côtés différents sans le dire, refusé', () => { for (const [cle, n] of [[UN_BRAS, 'Curl debout à l’haltère'], [ALTERNE, 'Curl marteau aux haltères'], [FENTE, 'Squat à la barre']]) assert.ok(nom(essai(cle, n), false), n); });
 test('nom : un alterné n’est pas un exercice à un bras, ni l’inverse', () => { assert.ok(nom(essai(ALTERNE, 'Curl marteau unilatéral'), false)); assert.ok(nom(essai(UN_BRAS, 'Curl alterné'), false)); });
 test('équilibre : une charge lourde tenue loin sur le côté fait tomber', () => {
@@ -48,3 +52,22 @@ test('fiche : le bloc droite est contrôlé comme le reste', () => {
   g.droite = { muscles: { principaux: ['biceps', 'nuage'] } }; assert.match(fautes(g).join(), /nuage/);
   assert.equal(regleDe(f, 'droite.mains.coude').c, 'mains.coude'); const h = copie(f); h.droite.mains.poignet = 5; assert.deepEqual(sansEffet(h, ['droite.mains.coude', 'droite.mains.poignet']), ['droite.mains.poignet']);
 });
+/** Répartition du poids entre les pieds à p = 0, 0,5 et 1, une fois le pied droit réglé par `fn`. */
+const repartition = (cle, fn) => { const f = copie(fiches[cle]); f.droite = copie(f.droite || {}); f.droite.jambes = { ...f.droite.jambes }; fn(f.droite.jambes, f.jambes); mouvement.charge(f); return [0, 0.5, 1].map((p) => { const e = mouvement.pose(p), pc = {}; efforts(e, f, null, pc); return { w: partPieds(e)['.L'][0], quad: pc['.R'].quadriceps || 0, quadG: pc['.L'].quadriceps || 0 }; }); };
+test('pieds : un réglage à part sans décaler les pieds garde le poids partagé', () => {
+  for (const [nom, fn] of [['écart +2 cm', (d, g) => { d.ecart = g.ecart + 0.02; }], ['ouverture +1e-9', (d) => { d.ouverture = 10 + 1e-9; }], ['ouverture +1e-4', (d) => { d.ouverture = 10 + 1e-4; }], ['avance 1e-9', (d) => { d.avance = 1e-9; }], ['avance 1e-4', (d) => { d.avance = 1e-4; }]]) for (const x of repartition('squat-barre', fn)) {
+    assert.ok(Math.abs(x.w - 0.5) < 0.01, `${nom} : pied gauche ${x.w}`); assert.ok(Math.abs(x.quad - x.quadG) < 0.1 && (x.quadG < 0.3 || x.quad > 0.6), `${nom} : quadriceps ${x.quadG} / ${x.quad}`);
+  }
+});
+test('pieds : la répartition varie sans saut quand l’écart ou le recul du pied droit change', () => {
+  const pas = (nom, n, fn) => { let avant = null; for (let k = 0; k <= n; k++) { const r = repartition(...fn(k)); if (avant) r.forEach((x, i) => { assert.ok(Math.abs(x.w - avant[i].w) < 0.03 && Math.abs(x.quad - avant[i].quad) < 0.05, `${nom} ${k} : ${JSON.stringify([avant[i], x])}`); }); avant = r; } return avant; };
+  pas('écart', 100, (k) => ['squat-barre', (d, g) => { d.ecart = g.ecart + k * 2e-4; }]);
+  const fin = pas('fente', 120, (k) => [FENTE, (d, g) => { d.avance = g.avance - k * 0.005; }]);
+  assert.ok(Math.abs(fin[2].w - 2 / 3) < 0.02, `fente : pied avant ${fin[2].w}`);
+});
+test('pieds : plateau, pont, boudin ou appui sur la pointe des pieds avec une jambe à part, refusé clairement', () => {
+  const refuse = (b) => b.controles.some((c) => c.titre === 'Côté droit réglé à part' && c.niveau === 'erreur');
+  for (const [cle, bloc] of [['machine-leg-press', { jambes: { ouverture: 25 } }], ['hip-thrust-barre', { jambes: { avance: 0.7 } }], ['leg-extension', { jambes: { genou: [95, 60] } }], ['pompe', { jambes: { cheville: 10 } }], ['pompe', { mains: { largeur: 0.4 } }]]) { assert.ok(refuse(essai(cle, null, (f) => { f.droite = bloc; })), `${cle} ${JSON.stringify(bloc)}`); assert.ok(!refuse(essai(cle)), `${cle} sans bloc droite`); }
+  assert.ok(!refuse(essai('leg-extension', null, (f) => { f.droite = { mains: { coude: 40 } }; })), 'les mains ne changent rien au boudin');
+});
+

@@ -3,7 +3,7 @@
 // Les repères d'effort FORCE sont des réglages de départ, pas des mesures : ils servent à classer les muscles entre eux.
 import * as THREE from 'three';
 import { V } from './corps.js';
-import { COTES, MASSE, val, cote, appuiPied } from './mouvement.js';
+import { COTES, MASSE, val, cote, appuiPied, poidsPied } from './mouvement.js';
 import { distances } from './materiel.js';
 import { GROUPES, DU_CATALOGUE, CARTE, ACTIONS, capables, groupeDe, simple } from './muscles.js';
 
@@ -31,12 +31,16 @@ function forceMain(e, f, mat) {
   if (r.startsWith('tibia') || r === 'pieds' || r === 'bassin' || f.charge?.sur === 'dos') return () => V(0, 0, 0);
   return seule(() => V(0, (-e.kg * G) / n, 0));
 }
-/** Part du poids portée par chaque pied et point d'appui : pieds côte à côte, moitié chacun sous le centre de gravité ;
- *  pieds décalés (fente), par levier entre leurs points d'appui. */
+/** Décalage avant-arrière des appuis (m) à partir duquel la répartition se fait entièrement par levier. */
+export const DECALAGE_FENTE = 0.3;
+/** Part du poids portée par chaque pied et point d'appui. Pieds côte à côte : partage selon l'appui (pied à plat 2, sur la
+ *  pointe 1), sous le centre de gravité. Pieds décalés (fente) : levier entre leurs points d'appui. Entre les deux, passage
+ *  progressif selon le décalage, pour que la répartition ne saute pas quand les appuis sont presque au même niveau. */
 export function partPieds(e) {
-  const z = e.com.z, a = appuiPied(e.cotes['.L']), b = appuiPied(e.cotes['.R']);
-  if (a === b) return { '.L': [0.5, z], '.R': [0.5, z] };
-  const w = THREE.MathUtils.clamp((z - b) / (a - b), 0, 1); return { '.L': [w, a], '.R': [1 - w, b] };
+  const L = e.cotes['.L'], R = e.cotes['.R'], z = e.com.z, a = appuiPied(L), b = appuiPied(R);
+  const t = THREE.MathUtils.smoothstep(Math.abs(a - b), 0, DECALAGE_FENTE), w0 = poidsPied(L) / (poidsPied(L) + poidsPied(R));
+  const w = t === 0 ? w0 : w0 * (1 - t) + THREE.MathUtils.clamp((z - b) / (a - b), 0, 1) * t;
+  return { '.L': [w, z * (1 - t) + a * t], '.R': [1 - w, z * (1 - t) + b * t] };
 }
 
 /** Répartit un couple d'épaule entre les muscles capables de le produire (moindre fatigue, forces positives). */
@@ -144,6 +148,9 @@ export function controle(mv, mat, f = mv.f, { instants = 9 } = {}) {
   if (devant) dit(jambe < 0.02, 'La barre passe devant les jambes', jambe < 0.02 ? 'Trajet libre' : `Les jambes gênent la barre de ${mm(jambe)} : recule les hanches ou plie moins les genoux`, 'erreur', jambe * 100);
   dit(pene.size === 0, 'Le corps ne traverse pas le matériel', pene.size ? [...pene].map(([n, q]) => `${n} : ${mm(q.v)} à ${Math.round(q.p * 100)} % du geste`).join(' ; ') : `${mat.solides.length} pièces testées`, 'erreur', [...pene.values()].reduce((t, q) => t + q.v * 100, 0));
   for (const k of contact.values()) if (f.position !== 'assis' || k.nom !== 'le dossier du banc') dit(k.v < 0.015, `Contact avec ${k.nom}`, k.v < 0.015 ? 'Le corps reste appuyé' : `Le corps décolle de ${mm(k.v)}`, 'attention', k.v * 100);
+  const pont = { pieds: 'le plateau poussé par les pieds', bassin: 'le pont sur les hanches', tibia: 'le boudin poussé par les jambes', 'tibia-arriere': 'le boudin tiré par les jambes' }[f.charge?.resistance]; // ces appuis partagent encore la charge moitié-moitié entre les côtés
+  if (pont && f.droite?.jambes) dit(false, 'Côté droit réglé à part', `Le moteur ne sait pas encore répartir ${pont} entre deux jambes réglées différemment : les efforts seraient faux. Retire droite.jambes.`);
+  else if (f.jambes.ancre && (f.droite?.jambes || f.droite?.mains)) dit(false, 'Côté droit réglé à part', 'Le moteur ne sait pas encore répartir le corps porté entre les mains et la pointe des pieds quand les deux côtés diffèrent : les efforts seraient faux. Retire droite.mains et droite.jambes.');
   if (f.charge?.resistance === 'cable' && !mat.cablePoint) dit(false, 'Câble relié à une poulie', 'Ajoute la poulie haute, ou une machine avec une pièce « cable »');
   for (const a of mat.alertes) dit(false, 'Matériel', a);
   const bougeDe = (x, bras) => ({ bras, buste: f.appuiDos ? 0 : buste[1] - buste[0], coude: x.coude[1] - x.coude[0], genou: x.genou[1] - x.genou[0], hanche: x.hanche[1] - x.hanche[0], cheville: x.cheville[1] - x.cheville[0] });

@@ -31,7 +31,7 @@ env:
   ZIZMOR_VERSION: "1.33.1"
   UV_NO_PROGRESS: "1"
   # Plancher de la garde des tests : à relever quand des tests s'ajoutent, jamais à baisser sans raison écrite.
-  TESTS_MINIMUM: "87"
+  TESTS_MINIMUM: "91"
   NPM_CONFIG_AUDIT: "false"
   NPM_CONFIG_FUND: "false"
 

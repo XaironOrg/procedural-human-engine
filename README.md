@@ -77,7 +77,8 @@ Exemples : `exercices/barbell-split-squat.json` (fente), `alternating-hammer-cur
 - Les liens entre muscles et gestes sont à faire relire par une personne du métier.
 - « Valide » veut dire cohérent pour ces contrôles, pas approuvé par un coach. Il faut toujours regarder l'image.
 - Un alterné est un va-et-vient : quand un bras monte, l'autre descend. Un alterné où chaque côté fait sa répétition à son tour, comme la fente avant alternée, n'est pas encore possible.
-- En fente, le pied posé à plat porte deux fois plus que le pied sur la pointe. C'est un réglage de départ, sans mesure publiée.
+- En fente, le pied posé à plat porte deux fois plus que le pied sur la pointe. C'est un réglage de départ, sans mesure publiée. Quand les pieds sont presque au même niveau, la répartition passe peu à peu du partage sous le centre de gravité au levier entre les pieds, sur 30 cm de décalage.
+- Une jambe droite réglée à part est refusée avec un plateau poussé par les pieds, un pont sur les hanches ou un boudin (`charge.resistance` `pieds`, `bassin`, `tibia`, `tibia-arriere`), et un côté droit réglé à part avec le corps porté par la pointe des pieds (`jambes.ancre`) : ces appuis partagent encore la charge moitié-moitié entre les côtés.
 - La jambe droite réglée à part empêche de changer de position d'un clic ; le pli du genou imposé (`jambes.genou`) se règle sur la jambe gauche.
 - L'intégration continue (`.github/workflows/ci.yml`, job `controles`) lance les tests et la fabrication de la page sur chaque PR ; lance quand même `npm test` avant d'envoyer.
 - Le catalogue est une liste de travail : seuls les exercices du dossier `exercices/` existent en 3D.

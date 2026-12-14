@@ -940,7 +940,8 @@
   {"mots": "fente(s)?|bulgare|split", "sauf": "laterale", "mesure": "pieds-decales", "min": 0.3, "dit": "un pied devant l’autre, à 30 cm au moins", "regle": "jambes.avance pour le pied gauche, droite.jambes.avance pour le droit"},
   {"mots": "fente(s)? laterale(s)?", "mesure": "ecart-cotes", "min": 25, "dit": "une jambe plie plus que l’autre", "regle": "règle la jambe droite à part dans droite.jambes"},
   {"mots": "alterne(e|es|s)?", "mesure": "alterne", "min": 25, "dit": "les deux côtés font le geste chacun à leur tour", "regle": "droite.inverse true : le côté droit fait le geste à contretemps"},
-  {"mots": "unilateral(e|es|aux)?|(une|un) (jambe|bras|pied|main)", "mesure": "un-cote", "min": 25, "dit": "un côté travaille, l’autre non", "regle": "droite.mains ou droite.jambes pour le côté au repos, et droite.mainLibre true si la main droite ne tient rien"}
+  {"mots": "unilateral(e|es|aux)?|(une|un) (jambe|bras|pied|main)", "mesure": "un-cote", "min": 25, "dit": "un côté travaille, l’autre non", "regle": "droite.mains ou droite.jambes pour le côté au repos, et droite.mainLibre true si la main droite ne tient rien"},
+  {"mots": "chaque (jambe|bras|pied|main)|croise(e|es|s)?", "mesure": "ecart-cotes", "min": 25, "dit": "les deux côtés ne font pas la même chose", "regle": "règle le côté droit à part dans droite (droite.inverse true si chaque côté fait le geste à son tour)"}
  ],
  "asymetrie": {"mots": "unilateral(e|es|aux)?|alterne(e|es|s)?|(une|un|chaque) (jambe|bras|pied|main)|fente(s)?|bulgare|split|croise(e|es|s)?", "angle": 25, "pieds": 0.3, "dit": "Les deux côtés ne font pas la même chose, et le nom ne le dit pas", "regle": "Ajoute au nom « unilatéral », « alterné », « un bras », « une jambe » ou « fente », ou rends les deux côtés pareils (retire le bloc droite)"},
  "resistances": {
