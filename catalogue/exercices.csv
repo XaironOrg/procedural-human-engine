@@ -1,0 +1,698 @@
+﻿id;nom_fr;nom_en;materiel;muscles_principaux;muscles_secondaires;mouvement;niveau;un_cote;lot;statut;cle
+451;Copenhagen plank;Copenhagen Plank;Banc;Adducteurs;Sangle abdominale;Abdos et gainage;Avancé;oui;1;A faire;copenhagen-plank
+453;Dead bug aux haltères (lesté);Dead Bug (Weighted);Haltères;Sangle abdominale;;Abdos et gainage;Intermédiaire;oui;1;A faire;dead-bug-weighted
+127;Flexion latérale du buste aux haltères;Dumbbell Side Bend;Haltères;Sangle abdominale;;Abdos et gainage;Débutant;oui;1;A faire;dumbbell-side-bend
+466;Planche latérale à l'haltère;Dumbbell Side Plank;Haltères;Sangle abdominale;Épaules, Fessiers;Abdos et gainage;Intermédiaire;oui;1;A faire;dumbbell-side-plank
+132;Relevé de buste à l'haltère;Dumbbell Situp;Haltères;Sangle abdominale;;Abdos et gainage;Intermédiaire;non;1;A faire;dumbbell-situp
+457;Crunch décliné à l’haltère (derrière la tête);Dumbbell Decline Crunch (Behind Head);Haltères, Banc;Sangle abdominale;;Abdos et gainage;Intermédiaire;non;1;A faire;dumbbell-decline-crunch-behind-head
+228;Bird dog;Bird Dog;Poids du corps;Sangle abdominale, Lombaires;Fessiers, Épaules;Abdos et gainage;Débutant;oui;1;A faire;bird-dog
+567;Crunch;Crunches;Poids du corps;Sangle abdominale;;Abdos et gainage;Débutant;non;1;A faire;crunches
+515;Crunch inversé;Reverse Crunch;Poids du corps;Sangle abdominale;;Abdos et gainage;Intermédiaire;non;1;A faire;reverse-crunch
+255;Dead bug au poids du corps;Dead Bug;Poids du corps;Sangle abdominale;;Abdos et gainage;Débutant;oui;1;A faire;dead-bug
+611;Hollow body;Hollow Body Hold;Poids du corps;Sangle abdominale;Quadriceps, Fessiers, Lombaires, Épaules;Abdos et gainage;Intermédiaire;non;1;A faire;hollow-body-hold
+517;Planche RKC;RKC Plank;Poids du corps;Sangle abdominale;Fessiers, Épaules;Abdos et gainage;Avancé;non;1;A faire;rkc-plank
+149;Planche bras tendus;Hand Plank;Poids du corps;Sangle abdominale;Épaules, Fessiers;Abdos et gainage;Débutant;non;1;A faire;hand-plank
+144;Planche latérale sur le coude;Elbow Side Plank;Poids du corps;Sangle abdominale;;Abdos et gainage;Débutant;oui;1;A faire;elbow-side-plank
+278;Planche sur les coudes;Front Plank on Elbows;Poids du corps;Sangle abdominale;Épaules, Fessiers, Quadriceps;Abdos et gainage;Débutant;non;1;A faire;front-plank
+576;Relevé de buste;Sit-Up;Poids du corps;Sangle abdominale;Quadriceps;Abdos et gainage;Débutant;non;1;A faire;sit-up
+687;Relevé de jambes allongé, jambes tendues;Lying Leg Raise, straight legs;Poids du corps;Sangle abdominale;Quadriceps, Adducteurs;Abdos et gainage;Débutant;non;1;A faire;lying-straight-leg-raise
+204;Superman au poids du corps;Supermans;Poids du corps;Lombaires;Fessiers, Ischio-jambiers;Abdos et gainage;Débutant;non;1;A faire;supermans
+399;V-up;V-Up;Poids du corps;Sangle abdominale;Quadriceps;Abdos et gainage;Intermédiaire;non;1;A faire;v-up
+258;Crunch décliné;Decline Crunch;Poids du corps, Banc;Sangle abdominale;;Abdos et gainage;Débutant;non;1;A faire;decline-crunch
+594;Dragon flag (sur banc);Dragon Flag (bench-anchored);Poids du corps, Banc;Sangle abdominale;Dos;Abdos et gainage;Avancé;non;1;A faire;bench-dragon-flag
+624;Flexion latérale du buste sur banc à lombaires à 45° (hyperextension latérale);45° Roman Chair Side Bend (oblique hyperextension);Poids du corps, Banc;Sangle abdominale;Lombaires;Abdos et gainage;Débutant;oui;1;A faire;roman-chair-45-degree-side-bend
+260;Relevé de buste sur banc décliné;Decline Sit-Up;Poids du corps, Banc;Sangle abdominale;Quadriceps;Abdos et gainage;Débutant;non;1;A faire;decline-sit-up
+510;Relevé de buste avec développé à la barre;Press Sit-Up;Barre, Disque de musculation;Sangle abdominale;Épaules, Triceps;Abdos et gainage, Poussée;Intermédiaire;non;1;A faire;press-sit-up
+51;Abduction de hanche au poids du corps;Bodyweight Hip Abduction;Poids du corps;Fessiers;;Abduction de hanche;Débutant;non;1;A faire;bodyweight-hip-abduction
+479;Fire hydrant;Fire Hydrants;Poids du corps;Fessiers;Sangle abdominale;Abduction de hanche;Débutant;non;1;A faire;fire-hydrants
+40;Soulevé de terre jambes tendues à la barre;Barbell Stiff Leg Deadlifts;Barre;Fessiers, Ischio-jambiers;Sangle abdominale, Lombaires;Charnière de hanche;Intermédiaire;non;1;A faire;barbell-stiff-leg-deadlifts
+223;Soulevé de terre roumain à la barre;Barbell Romanian Deadlift;Barre;Ischio-jambiers, Fessiers;Sangle abdominale, Dos, Lombaires, Trapèzes, Avant-bras;Charnière de hanche;Intermédiaire;non;1;A faire;barbell-romanian-deadlift
+582;Soulevé de terre sumo à la barre;Sumo Deadlift;Barre;Fessiers, Quadriceps, Adducteurs;Ischio-jambiers, Lombaires, Trapèzes;Charnière de hanche;Débutant;non;1;A faire;sumo-deadlift
+24;Soulevé de terre à la barre;Barbell Deadlift;Barre;Fessiers, Ischio-jambiers, Lombaires;Quadriceps, Trapèzes, Avant-bras, Sangle abdominale;Charnière de hanche;Intermédiaire;non;1;A faire;barbell-deadlift
+395;Soulevé de terre à la barre hexagonale;Trap Bar Deadlift;Barre;Ischio-jambiers, Fessiers, Quadriceps;Dos, Trapèzes, Sangle abdominale, Avant-bras;Charnière de hanche;Débutant;non;1;A faire;trap-bar-deadlift
+454;Soulevé de terre roumain en déficit à la barre;Romanian Deadlift from Deficit;Barre, Disque de musculation;Ischio-jambiers, Fessiers;Lombaires, Trapèzes, Avant-bras, Adducteurs, Quadriceps;Charnière de hanche;Intermédiaire;non;1;A faire;deficit-barbell-romanian-deadlift
+33;Rack pull à la barre;Barbell Rack Pull;Barre, Rack à squat;Trapèzes, Dos, Fessiers;Lombaires, Ischio-jambiers, Sangle abdominale;Charnière de hanche;Débutant;non;1;A faire;barbell-rack-pull
+585;Good morning à l'haltère;Dumbbell Good Morning;Haltères;Ischio-jambiers, Fessiers;Lombaires, Mollets;Charnière de hanche;Intermédiaire;non;1;A faire;dumbbell-good-morning
+265;Soulevé de terre aux haltères;Dumbbell Deadlift;Haltères;Ischio-jambiers, Fessiers;Mollets, Sangle abdominale, Trapèzes, Avant-bras, Lombaires;Charnière de hanche;Débutant;non;1;A faire;dumbbell-deadlift
+471;Soulevé de terre jambes tendues aux haltères;Stiff-Legged Dumbbell Deadlift;Haltères;Ischio-jambiers;Fessiers, Lombaires, Mollets, Avant-bras;Charnière de hanche;Intermédiaire;non;1;A faire;dumbbell-stiff-leg-deadlift
+93;Soulevé de terre roumain croisé à l'haltère;Dumbbell Cross Body Romanian Deadlift;Haltères;Fessiers, Ischio-jambiers;Sangle abdominale;Charnière de hanche;Intermédiaire;oui;1;A faire;dumbbell-cross-body-romanian-deadlift
+300;Soulevé de terre roumain en appui décalé aux haltères;Kickstand Dumbbell Romanian Deadlift;Haltères;Ischio-jambiers, Fessiers;Sangle abdominale, Mollets, Adducteurs;Charnière de hanche;Intermédiaire;oui;1;A faire;kickstand-dumbbell-romanian-deadlift
+290;Soulevé de terre roumain explosif aux haltères;Hip Hinge Speed Romanian Deadlift;Haltères;Ischio-jambiers, Fessiers;Sangle abdominale, Mollets, Trapèzes;Charnière de hanche;Intermédiaire;non;1;A faire;hip-hinge-speed-romanian-deadlift
+357;Soulevé de terre roumain sur une jambe aux haltères;Single-Leg Dumbbell Romanian Deadlift;Haltères;Ischio-jambiers, Fessiers;Sangle abdominale, Mollets;Charnière de hanche;Avancé;oui;1;A faire;single-leg-dumbbell-romanian-deadlift
+263;Extension lombaire aux haltères;Dumbbell Back Extension;Haltères, Banc;Lombaires;Fessiers, Ischio-jambiers;Charnière de hanche;Intermédiaire;non;1;A faire;dumbbell-back-extension
+99;Hip thrust en figure 4 talon surélevé à l'haltère;Dumbbell Figure Four Heels Elevated Hip Thrust;Haltères, Banc, Disque de musculation;Fessiers;;Charnière de hanche;Intermédiaire;oui;1;A faire;dumbbell-figure-four-heels-elevated-hip-thrust
+108;Hip thrust pieds surélevés à l'haltère;Dumbbell Feet-Elevated Hip Thrust;Haltères, Banc, Disque de musculation;Fessiers;Ischio-jambiers, Quadriceps;Charnière de hanche;Débutant;non;1;A faire;dumbbell-heels-elevated-hip-thrust
+166;Soulevé de terre roumain à la kettlebell;Kettlebell Romanian Deadlift;Kettlebell;Fessiers, Ischio-jambiers;Sangle abdominale, Lombaires;Charnière de hanche;Débutant;non;1;A faire;kettlebell-romanian-deadlift
+173;Soulevé de terre sumo à la kettlebell;Kettlebell Sumo Deadlift;Kettlebell;Fessiers;Sangle abdominale, Quadriceps, Adducteurs;Charnière de hanche;Débutant;non;1;A faire;kettlebell-sumo-deadlift
+174;Swing kettlebell;Kettlebell Swing;Kettlebell;Fessiers, Ischio-jambiers;Sangle abdominale;Charnière de hanche;Intermédiaire;non;1;A faire;kettlebell-swing
+163;Hip thrust à la kettlebell;Kettlebell Hip Thrust;Kettlebell, Banc;Fessiers;;Charnière de hanche;Débutant;non;1;A faire;kettlebell-hip-thrust
+276;Frog pump;Frog Pump;Poids du corps;Fessiers;Ischio-jambiers;Charnière de hanche;Débutant;non;1;A faire;frog-pump
+148;Good morning au poids du corps;Good Mornings;Poids du corps;Fessiers, Ischio-jambiers;Sangle abdominale, Lombaires;Charnière de hanche;Débutant;non;1;A faire;good-mornings
+359;Hip thrust sur une jambe au sol, jambe libre tendue;Single-Leg Hip Thrust;Poids du corps;Fessiers;Ischio-jambiers, Quadriceps, Sangle abdominale;Charnière de hanche;Intermédiaire;oui;1;A faire;single-leg-hip-thrust
+280;Pont fessier au poids du corps;Glute Bridge;Poids du corps;Fessiers;Ischio-jambiers, Sangle abdominale;Charnière de hanche;Débutant;non;1;A faire;glute-bridge
+358;Pont fessier sur une jambe;Single Leg Glute Bridge;Poids du corps;Fessiers;Ischio-jambiers, Sangle abdominale;Charnière de hanche;Débutant;oui;1;A faire;single-leg-glute-bridge
+48;Soulevé de terre au poids du corps;Bodyweight Deadlift;Poids du corps;Fessiers, Ischio-jambiers;Lombaires;Charnière de hanche;Débutant;non;1;A faire;bodyweight-deadlift
+199;Soulevé de terre roumain sur une jambe au poids du corps;Single Legged Romanian Deadlifts;Poids du corps;Fessiers, Ischio-jambiers;Sangle abdominale;Charnière de hanche;Débutant;oui;1;A faire;single-legged-romanian-deadlifts
+486;Éducatif de charnière de hanche;Hip Hinge Drill;Poids du corps;Fessiers;Ischio-jambiers, Lombaires;Charnière de hanche;Débutant;non;1;A faire;hip-hinge-drill
+178;Extension lombaire sur banc à 45°;Machine 45 Degree Back Extension;Poids du corps, Banc;Lombaires, Fessiers;Ischio-jambiers;Charnière de hanche;Débutant;non;1;A faire;machine-45-degree-back-extension
+211;Extension lombaire sur banc à 45°, bras croisés;Back Extension;Poids du corps, Banc;Lombaires;Fessiers, Ischio-jambiers;Charnière de hanche;Débutant;non;1;A faire;back-extension
+356;Extension lombaire sur une jambe;Single-Leg Back Extension;Poids du corps, Banc;Fessiers, Ischio-jambiers, Lombaires;;Charnière de hanche;Intermédiaire;oui;1;A faire;single-leg-back-extension
+337;Hyperextension inversée;Reverse Hyperextension;Poids du corps, Banc;Fessiers;Ischio-jambiers, Sangle abdominale;Charnière de hanche;Intermédiaire;non;1;A faire;reverse-hyperextension
+430;Pont fessier à la barre;Barbell Glute Bridge;Barre;Fessiers;Ischio-jambiers, Sangle abdominale;Charnière de hanche, Isolation;Intermédiaire;non;1;A faire;barbell-glute-bridge
+221;Hip thrust à la barre;Barbell Hip Thrust;Barre, Banc;Fessiers;Ischio-jambiers, Sangle abdominale;Charnière de hanche, Isolation;Intermédiaire;non;1;A faire;barbell-hip-thrust
+271;Hip thrust sur une jambe à l'haltère;Dumbbell Single Leg Hip Thrust;Haltères, Banc;Fessiers;Ischio-jambiers, Sangle abdominale;Charnière de hanche, Isolation;Intermédiaire;oui;1;A faire;dumbbell-single-leg-hip-thrust
+210;Hip thrust en appui décalé;B-Stance Hip Thrust;Poids du corps, Banc;Fessiers;Ischio-jambiers, Sangle abdominale;Charnière de hanche, Isolation;Intermédiaire;oui;1;A faire;b-stance-hip-thrust
+680;Devil press aux haltères;Devil Press;Haltères;Épaules, Pectoraux, Fessiers;Quadriceps, Triceps, Sangle abdominale, Ischio-jambiers;Charnière de hanche, Poussée;Avancé;non;1;A faire;devil-press
+129;Épaulé-développé unilatéral à l'haltère;Dumbbell Single Arm Clean And Press;Haltères;Fessiers, Quadriceps, Épaules;Trapèzes, Sangle abdominale, Triceps;Charnière de hanche, Poussée;Avancé;oui;1;A faire;dumbbell-single-arm-clean-and-press
+455;Épaulé-développé avec deux kettlebells;Kettlebell Clean & Press (Double);Kettlebell;Épaules, Fessiers;Triceps, Sangle abdominale, Ischio-jambiers;Charnière de hanche, Poussée;Avancé;non;1;A faire;double-kettlebell-clean-and-press
+287;Arraché en suspension à la barre;Hang Snatch;Barre;Quadriceps, Fessiers, Trapèzes;Épaules, Ischio-jambiers, Dos, Sangle abdominale, Triceps;Charnière de hanche, Tirage;Avancé;non;1;A faire;hang-snatch
+285;Hang clean à la barre;Hang Clean;Barre;Quadriceps, Fessiers, Trapèzes;Épaules, Ischio-jambiers, Dos, Sangle abdominale, Triceps;Charnière de hanche, Tirage;Intermédiaire;non;1;A faire;hang-clean
+286;Hang power clean à la barre;Hang Power Clean;Barre;Quadriceps, Fessiers, Trapèzes;Ischio-jambiers, Épaules, Sangle abdominale, Mollets, Avant-bras;Charnière de hanche, Tirage;Intermédiaire;non;1;A faire;hang-power-clean
+331;Power clean à la barre (sans développé au-dessus de la tête);Power Clean - no overhead press;Barre;Fessiers, Ischio-jambiers, Quadriceps;Trapèzes, Sangle abdominale, Épaules, Dos, Triceps;Charnière de hanche, Tirage;Avancé;non;1;A faire;power-clean
+374;Soulevé de terre en prise d'arraché à la barre;Snatch-Grip Deadlift;Barre;Ischio-jambiers, Fessiers, Dos;Trapèzes, Sangle abdominale, Avant-bras, Quadriceps;Charnière de hanche, Tirage;Avancé;non;1;A faire;snatch-grip-deadlift
+376;Tirage d'arraché à la barre;Snatch Pull;Barre;Trapèzes, Fessiers, Quadriceps;Ischio-jambiers, Dos, Sangle abdominale, Avant-bras;Charnière de hanche, Tirage;Intermédiaire;non;1;A faire;snatch-pull
+222;Fente arrière à la barre;Barbell Reverse Lunge;Barre;Quadriceps;Fessiers, Ischio-jambiers, Sangle abdominale, Mollets;Fente;Intermédiaire;oui;1;A faire;barbell-reverse-lunge
+592;Fente avant alternée à la barre;Barbell Lunges;Barre;Quadriceps;Fessiers, Ischio-jambiers, Sangle abdominale, Mollets;Fente;Intermédiaire;oui;1;A faire;barbell-forward-lunges
+433;Fente avant à la barre chargée;Barbell Lunge;Barre;Quadriceps;Fessiers, Ischio-jambiers, Sangle abdominale, Mollets;Fente;Intermédiaire;oui;1;A faire;barbell-lunge
+436;Fente marchée à la barre;Barbell Walking Lunge;Barre;Quadriceps;Fessiers, Ischio-jambiers, Sangle abdominale, Mollets;Fente;Avancé;oui;1;A faire;barbell-walking-lunge
+37;Fente statique à la barre;Barbell Split Squat;Barre;Fessiers, Quadriceps;Ischio-jambiers;Fente;Intermédiaire;oui;1;A faire;barbell-split-squat
+591;Fente bulgare à la barre, pied arrière sur banc;Barbell Bulgarian Split Squat;Barre, Banc;Quadriceps, Fessiers;Ischio-jambiers, Sangle abdominale, Adducteurs;Fente;Avancé;oui;1;A faire;barbell-bulgarian-split-squat
+196;Fente avant avec disque;Plate Forward Lunge;Disque de musculation;Quadriceps;Fessiers;Fente;Débutant;oui;1;A faire;plate-forward-lunge
+570;Fente arrière aux haltères;Dumbbell Rear Lunge;Haltères;Quadriceps;Fessiers, Ischio-jambiers, Mollets, Sangle abdominale;Fente;Intermédiaire;oui;1;A faire;dumbbell-reverse-lunge
+104;Fente arrière goblet à l'haltère;Dumbbell Goblet Reverse Lunge;Haltères;Fessiers, Quadriceps;Sangle abdominale;Fente;Débutant;oui;1;A faire;dumbbell-goblet-reverse-lunge
+88;Fente avant alternée aux haltères;Dumbbell Alternating Forward Lunge;Haltères;Fessiers, Quadriceps;;Fente;Intermédiaire;oui;1;A faire;dumbbell-alternating-forward-lunge
+103;Fente avant en goblet à l'haltère;Dumbbell Goblet Forward Lunge;Haltères;Fessiers, Quadriceps;;Fente;Débutant;oui;1;A faire;dumbbell-goblet-forward-lunge
+101;Fente croisée alternée en goblet à l'haltère;Dumbbell Goblet Alternating Curtsy Lunge;Haltères;Fessiers;Quadriceps;Fente;Intermédiaire;oui;1;A faire;dumbbell-goblet-alternating-curtsy-lunge
+268;Fente latérale aux haltères;Dumbbell Lateral Lunge;Haltères;Quadriceps, Adducteurs;Fessiers, Ischio-jambiers, Mollets, Sangle abdominale;Fente;Débutant;oui;1;A faire;dumbbell-lateral-lunge
+475;Fente marchée aux haltères;Dumbbell Walking Lunges;Haltères;Quadriceps;Fessiers, Ischio-jambiers, Mollets, Sangle abdominale, Adducteurs;Fente;Avancé;oui;1;A faire;dumbbell-walking-lunges
+105;Fente statique goblet à l'haltère;Dumbbell Goblet Split Squat;Haltères;Fessiers, Quadriceps;Ischio-jambiers;Fente;Débutant;oui;1;A faire;dumbbell-goblet-split-squat
+102;Fente bulgare à l’haltère tenu contre la poitrine;Dumbbell Goblet Bulgarian Split Squat;Haltères, Banc;Fessiers, Quadriceps;Ischio-jambiers;Fente;Intermédiaire;oui;1;A faire;dumbbell-goblet-bulgarian-split-squat
+154;Fente croisée alternée à la kettlebell;Kettlebell Alternating Curtsy Lunge;Kettlebell;Fessiers;Quadriceps;Fente;Intermédiaire;oui;1;A faire;kettlebell-alternating-curtsy-lunge
+492;Fente marchée avec deux kettlebells;Kettlebell Walking Lunges;Kettlebell;Quadriceps;Fessiers, Ischio-jambiers, Sangle abdominale, Avant-bras;Fente;Avancé;oui;1;A faire;kettlebell-walking-lunges
+46;Fente arrière alternée au poids du corps;Bodyweight Alternating Reverse Lunges;Poids du corps;Fessiers, Quadriceps;;Fente;Intermédiaire;oui;1;A faire;bodyweight-alternating-reverse-lunges
+53;Fente arrière au poids du corps;Bodyweight Reverse Lunge;Poids du corps;Fessiers, Quadriceps;Ischio-jambiers, Mollets, Sangle abdominale;Fente;Débutant;oui;1;A faire;bodyweight-reverse-lunge
+147;Fente avant au poids du corps;Forward Lunge;Poids du corps;Fessiers, Quadriceps;Ischio-jambiers;Fente;Débutant;oui;1;A faire;forward-lunge
+499;Fente du sprinteur;Lunge Sprint;Poids du corps;Quadriceps;Fessiers, Ischio-jambiers, Mollets;Fente;Intermédiaire;oui;1;A faire;lunge-sprint
+45;Fente latérale alternée au poids du corps;Bodyweight Alternating Lateral Lunge;Poids du corps;Fessiers, Quadriceps;;Fente;Intermédiaire;oui;1;A faire;bodyweight-alternating-lateral-lunge
+205;Fente marchée;Walking Lunge;Poids du corps;Fessiers, Quadriceps;;Fente;Intermédiaire;oui;1;A faire;lunge-walking
+379;Maintien isométrique en fente statique;Split Squat Isometric Hold;Poids du corps;Quadriceps;Fessiers, Ischio-jambiers, Sangle abdominale, Mollets;Fente;Débutant;oui;1;A faire;split-squat-isometric-hold
+58;Fente bulgare au poids du corps;Bulgarian Split Squat;Poids du corps, Banc;Fessiers, Quadriceps;Ischio-jambiers;Fente;Débutant;oui;1;A faire;bulgarian-split-squat
+319;Flexion du cou sur banc avec disque;Neck Curl;Banc, Disque de musculation;Cou;;Isolation;Débutant;non;1;A faire;neck-curl
+334;Curl en pronation à la barre;Reverse Grip Barbell Curl;Barre;Avant-bras;Biceps;Isolation;Débutant;non;1;A faire;reverse-grip-barbell-curl
+404;Curl prise large à la barre;Wide-Grip Barbell Curl;Barre;Biceps;Avant-bras;Isolation;Débutant;non;1;A faire;wide-grip-barbell-curl
+247;Curl prise serrée à la barre;Close-Grip Barbell Curl;Barre;Biceps;Avant-bras;Isolation;Débutant;non;1;A faire;close-grip-barbell-curl
+23;Curl à la barre;Barbell Curl;Barre;Biceps;Avant-bras;Isolation;Intermédiaire;non;1;A faire;barbell-curl
+25;Drag curl à la barre;Barbell Drag Curl;Barre;Biceps;;Isolation;Intermédiaire;non;1;A faire;barbell-drag-curl
+18;Shrug derrière le dos à 30 degrés à la barre;Barbell Behind The Back 30 Degree Shrug;Barre;Trapèzes;;Isolation;Débutant;non;1;A faire;barbell-behind-the-back-30-degree-shrug
+34;Shrug à la barre;Barbell Shrug;Barre;Trapèzes;;Isolation;Débutant;non;1;A faire;barbell-shrug
+396;Shrug à la barre hexagonale;Trap Bar Shrug;Barre;Trapèzes;Épaules;Isolation;Débutant;non;1;A faire;trap-bar-shrug
+593;Élévations frontales à la barre;Barbell Front Raise;Barre;Épaules;Pectoraux, Trapèzes;Isolation;Débutant;non;1;A faire;barbell-front-raise
+478;Barre au front à la barre EZ;EZ Bar Skullcrusher;Barre, Banc;Triceps;;Isolation;Débutant;non;1;A faire;ez-bar-skullcrusher
+435;Barre au front à la barre droite;Barbell Skullcrusher;Barre, Banc;Triceps;;Isolation;Intermédiaire;non;1;A faire;barbell-skullcrusher
+146;Curl au pupitre en pronation à la barre EZ;EZ Bar Reverse Preacher Curl;Barre, Banc;Biceps, Avant-bras;;Isolation;Débutant;non;1;A faire;ez-bar-reverse-preacher-curl
+145;Curl au pupitre à la barre EZ;EZ Bar Preacher Curl;Barre, Banc;Biceps;;Isolation;Débutant;non;1;A faire;ez-bar-preacher-curl
+43;Flexion des poignets à la barre;Barbell Wrist Curl;Barre, Banc;Avant-bras;;Isolation;Débutant;non;1;A faire;barbell-wrist-curl
+330;Maintien de disques à une main;One-Hand Plate Hold;Disque de musculation;Avant-bras;;Isolation;Débutant;oui;1;A faire;plate-pinch
+329;Élévations frontales avec disque;Plate Front Raise;Disque de musculation;Épaules;Sangle abdominale;Isolation;Débutant;non;1;A faire;plate-front-raise
+412;Curl Zottman aux haltères;Zottman Curl;Haltères;Biceps;Avant-bras;Isolation;Intermédiaire;non;1;A faire;zottman-curl
+94;Curl biceps aux haltères;Dumbbell Curl;Haltères;Biceps;Avant-bras;Isolation;Débutant;non;1;A faire;dumbbell-curl
+135;Curl debout unilatéral à l'haltère;Dumbbell Standing Single Arm Curl;Haltères;Biceps;;Isolation;Débutant;oui;1;A faire;dumbbell-standing-single-arm-curl
+415;Curl marteau alterné aux haltères;Alternate Hammer Curl;Haltères;Biceps;Avant-bras;Isolation;Débutant;oui;1;A faire;alternating-hammer-curl
+107;Curl marteau aux haltères;Dumbbell Hammer Curl;Haltères;Biceps;Avant-bras;Isolation;Débutant;non;1;A faire;dumbbell-hammer-curl
+249;Curl marteau croisé aux haltères;Cross-Body Hammer Curl;Haltères;Biceps;Avant-bras;Isolation;Débutant;oui;1;A faire;cross-body-hammer-curl
+136;Curl marteau debout unilatéral à l’haltère;Dumbbell Standing Single Arm Hammer Curl;Haltères;Biceps, Avant-bras;;Isolation;Débutant;oui;1;A faire;dumbbell-standing-single-arm-hammer-curl
+140;Kickback triceps aux haltères;Dumbbell Tricep Kickback;Haltères;Triceps;;Isolation;Débutant;oui;1;A faire;dumbbell-tricep-kickback
+284;Leg curl au sol à l’haltère;Hamstring Curl;Haltères;Ischio-jambiers;Mollets, Fessiers;Isolation;Intermédiaire;non;1;A faire;hamstring-curl
+118;Oiseau buste penché aux haltères;Dumbbell Rear Delt Fly;Haltères;Épaules;Trapèzes;Isolation;Débutant;non;1;A faire;dumbbell-rear-delt-fly
+450;Pronation-supination contrôlée de l’avant-bras à l’haltère;Controlled Forearm Pronation and Supination;Haltères;Avant-bras;;Isolation;Débutant;non;1;A faire;controlled-forearm-pronation-supination
+126;Shrug debout aux haltères;Dumbbell Shrug;Haltères;Trapèzes;;Isolation;Débutant;non;1;A faire;dumbbell-shrug
+362;Élévation des talons debout sur une jambe aux haltères;Single-Leg Standing Calf Raise;Haltères;Mollets;;Isolation;Débutant;oui;1;A faire;single-leg-standing-calf-raise
+100;Élévations frontales aux haltères;Dumbbell Front Raise;Haltères;Épaules;;Isolation;Débutant;non;1;A faire;dumbbell-front-raise
+481;Élévations frontales et pull-over au sol aux haltères;Front Raise And Pullover;Haltères;Épaules, Pectoraux;Dos, Triceps;Isolation;Intermédiaire;non;1;A faire;front-raise-and-pullover
+114;Élévations latérales aux haltères;Dumbbell Lateral Raise;Haltères;Épaules;;Isolation;Débutant;non;1;A faire;dumbbell-lateral-raise
+493;Élévations latérales puis frontales aux haltères;Side Laterals to Front Raise;Haltères;Épaules;Pectoraux, Dos;Isolation;Débutant;non;1;A faire;lateral-raise-to-front-raise
+501;Élévations latérales unilatérales au sol à l’haltère;Lying One-Arm Lateral Raise;Haltères;Épaules;;Isolation;Débutant;oui;1;A faire;lying-single-arm-lateral-raise
+133;Barre au front aux haltères;Dumbbell Skullcrusher;Haltères, Banc;Triceps;;Isolation;Débutant;non;1;A faire;dumbbell-skullcrusher
+97;Barre au front déclinée aux haltères;Dumbbell Decline Skullcrusher;Haltères, Banc;Triceps;;Isolation;Débutant;non;1;A faire;dumbbell-decline-skullcrusher
+117;Curl au pupitre aux haltères;Dumbbell Preacher Curl;Haltères, Banc;Biceps;Avant-bras;Isolation;Débutant;non;1;A faire;dumbbell-preacher-curl
+467;Curl au pupitre unilatéral à l’haltère sur banc incliné;Single-Arm Dumbbell Preacher Curl on an Incline Bench Backrest;Haltères, Banc;Biceps;Avant-bras;Isolation;Débutant;oui;1;A faire;dumbbell-single-arm-incline-bench-preacher-curl
+347;Curl biceps assis aux haltères;Seated Dumbbell Curl;Haltères, Banc;Biceps;Avant-bras;Isolation;Débutant;non;1;A faire;seated-dumbbell-curl
+92;Curl concentré à l’haltère;Dumbbell Concentration Curl;Haltères, Banc;Biceps;;Isolation;Débutant;oui;1;A faire;dumbbell-concentration-curl
+111;Curl incliné aux haltères;Dumbbell Incline Curl;Haltères, Banc;Biceps;;Isolation;Débutant;non;1;A faire;dumbbell-incline-curl
+569;Curl marteau au pupitre aux haltères;Dumbbell Hammer Preacher Curl;Haltères, Banc;Biceps;Avant-bras;Isolation;Débutant;non;1;A faire;dumbbell-hammer-preacher-curl
+113;Curl marteau incliné aux haltères;Dumbbell Incline Hammer Curl;Haltères, Banc;Biceps;;Isolation;Débutant;non;1;A faire;dumbbell-incline-hammer-curl
+143;Extension des poignets aux haltères;Dumbbell Wrist Extension;Haltères, Banc;Avant-bras;;Isolation;Débutant;non;1;A faire;dumbbell-wrist-extension
+123;Extension triceps assise au-dessus de la tête à l'haltère;Dumbbell Seated Overhead Tricep Extension;Haltères, Banc;Triceps;;Isolation;Intermédiaire;non;1;A faire;dumbbell-seated-overhead-tricep-extension
+142;Flexion des poignets aux haltères;Dumbbell Wrist Curl;Haltères, Banc;Avant-bras;;Isolation;Débutant;non;1;A faire;dumbbell-wrist-curl
+116;Leg curl sur banc à l’haltère;Dumbbell Leg Curl;Haltères, Banc;Ischio-jambiers;;Isolation;Débutant;non;1;A faire;dumbbell-leg-curl
+511;Oiseau buste en appui sur banc incliné aux haltères;Prone Lateral Raises;Haltères, Banc;Épaules;Trapèzes;Isolation;Débutant;non;1;A faire;prone-lateral-raises
+460;Oiseau unilatéral buste en appui à l’haltère;Dumbbell Lying One-Arm Rear Lateral Raise;Haltères, Banc;Épaules;Trapèzes;Isolation;Intermédiaire;oui;1;A faire;dumbbell-lying-single-arm-rear-lateral-raise
+473;Relevé des pointes de pied à l'haltère;Dumbbell Tibialis Raise;Haltères, Banc;Tibial antérieur;;Isolation;Débutant;non;1;A faire;dumbbell-tibialis-raise
+125;Shrug assis aux haltères;Dumbbell Seated Shrug;Haltères, Banc;Trapèzes;;Isolation;Débutant;non;1;A faire;dumbbell-seated-shrug
+377;Spider curl aux haltères;Spider Curl;Haltères, Banc;Biceps;Avant-bras;Isolation;Débutant;non;1;A faire;spider-curl
+389;Tate press aux haltères;Tate Press;Haltères, Banc;Triceps;Épaules, Pectoraux;Isolation;Débutant;non;1;A faire;tate-press
+91;Écarté couché aux haltères;Dumbbell Chest Fly;Haltères, Banc;Pectoraux;;Isolation;Débutant;non;1;A faire;dumbbell-chest-fly
+96;Écarté décliné aux haltères;Dumbbell Decline Chest Fly;Haltères, Banc;Pectoraux;Épaules;Isolation;Débutant;non;1;A faire;dumbbell-decline-chest-fly
+110;Écarté incliné aux haltères;Dumbbell Incline Chest Fly;Haltères, Banc;Pectoraux;Épaules;Isolation;Débutant;non;1;A faire;dumbbell-incline-chest-fly
+112;Élévations frontales sur banc incliné aux haltères;Dumbbell Incline Front Raise;Haltères, Banc;Épaules;;Isolation;Débutant;non;1;A faire;dumbbell-incline-front-raise
+465;Élévations latérales aux haltères en position assise avec dossier;Dumbbell Seated Lateral Raises;Haltères, Banc;Épaules;Trapèzes;Isolation;Débutant;non;1;A faire;dumbbell-seated-lateral-raises
+464;Élévations latérales complètes aux haltères sur banc sans dossier;Dumbbell Seated Full Lateral Raise;Haltères, Banc;Épaules;Trapèzes;Isolation;Débutant;non;1;A faire;dumbbell-seated-full-lateral-raise
+530;Élévations latérales unilatérales sur banc incliné à l’haltère;One-Arm Incline Lateral Raise;Haltères, Banc;Épaules;Pectoraux;Isolation;Débutant;oui;1;A faire;single-arm-incline-lateral-raise
+131;Élévation des talons sur une jambe à l’haltère, pied sur disques;Dumbbell Single Leg Calf Raise;Haltères, Disque de musculation, Rack à squat;Mollets;;Isolation;Débutant;oui;1;A faire;dumbbell-single-leg-calf-raise
+158;Curl biceps avec deux kettlebells;Kettlebell Curl;Kettlebell;Biceps;;Isolation;Débutant;non;1;A faire;kettlebell-curl
+161;Curl goblet à la kettlebell;Kettlebell Goblet Curl;Kettlebell;Biceps;;Isolation;Débutant;non;1;A faire;kettlebell-goblet-curl
+170;Shrug avec deux kettlebells;Kettlebell Shrug;Kettlebell;Trapèzes;;Isolation;Débutant;non;1;A faire;kettlebell-shrug
+157;Élévation des talons avec deux kettlebells;Kettlebell Calf Raise;Kettlebell;Mollets;;Isolation;Débutant;non;1;A faire;kettlebell-calf-raise
+160;Élévations frontales à la kettlebell;Kettlebell Front Raise;Kettlebell;Épaules;;Isolation;Débutant;non;1;A faire;kettlebell-front-raise
+623;Extension de hanche genou fléchi en quadrupédie;Quadruped Bent-Knee Hip Extension;Poids du corps;Fessiers;Ischio-jambiers, Sangle abdominale, Lombaires;Isolation;Débutant;non;1;A faire;quadruped-bent-knee-hip-extension
+605;Nordic curl excentrique (assisté par un partenaire);Eccentric Nordic (Assisted);Poids du corps;Ischio-jambiers;Fessiers, Mollets, Sangle abdominale;Isolation;Avancé;non;1;A faire;eccentric-nordic-assisted
+512;Élévations Y-T en appui ventral;Prone Y-T Raises;Poids du corps;Trapèzes, Épaules;Dos;Isolation;Intermédiaire;non;1;A faire;prone-y-t-raises
+320;Extension du cou sur banc;Neck Extension;Poids du corps, Banc;Cou;Trapèzes;Isolation;Débutant;non;1;A faire;neck-extension
+324;Nordic curl, chevilles calées sous une barre;Nordic Hamstring Curl;Poids du corps, Barre;Ischio-jambiers;Fessiers, Mollets, Sangle abdominale;Isolation;Avancé;non;1;A faire;nordic-hamstring-curl
+528;Élévations latérales en planche latérale à l'haltère;Side Plank Lateral Raise;Haltères;Épaules;Sangle abdominale, Fessiers;Isolation, Abdos et gainage;Intermédiaire;oui;1;A faire;side-plank-lateral-raise
+355;Extension triceps unilatérale à l'haltère;Single-Arm Tricep Extension;Haltères, Banc;Triceps;;Isolation, Poussée;Débutant;oui;1;A faire;single-arm-tricep-extension
+442;Développé Bradford à la barre;Bradford/Rocky Presses;Barre;Épaules;Triceps, Trapèzes;Poussée;Intermédiaire;non;1;A faire;bradford-press
+220;Développé au sol à la barre;Barbell Floor Press;Barre;Pectoraux;Triceps, Épaules;Poussée;Intermédiaire;non;1;A faire;barbell-floor-press
+226;Développé nuque à la barre;Behind-the-Neck Press;Barre;Épaules;Triceps, Trapèzes, Sangle abdominale;Poussée;Avancé;non;1;A faire;behind-the-neck-press
+30;Développé épaules à la barre;Barbell Overhead Press;Barre;Épaules;Triceps;Poussée;Intermédiaire;non;1;A faire;barbell-overhead-press
+332;Jeté debout à la barre;Push Jerk;Barre;Épaules, Quadriceps;Triceps, Trapèzes, Fessiers, Sangle abdominale;Poussée;Intermédiaire;non;1;A faire;push-jerk
+378;Jeté en fente à la barre;Split Jerk;Barre;Quadriceps, Épaules;Triceps, Fessiers, Trapèzes, Sangle abdominale;Poussée;Intermédiaire;non;1;A faire;split-jerk
+333;Développé couché prise inversée à la barre;Reverse-Grip Barbell Bench Press;Barre, Banc;Pectoraux;Triceps, Épaules, Biceps;Poussée;Intermédiaire;non;1;A faire;reverse-grip-barbell-bench-press
+403;Développé couché prise large à la barre;Wide-Grip Barbell Bench Press;Barre, Banc;Pectoraux;Triceps, Épaules;Poussée;Intermédiaire;non;1;A faire;wide-grip-barbell-bench-press
+22;Développé couché prise serrée à la barre;Barbell Close Grip Bench Press;Barre, Banc;Triceps;Pectoraux;Poussée;Intermédiaire;non;1;A faire;barbell-close-grip-bench-press
+19;Développé couché à la barre;Barbell Bench Press;Barre, Banc;Pectoraux;Triceps, Épaules;Poussée;Intermédiaire;non;1;Prototype;barbell-bench-press
+257;Développé décliné à la barre;Decline Barbell Bench Press;Barre, Banc;Pectoraux;Triceps, Épaules;Poussée;Intermédiaire;non;1;A faire;decline-barbell-bench-press
+27;Développé incliné à 60° à la barre;Barbell High Incline Bench Press;Barre, Banc;Pectoraux, Épaules;Triceps;Poussée;Intermédiaire;non;1;A faire;barbell-high-incline-bench-press
+28;Développé incliné à la barre;Barbell Incline Bench Press;Barre, Banc, Rack à squat;Pectoraux;Épaules, Triceps;Poussée;Intermédiaire;non;1;A faire;barbell-incline-bench-press
+519;Développé militaire assis à la barre;Seated Barbell Military Press;Barre, Rack à squat, Banc;Épaules;Triceps, Trapèzes;Poussée;Intermédiaire;non;1;A faire;seated-barbell-military-press
+250;Cuban press aux haltères;Cuban Press;Haltères;Épaules;Trapèzes, Triceps;Poussée;Intermédiaire;non;1;A faire;cuban-press
+274;Développé au sol aux haltères;Floor Press;Haltères;Pectoraux, Triceps;Épaules;Poussée;Débutant;non;1;A faire;floor-press
+544;Développé épaules debout alterné aux haltères;Standing Alternating Dumbbell Press;Haltères;Épaules;Triceps;Poussée;Débutant;oui;1;A faire;standing-alternating-dumbbell-overhead-press
+545;Développé épaules debout en pronation aux haltères;Standing Dumbbell Press;Haltères;Épaules;Triceps;Poussée;Débutant;non;1;A faire;standing-dumbbell-overhead-press
+546;Développé épaules debout prise neutre aux haltères;Standing Palms-In Dumbbell Press;Haltères;Épaules;Triceps;Poussée;Débutant;non;1;A faire;standing-neutral-grip-dumbbell-overhead-press
+468;Développé épaules prise neutre unilatéral à l'haltère;Dumbbell Single Arm Neutral Overhead Press;Haltères;Épaules;Triceps, Sangle abdominale, Trapèzes;Poussée;Débutant;oui;1;A faire;dumbbell-single-arm-neutral-overhead-press
+351;Développé épaules unilatéral en pronation à l’haltère;Single-Arm Dumbbell Overhead Press;Haltères;Épaules;Triceps, Sangle abdominale, Trapèzes;Poussée;Débutant;oui;1;A faire;single-arm-dumbbell-overhead-press
+618;Maintien bras tendus au-dessus de la tête aux haltères;Overhead Hold with Load;Haltères;Épaules;Triceps, Sangle abdominale, Trapèzes;Poussée;Intermédiaire;non;1;A faire;overhead-hold-with-load
+456;Pompe inclinée prise serrée sur un haltère;Close-Grip Push-Up off a Dumbbell;Haltères;Pectoraux, Triceps;Épaules;Poussée;Intermédiaire;non;1;A faire;dumbbell-close-grip-push-up
+270;Push press aux haltères;Dumbbell Push Press;Haltères;Épaules;Triceps;Poussée;Intermédiaire;non;1;A faire;dumbbell-push-press
+139;Thruster aux haltères;Dumbbell Thruster;Haltères;Fessiers, Épaules, Quadriceps;Triceps;Poussée;Intermédiaire;non;1;A faire;dumbbell-thruster
+410;Z press aux haltères;Z Press;Haltères;Épaules;Triceps, Trapèzes, Sangle abdominale, Pectoraux;Poussée;Intermédiaire;non;1;A faire;z-press
+208;Développé Arnold assis aux haltères;Arnold Press;Haltères, Banc;Épaules;Triceps, Trapèzes, Sangle abdominale;Poussée;Intermédiaire;non;1;A faire;arnold-press
+578;Développé anti-gravité aux haltères;Anti-Gravity Press;Haltères, Banc;Épaules;Triceps, Dos;Poussée;Intermédiaire;non;1;A faire;anti-gravity-press
+89;Développé couché aux haltères;Dumbbell Bench Press;Haltères, Banc;Pectoraux;Triceps, Épaules;Poussée;Débutant;non;1;A faire;dumbbell-bench-press
+321;Développé couché prise neutre aux haltères;Neutral-Grip Dumbbell Bench Press;Haltères, Banc;Pectoraux;Triceps, Épaules;Poussée;Débutant;non;1;A faire;neutral-grip-dumbbell-bench-press
+128;Développé couché unilatéral à l’haltère, bras libre le long du corps;Dumbbell Single Arm Chest Press;Haltères, Banc;Pectoraux;Triceps, Épaules;Poussée;Débutant;oui;1;A faire;dumbbell-single-arm-chest-press
+529;Développé couché unilatéral à l’haltère, main libre levée;One Arm Dumbbell Bench Press;Haltères, Banc;Pectoraux;Épaules, Triceps;Poussée;Débutant;oui;1;A faire;single-arm-dumbbell-bench-press
+95;Développé décliné aux haltères;Dumbbell Decline Bench Press;Haltères, Banc;Pectoraux;Triceps, Épaules;Poussée;Débutant;non;1;A faire;dumbbell-decline-bench-press
+109;Développé incliné aux haltères;Dumbbell Incline Bench Press;Haltères, Banc;Pectoraux;Épaules, Triceps;Poussée;Débutant;non;1;A faire;dumbbell-incline-bench-press
+462;Développé très incliné prise neutre aux haltères;Dumbbell Neutral High Incline Bench Press;Haltères, Banc;Pectoraux;Épaules, Triceps;Poussée;Débutant;non;1;A faire;dumbbell-neutral-high-incline-bench-press
+122;Développé épaules assis aux haltères;Dumbbell Seated Overhead Press;Haltères, Banc;Épaules;Triceps;Poussée;Débutant;non;1;A faire;dumbbell-seated-overhead-press
+487;Écarté incliné avec rotation aux haltères;Incline Dumbbell Flyes With A Twist;Haltères, Banc;Pectoraux;Épaules, Triceps;Poussée;Intermédiaire;non;1;A faire;incline-dumbbell-fly-with-twist
+683;Développé au sol avec deux kettlebells;Double Kettlebell Floor Press;Kettlebell;Pectoraux, Épaules;Triceps;Poussée;Intermédiaire;non;1;A faire;kettlebell-floor-press
+558;Développé militaire avec deux kettlebells;Two-Arm Kettlebell Military Press;Kettlebell;Épaules;Triceps, Avant-bras;Poussée;Intermédiaire;non;1;A faire;two-arm-kettlebell-military-press
+531;Développé militaire unilatéral à la kettlebell vers le côté;One-Arm Kettlebell Military Press To Side;Kettlebell;Épaules;Triceps, Trapèzes, Avant-bras;Poussée;Débutant;oui;1;A faire;single-arm-kettlebell-military-press-to-side
+165;Push press avec deux kettlebells;Kettlebell Push Press;Kettlebell;Épaules;Triceps, Pectoraux, Avant-bras, Quadriceps;Poussée;Débutant;non;1;A faire;kettlebell-push-press
+175;Thruster avec deux kettlebells;Kettlebell Thruster;Kettlebell;Fessiers, Épaules, Quadriceps;Triceps;Poussée;Intermédiaire;non;1;A faire;kettlebell-thruster
+156;Développé couché avec deux kettlebells;Kettlebell Bench Press;Kettlebell, Banc;Pectoraux;Triceps;Poussée;Débutant;non;1;A faire;kettlebell-bench-press
+164;Développé incliné avec deux kettlebells;Kettlebell Incline Bench Press;Kettlebell, Banc;Pectoraux;Épaules, Triceps;Poussée;Débutant;non;1;A faire;kettlebell-incline-bench-press
+169;Développé épaules assis avec deux kettlebells;Kettlebell Seated Overhead Press;Kettlebell, Banc;Épaules;Triceps, Dos;Poussée;Débutant;non;1;A faire;kettlebell-seated-overhead-press
+198;Pompe;Push Up;Poids du corps;Pectoraux;Épaules, Triceps;Poussée;Débutant;non;1;A faire;push-up
+416;Pompe archer;Archer Push-Up;Poids du corps;Pectoraux;Épaules, Triceps, Sangle abdominale;Poussée;Avancé;oui;1;A faire;archer-push-up
+507;Pompe pike;Pike Push-Up;Poids du corps;Épaules;Pectoraux, Triceps, Sangle abdominale;Poussée;Intermédiaire;non;1;A faire;pike-push-up
+622;Pompe plus au sol;Push-Up Plus on the Floor: Repetitions;Poids du corps;Pectoraux, Épaules;Triceps, Sangle abdominale;Poussée;Intermédiaire;non;1;A faire;push-up-plus
+563;Pompe prise large;Push-Up Wide;Poids du corps;Pectoraux;Épaules, Triceps, Sangle abdominale;Poussée;Débutant;non;1;A faire;wide-push-up
+87;Pompe prise serrée;Close-Grip Push-Up;Poids du corps;Triceps;Pectoraux, Épaules;Poussée;Débutant;non;1;A faire;diamond-push-ups
+564;Pompe prise très large;Wide Push-Ups;Poids du corps;Pectoraux;Épaules, Triceps, Sangle abdominale;Poussée;Débutant;non;1;A faire;wide-push-ups
+52;Pompe sur les genoux;Bodyweight Knee Push Ups;Poids du corps;Pectoraux;Triceps;Poussée;Débutant;non;1;A faire;bodyweight-knee-push-ups
+44;Dips sur banc;Bench Dips;Poids du corps, Banc;Triceps;;Poussée;Débutant;non;1;A faire;bench-dips
+562;Pompe inclinée prise large sur banc;Incline Push-Up Wide;Poids du corps, Banc;Pectoraux;Triceps, Épaules, Sangle abdominale;Poussée;Débutant;non;1;A faire;wide-incline-push-up
+449;Pompe inclinée prise serrée sur banc;Incline Push-Up Close-Grip;Poids du corps, Banc;Pectoraux;Triceps, Épaules;Poussée;Débutant;non;1;A faire;close-grip-incline-push-up
+295;JM press à la barre;JM Press;Barre, Banc;Triceps;Pectoraux, Épaules;Poussée, Isolation;Avancé;non;1;A faire;jm-press
+317;Man maker aux haltères;Man Maker;Haltères;Quadriceps, Épaules, Dos;Pectoraux, Triceps, Sangle abdominale, Fessiers;Poussée, Tirage;Avancé;non;1;A faire;man-maker
+279;Front squat à la barre;Front Squat;Barre;Quadriceps;Fessiers, Sangle abdominale, Trapèzes, Ischio-jambiers, Adducteurs;Squat;Intermédiaire;non;1;A faire;front-squat
+431;Hack squat à la barre;Barbell Hack Squat;Barre;Quadriceps;Fessiers, Ischio-jambiers, Sangle abdominale, Mollets;Squat;Intermédiaire;non;1;A faire;barbell-hack-squat
+38;Squat à la barre;Barbell Squat;Barre;Quadriceps;Fessiers, Ischio-jambiers;Squat;Intermédiaire;non;1;A faire;barbell-squat
+411;Zercher squat à la barre;Zercher Squat;Barre;Quadriceps, Fessiers;Ischio-jambiers, Sangle abdominale, Dos, Biceps;Squat;Intermédiaire;non;1;A faire;zercher-squat
+266;Front squat aux haltères;Dumbbell Front Squat;Haltères;Quadriceps, Fessiers;Sangle abdominale, Ischio-jambiers, Épaules, Trapèzes;Squat;Débutant;non;1;A faire;dumbbell-front-squat
+267;Front squat aux haltères (avec tempo);Dumbbell Front Squat (Tempo);Haltères;Quadriceps, Fessiers;Sangle abdominale, Ischio-jambiers, Épaules, Trapèzes;Squat;Intermédiaire;non;1;A faire;dumbbell-front-squat-tempo
+106;Goblet squat à l'haltère;Dumbbell Goblet Squat;Haltères;Fessiers, Quadriceps;;Squat;Débutant;non;1;A faire;dumbbell-goblet-squat
+269;Overhead squat aux haltères;Dumbbell Overhead Squat;Haltères;Quadriceps, Fessiers;Épaules, Sangle abdominale, Ischio-jambiers, Trapèzes;Squat;Avancé;non;1;A faire;dumbbell-overhead-squat
+470;Squat aux haltères;Dumbbell Squat;Haltères;Quadriceps;Fessiers, Ischio-jambiers, Sangle abdominale, Mollets;Squat;Intermédiaire;non;1;A faire;dumbbell-squat
+137;Squat sumo à l'haltère;Dumbbell Sumo Squat;Haltères;Fessiers, Quadriceps;Sangle abdominale, Adducteurs;Squat;Débutant;non;1;A faire;dumbbell-sumo-squat
+484;Front squat talons surélevés aux haltères;Heel Elevated Dumbbell Front Squat;Haltères, Disque de musculation;Quadriceps;Fessiers, Ischio-jambiers, Sangle abdominale;Squat;Intermédiaire;non;1;A faire;heel-elevated-dumbbell-front-squat
+298;Goblet squat à la kettlebell;Kettlebell Goblet Squat;Kettlebell;Quadriceps;Fessiers, Ischio-jambiers, Sangle abdominale, Mollets, Adducteurs;Squat;Débutant;non;1;A faire;kettlebell-goblet-squat
+573;Pistol squat;Pistol Squat;Poids du corps;Quadriceps, Fessiers;Ischio-jambiers, Adducteurs, Mollets, Sangle abdominale;Squat;Avancé;oui;1;A faire;pistol-squat
+56;Squat au poids du corps;Bodyweight Squat;Poids du corps;Fessiers, Quadriceps;;Squat;Débutant;non;1;A faire;bodyweight-squat
+326;Squat avec pause;Pause Squat;Poids du corps;Quadriceps;Fessiers, Ischio-jambiers, Sangle abdominale, Mollets;Squat;Débutant;non;1;A faire;pause-squat
+628;Squat avec élévation des talons;Squat to Calf Raise;Poids du corps;Quadriceps, Mollets;Fessiers, Ischio-jambiers;Squat;Débutant;non;1;A faire;squat-to-calf-raise
+41;Thruster à la barre;Barbell Thruster;Barre;Fessiers, Épaules, Quadriceps;Triceps;Squat, Poussée;Intermédiaire;non;1;A faire;barbell-thruster
+35;Arraché à la barre;Barbell Snatch;Barre;Fessiers, Quadriceps, Épaules;Dos, Sangle abdominale, Trapèzes, Ischio-jambiers;Tirage;Avancé;non;1;A faire;barbell-snatch
+29;Muscle snatch à la barre;Barbell Muscle Snatch;Barre;Épaules, Fessiers, Quadriceps;Trapèzes, Sangle abdominale;Tirage;Intermédiaire;non;1;A faire;barbell-muscle-snatch
+31;Power snatch à la barre;Barbell Power Snatch;Barre;Fessiers, Quadriceps, Épaules;Ischio-jambiers, Trapèzes, Sangle abdominale;Tirage;Intermédiaire;non;1;A faire;barbell-power-snatch
+327;Rowing Pendlay à la barre;Pendlay Row;Barre;Dos, Trapèzes;Biceps, Épaules, Sangle abdominale, Triceps;Tirage;Intermédiaire;non;1;A faire;pendlay-row
+409;Rowing Yates en pronation à la barre;Yates Row;Barre;Dos;Trapèzes, Biceps, Sangle abdominale;Tirage;Intermédiaire;non;1;A faire;yates-row
+219;Rowing buste penché en pronation à la barre;Barbell Bent Over Row - Overhand;Barre;Dos, Trapèzes;Biceps, Épaules, Sangle abdominale, Avant-bras;Tirage;Intermédiaire;non;1;A faire;barbell-bent-over-row-overhand
+20;Rowing buste penché en supination à la barre, descente lente;Barbell Bent Over Row;Barre;Dos;Biceps;Tirage;Intermédiaire;non;1;A faire;barbell-bent-over-row
+398;Rowing en supination à la barre;Underhand Barbell Row;Barre;Dos;Trapèzes, Biceps, Sangle abdominale;Tirage;Intermédiaire;non;1;A faire;underhand-barbell-row
+434;Rowing haut prise large à la barre pour les deltoïdes postérieurs;Barbell Rear Delt Row;Barre;Épaules;Trapèzes, Dos, Biceps;Tirage;Intermédiaire;non;1;A faire;barbell-rear-delt-row
+42;Rowing menton à la barre;Barbell Upright Row;Barre;Épaules;Trapèzes;Tirage;Avancé;non;1;A faire;barbell-upright-row
+606;Rowing menton à la barre EZ;EZ-Bar Upright Row;Barre;Épaules, Trapèzes;Biceps, Avant-bras;Tirage;Intermédiaire;non;1;A faire;ez-bar-upright-row
+532;Rowing unilatéral au landmine vers la hanche;Bent Over One-Arm Long Bar Row;Barre;Dos;Biceps, Trapèzes, Lombaires;Tirage;Intermédiaire;oui;1;A faire;single-arm-landmine-row
+32;Pull-over à la barre;Barbell Pullover;Barre, Banc;Dos;Pectoraux;Tirage;Intermédiaire;non;1;A faire;barbell-pullover
+500;Rowing allongé à la barre cambrée;Lying Cambered Barbell Row;Barre, Banc;Dos;Biceps, Trapèzes, Épaules;Tirage;Intermédiaire;non;1;A faire;lying-cambered-barbell-row
+550;Rowing buste penché à la barre, debout sur banc;Straight Bar Bench Mid Rows;Barre, Banc;Dos;Biceps, Épaules, Lombaires, Trapèzes;Tirage;Intermédiaire;non;1;A faire;straight-bar-bench-mid-row
+345;Seal row à la barre;Seal Row;Barre, Banc;Dos, Trapèzes;Biceps, Épaules;Tirage;Intermédiaire;non;1;A faire;seal-row
+681;Traction assistée par les pieds;Foot-Assisted Pull-Up;Barre, Rack à squat;Dos;Biceps, Trapèzes, Avant-bras;Tirage;Débutant;non;1;A faire;foot-assisted-pull-up
+690;Arraché unilatéral à l'haltère;Single-Arm DB Snatch;Haltères;Fessiers, Quadriceps, Ischio-jambiers;Épaules;Tirage;Intermédiaire;oui;1;A faire;single-arm-dumbbell-snatch
+119;Rowing bilatéral buste penché aux haltères;Dumbbell Row Bilateral;Haltères;Trapèzes, Dos;Biceps, Avant-bras, Triceps;Tirage;Débutant;non;1;A faire;dumbbell-row-bilateral
+461;Rowing buste penché prise neutre aux haltères;Bent Over Two-Dumbbell Row Palms In;Haltères;Dos, Trapèzes;Biceps, Épaules;Tirage;Débutant;non;1;A faire;dumbbell-neutral-grip-bent-over-row
+141;Rowing menton aux haltères;Dumbbell Upright Row;Haltères;Épaules, Trapèzes;;Tirage;Débutant;non;1;A faire;dumbbell-upright-row
+469;Rowing menton unilatéral à l'haltère;Dumbbell Single Arm Upright Row;Haltères;Épaules, Trapèzes;Biceps;Tirage;Débutant;oui;1;A faire;dumbbell-single-arm-upright-row
+463;Pull-over à l’haltère;Dumbbell Pullover;Haltères, Banc;Dos;Pectoraux, Triceps, Sangle abdominale;Tirage;Intermédiaire;non;1;A faire;dumbbell-pullover
+245;Rowing buste en appui prise neutre aux haltères;Chest-Supported Dumbbell Row;Haltères, Banc;Dos, Trapèzes;Biceps, Épaules;Tirage;Débutant;non;1;A faire;chest-supported-dumbbell-row
+115;Rowing deltoïdes postérieurs buste en appui aux haltères;Chest-Supported Dumbbell Rear-Delt Row;Haltères, Banc;Épaules;Dos, Biceps;Tirage;Débutant;non;1;A faire;dumbbell-laying-reverse-fly
+459;Rowing sur banc incliné aux haltères, coudes vers les hanches;Dumbbell Incline Row;Haltères, Banc;Dos;Biceps, Épaules, Trapèzes, Avant-bras;Tirage;Débutant;non;1;A faire;dumbbell-incline-row
+120;Rowing unilatéral à l’haltère, genou et main sur banc;Dumbbell Row Unilateral;Haltères, Banc;Trapèzes, Dos;Biceps, Avant-bras;Tirage;Débutant;oui;1;A faire;dumbbell-row-unilateral
+130;Rowing unilatéral à l’haltère, main sur banc et pieds au sol;Dumbbell Single Arm Row;Haltères, Banc;Dos;Biceps;Tirage;Débutant;oui;1;A faire;dumbbell-single-arm-row
+162;Gorilla row avec deux kettlebells;Kettlebell Gorilla Row;Kettlebell;Dos;Biceps;Tirage;Intermédiaire;non;1;A faire;kettlebell-gorilla-row
+490;Renegade row avec deux kettlebells;Kettlebell Renegade Rows;Kettlebell;Dos;Sangle abdominale, Biceps, Épaules, Avant-bras;Tirage;Intermédiaire;non;1;A faire;kettlebell-renegade-rows
+167;Rowing buste penché avec deux kettlebells;Kettlebell Row;Kettlebell;Dos;Biceps, Triceps;Tirage;Débutant;non;1;A faire;kettlebell-row
+171;Rowing unilatéral à la kettlebell, avant-bras sur la cuisse;Kettlebell Single Arm Row;Kettlebell;Dos;Biceps;Tirage;Débutant;oui;1;A faire;kettlebell-single-arm-row
+168;Rowing avec appui sur banc à la kettlebell (unilatéral);Kettlebell Row (Single);Kettlebell, Banc;Dos;Biceps, Épaules, Triceps, Avant-bras;Tirage;Débutant;oui;1;A faire;kettlebell-row-single
+152;Traction australienne;Inverted Row;Poids du corps, Barre, Rack à squat;Trapèzes, Dos;Biceps;Tirage;Débutant;non;1;A faire;inverted-row
+375;Tirage haut en prise d'arraché à la barre;Snatch-Grip High Pull;Barre;Trapèzes, Épaules;Fessiers, Ischio-jambiers, Quadriceps, Dos;Tirage, Charnière de hanche;Intermédiaire;non;1;A faire;snatch-grip-high-pull
+21;Épaulé-développé à la barre;Barbell Clean And Press;Barre;Fessiers, Quadriceps, Épaules;Sangle abdominale, Dos, Triceps;Tirage, Poussée;Avancé;non;1;A faire;barbell-clean-and-press
+429;Épaulé-jeté à la barre;Barbell Clean And Jerk;Barre;Quadriceps, Fessiers, Épaules;Ischio-jambiers, Trapèzes, Triceps, Sangle abdominale;Tirage, Poussée;Intermédiaire;non;1;A faire;barbell-clean-and-jerk
+595;Body saw aux disques glissants;Body Saw;Disques glissants;Sangle abdominale;Épaules;Abdos et gainage;Avancé;non;2;A faire;body-saw
+561;Relevé de jambes tendues aux barres parallèles, haltère entre les pieds;Weighted Parallel-Bar Straight-Leg Raise;Haltères, Barres parallèles;Sangle abdominale;;Abdos et gainage;Intermédiaire;non;2;A faire;weighted-parallel-bar-straight-leg-raise
+138;Superman aux haltères;Dumbbell Superman;Haltères, Mur;Lombaires, Fessiers;;Abdos et gainage;Débutant;non;2;A faire;dumbbell-superman
+150;Relevé de genoux suspendu;Hanging Knee Raises;Poids du corps, Barre de traction;Sangle abdominale;;Abdos et gainage;Débutant;non;2;A faire;hanging-knee-raises
+682;Relevé de jambes suspendu;Hanging Leg Raise;Poids du corps, Barre de traction;Sangle abdominale;Avant-bras;Abdos et gainage;Intermédiaire;non;2;A faire;hanging-leg-raise
+392;Toes to bar;Toes-to-Bar;Poids du corps, Barre de traction;Sangle abdominale;Dos, Avant-bras, Épaules, Quadriceps;Abdos et gainage;Avancé;non;2;A faire;toes-to-bar
+685;Maintien en L-sit (barres parallèles);L-Sit Hold (parallel bars);Poids du corps, Barres parallèles;Sangle abdominale;Quadriceps, Triceps, Épaules;Abdos et gainage;Intermédiaire;non;2;A faire;l-sit-hold-parallel-bars
+604;Relevé de genoux aux barres parallèles;Dip-Bar Knee Raise;Poids du corps, Barres parallèles;Sangle abdominale;Épaules, Triceps;Abdos et gainage;Débutant;non;2;A faire;dip-bar-knee-raise
+244;Relevé de genoux à la chaise romaine;Captain's Chair Knee Raise;Poids du corps, Barres parallèles;Sangle abdominale;;Abdos et gainage;Débutant;non;2;A faire;captains-chair-knee-raise
+261;Soulevé de terre en déficit à la barre;Deficit Deadlift;Barre, Caisson;Fessiers, Ischio-jambiers, Quadriceps;Sangle abdominale, Dos, Trapèzes, Avant-bras;Charnière de hanche;Avancé;non;2;A faire;deficit-deadlift
+98;Pont fessier pieds surélevés à l'haltère;Dumbbell Feet Elevated Glute Bridge;Haltères, Caisson;Fessiers;;Charnière de hanche;Débutant;non;2;A faire;dumbbell-feet-elevated-glute-bridge
+262;Soulevé de terre roumain en déficit aux haltères;Deficit Dumbbell Romanian Deadlift;Haltères, Caisson;Ischio-jambiers, Fessiers;Sangle abdominale, Trapèzes, Mollets, Adducteurs;Charnière de hanche;Intermédiaire;non;2;A faire;deficit-dumbbell-romanian-deadlift
+360;Soulevé de terre roumain sur une jambe à la kettlebell (en déficit);Single-Leg Kettlebell Romanian Deadlift (Deficit);Kettlebell, Caisson;Ischio-jambiers, Fessiers;Sangle abdominale, Mollets;Charnière de hanche;Avancé;oui;2;A faire;single-leg-kettlebell-romanian-deadlift-deficit
+39;Step-up avec montée de genou, barre sur le dos;Barbell Step Up Knee Drive;Barre, Caisson;Quadriceps;Fessiers;Fente;Intermédiaire;oui;2;A faire;barbell-step-up-knee-drive
+26;Step-up avec montée de genou, barre sur l’avant des épaules;Barbell Front Rack Step Up Knee Drive;Barre, Caisson;Quadriceps, Fessiers;;Fente;Intermédiaire;oui;2;A faire;barbell-front-rack-step-up-knee-drive
+277;Fente statique pied avant surélevé aux haltères;Front-Foot-Elevated Split Squat;Haltères, Caisson;Quadriceps;Fessiers, Ischio-jambiers, Mollets, Sangle abdominale;Fente;Intermédiaire;oui;2;A faire;front-foot-elevated-split-squat
+272;Step-up aux haltères (sur support bas);Dumbbell Step-Up (Low);Haltères, Caisson;Quadriceps, Fessiers;Ischio-jambiers, Mollets, Sangle abdominale;Fente;Débutant;oui;2;A faire;dumbbell-step-up-low
+586;Step-up aux haltères (sur support haut);Dumbbell Step-Up (High);Haltères, Caisson;Quadriceps, Fessiers;Ischio-jambiers, Mollets;Fente;Intermédiaire;oui;2;A faire;dumbbell-step-up-high
+155;Fente bulgare à la kettlebell avec appui sur un poteau;Kettlebell Assisted Bulgarian Split Squat;Kettlebell, Banc, Poteau;Fessiers, Quadriceps;;Fente;Débutant;oui;2;A faire;kettlebell-assisted-bulgarian-split-squat
+439;Fente arrière en déficit au poids du corps;Bodyweight Deficit Reverse Lunge;Poids du corps, Caisson;Fessiers, Quadriceps;Ischio-jambiers, Sangle abdominale;Fente;Intermédiaire;oui;2;A faire;bodyweight-deficit-reverse-lunge
+596;Step-up au poids du corps;Bodyweight Step-Up;Poids du corps, Caisson;Quadriceps, Fessiers;Ischio-jambiers, Mollets, Adducteurs, Sangle abdominale;Fente;Débutant;oui;2;A faire;bodyweight-step-up
+693;Step-up avec montée de genou;Step Up;Poids du corps, Caisson;Quadriceps, Fessiers;Ischio-jambiers, Mollets;Fente;Débutant;oui;2;A faire;step-up
+625;Glissé des adducteurs (test d'adduction aux disques glissants);Adductor Slide (slider adduction test);Disques glissants;Adducteurs;Sangle abdominale;Isolation;Intermédiaire;non;2;A faire;slider-adductor-slide
+538;Leg curl aux disques glissants;Slider Leg Curl;Disques glissants;Ischio-jambiers;Fessiers, Mollets, Sangle abdominale;Isolation;Intermédiaire;oui;2;A faire;slider-leg-curl
+124;Oiseau assis aux haltères;Dumbbell Seated Rear Delt Fly;Haltères, Caisson;Épaules;Trapèzes;Isolation;Débutant;non;2;A faire;dumbbell-seated-rear-delt-fly
+346;Élévation des talons en position assise à l'haltère;Seated Calf Raise;Haltères, Caisson;Mollets;;Isolation;Débutant;non;2;A faire;seated-calf-raise
+497;Extension excentrique du poignet à l'haltère;Loaded Wrist-Extensor Eccentric;Haltères, Chaise;Avant-bras;;Isolation;Débutant;non;2;A faire;loaded-wrist-extensor-eccentric
+498;Flexion excentrique du poignet à l'haltère;Loaded Wrist-Flexor Eccentric;Haltères, Chaise;Avant-bras;;Isolation;Débutant;non;2;A faire;loaded-wrist-flexor-eccentric
+494;Élévations latérales unilatérales en inclinaison à l'haltère;Leaning Single Arm Lateral Raise;Haltères, Poteau;Épaules;Trapèzes;Isolation;Intermédiaire;oui;2;A faire;leaning-single-arm-dumbbell-lateral-raise
+49;Donkey calf raise au poids du corps;Bodyweight Donkey Calf Raise;Poids du corps, Banc, Caisson;Mollets;;Isolation;Débutant;non;2;A faire;bodyweight-donkey-calf-raise
+477;Élévation des talons avec descente excentrique;Eccentric Calf Lowers;Poids du corps, Caisson;Mollets;;Isolation;Débutant;non;2;A faire;eccentric-calf-lowers
+437;Élévation des talons debout genoux fléchis;Bent-Knee Soleus Raise;Poids du corps, Caisson;Mollets;;Isolation;Débutant;non;2;A faire;bent-knee-soleus-raise
+391;Relevé des pointes de pied;Tibialis Raise;Poids du corps, Mur;Tibial antérieur;;Isolation;Débutant;non;2;A faire;tibialis-raise
+419;Curl avec sac à dos;Backpack Curls;Sac à dos;Biceps;Avant-bras;Isolation;Débutant;non;2;A faire;backpack-curls
+553;Curl isométrique assis avec serviette;Towel Isometric Curls;Serviette;Biceps;Avant-bras;Isolation;Débutant;non;2;A faire;towel-isometric-curls
+393;Leg curl glissé avec serviettes;Towel Slide Leg Curl;Serviette;Ischio-jambiers;Fessiers, Mollets, Sangle abdominale;Isolation;Débutant;non;2;A faire;towel-slide-leg-curl
+380;Leg curl sur swiss ball;Stability Ball Leg Curl;Swiss ball;Ischio-jambiers;Fessiers, Mollets, Sangle abdominale;Isolation;Intermédiaire;non;2;A faire;stability-ball-leg-curl
+352;Développé landmine unilatéral;Single-Arm Landmine Press;Barre, Support landmine;Épaules;Sangle abdominale, Trapèzes, Triceps;Poussée;Intermédiaire;oui;2;A faire;single-arm-landmine-press
+302;Développé landmine à deux mains;Landmine Press;Barre, Support landmine;Épaules;Pectoraux, Triceps, Sangle abdominale;Poussée;Débutant;non;2;A faire;landmine-press
+516;Pompe inclinée prise inversée à la barre de traction;Incline Push-Up Reverse Grip;Poids du corps, Barre de traction, Caisson;Pectoraux;Triceps, Épaules;Poussée;Débutant;non;2;A faire;reverse-grip-incline-push-up
+195;Dips;Parallel Bar Dips;Poids du corps, Barres parallèles;Pectoraux;Triceps;Poussée;Intermédiaire;non;2;A faire;parralel-bar-dips
+619;Maintien en appui bras tendus (chaises ou barres parallèles);Parallel Support Hold (chairs or parallel bars);Poids du corps, Barres parallèles;Triceps;Pectoraux, Épaules, Sangle abdominale;Poussée;Débutant;non;2;A faire;parallel-bar-support-hold
+50;Pompe en déficit sur caissons;Bodyweight Elevated Push Up;Poids du corps, Caisson;Pectoraux;Triceps;Poussée;Intermédiaire;non;2;A faire;bodyweight-elevated-push-up
+151;Pompe inclinée;Incline Push Up;Poids du corps, Caisson;Pectoraux;Triceps, Épaules;Poussée;Débutant;non;2;A faire;incline-push-up
+86;Pompe pieds surélevés;Decline Push Up;Poids du corps, Caisson;Pectoraux;Triceps, Épaules;Poussée;Débutant;non;2;A faire;decline-push-up
+691;Pompe pieds surélevés sur swiss ball;Push-Ups Feet On Exercise Ball;Poids du corps, Swiss ball;Pectoraux;Épaules, Triceps, Sangle abdominale;Poussée;Intermédiaire;non;2;A faire;stability-ball-feet-elevated-push-up
+584;Box squat à la barre;Box Squats;Barre, Caisson;Quadriceps, Fessiers;Ischio-jambiers, Sangle abdominale, Lombaires, Mollets;Squat;Intermédiaire;non;2;A faire;barbell-box-squats
+90;Fente bulgare aux haltères;Dumbbell Bulgarian Split Squat;Haltères, Caisson;Fessiers, Quadriceps;;Squat;Intermédiaire;oui;2;A faire;dumbbell-bulgarian-split-squat
+47;Box squat au poids du corps;Bodyweight Box Squat;Poids du corps, Caisson;Fessiers, Quadriceps;;Squat;Débutant;non;2;A faire;bodyweight-box-squat
+548;Descente de marche avec équilibre;Step-Down to Balance;Poids du corps, Caisson;Quadriceps;Fessiers;Squat;Intermédiaire;oui;2;A faire;step-down-to-balance
+363;Descente de marche sur une jambe;Single-Leg Step-Down;Poids du corps, Caisson;Quadriceps;Fessiers, Sangle abdominale, Ischio-jambiers;Squat;Intermédiaire;oui;2;A faire;single-leg-step-down
+206;Chaise contre le mur;Wall Sit;Poids du corps, Mur;Quadriceps;;Squat;Débutant;non;2;A faire;wall-sit
+418;Pistol squat (assisté par un poteau);Pistol Squat (Assisted);Poids du corps, Poteau;Quadriceps, Fessiers;Ischio-jambiers, Mollets, Sangle abdominale;Squat;Intermédiaire;oui;2;A faire;assisted-pistol-squat
+575;Fente bulgare à la barre, pied arrière sur caisson bas;One Leg Barbell Squat;Barre, Caisson;Quadriceps;Fessiers, Adducteurs, Ischio-jambiers;Squat, Fente;Avancé;oui;2;A faire;single-leg-barbell-squat
+402;Traction lestée;Weighted Pull Ups;Barre de traction, Disque de musculation;Dos;Biceps, Épaules, Trapèzes, Sangle abdominale;Tirage;Avancé;non;2;A faire;weighted-pull-ups
+318;Rowing Meadows au landmine;Meadows Row;Barre, Support landmine;Dos;Trapèzes, Biceps, Épaules, Sangle abdominale, Triceps;Tirage;Intermédiaire;oui;2;A faire;meadows-row
+177;Rowing barre en T au landmine;Landmine T Bar Rows;Barre, Support landmine;Dos;Biceps;Tirage;Débutant;non;2;A faire;landmine-t-bar-rows
+432;Rowing unilatéral au landmine vers la poitrine;Barbell Landmine Row;Barre, Support landmine;Dos;Biceps, Épaules, Trapèzes, Sangle abdominale, Avant-bras;Tirage;Débutant;oui;2;A faire;barbell-landmine-row
+197;Traction;Pull Ups;Poids du corps, Barre de traction;Dos;Biceps, Trapèzes;Tirage;Intermédiaire;non;2;A faire;pull-ups
+85;Traction en supination;Chin Ups;Poids du corps, Barre de traction;Dos;Biceps;Tirage;Intermédiaire;non;2;A faire;chin-ups
+406;Traction prise large;Wide-Grip Pull-Up;Poids du corps, Barre de traction;Dos;Biceps, Épaules, Trapèzes, Sangle abdominale, Avant-bras;Tirage;Intermédiaire;non;2;A faire;wide-grip-pull-up
+323;Traction prise neutre;Neutral-Grip Pull-Up;Poids du corps, Barre de traction;Dos;Biceps, Trapèzes, Épaules, Avant-bras;Tirage;Intermédiaire;non;2;A faire;neutral-grip-pull-up
+420;Rowing avec sac à dos;Backpack Row;Sac à dos;Dos;Biceps, Épaules, Avant-bras;Tirage;Débutant;non;2;A faire;backpack-row
+696;Suspension à la barre avec serviettes;Towel Hang;Serviette, Barre de traction;Avant-bras;;Tirage;Intermédiaire;non;2;A faire;towel-hang
+552;Rowing à la porte avec serviette;Towel Doorframe Row;Serviette, Mur;Dos;Biceps, Épaules, Trapèzes, Avant-bras;Tirage;Débutant;non;2;A faire;towel-doorframe-row
+686;Traction en L-sit;L-Sit Pull-Up;Poids du corps, Barre de traction;Dos, Sangle abdominale;Biceps, Avant-bras, Quadriceps, Épaules;Tirage, Abdos et gainage;Avancé;non;2;A faire;l-sit-pull-up
+518;Traction scapulaire;Scapular Pull-up;Poids du corps, Barre de traction;Dos;Trapèzes;Tirage, Isolation;Intermédiaire;non;2;A faire;scapular-pull-up
+504;Muscle-up;Muscle-up;Poids du corps, Barre de traction;Dos, Pectoraux, Triceps;Biceps, Avant-bras, Épaules, Sangle abdominale;Tirage, Poussée;Avancé;non;2;A faire;muscle-up
+181;Crunch à la machine;Machine Crunch;Machine;Sangle abdominale;;Abdos et gainage;Débutant;non;3;A faire;machine-crunch
+77;Flexion latérale du buste à la poulie basse;Cable Side Bend;Poulie;Sangle abdominale;;Abdos et gainage;Débutant;oui;3;A faire;cable-side-bend
+446;Pallof press à la poulie;Cable Pallof Press;Poulie;Sangle abdominale;Pectoraux, Triceps;Abdos et gainage;Débutant;non;3;A faire;cable-pallof-press
+639;Body saw aux sangles de suspension;Suspension Body Saw;Sangles de suspension;Sangle abdominale;Épaules, Dos;Abdos et gainage;Intermédiaire;non;3;A faire;suspension-body-saw
+674;Mountain climber aux sangles de suspension;Suspension Mountain Climber;Sangles de suspension;Sangle abdominale;Épaules, Quadriceps;Abdos et gainage;Intermédiaire;non;3;A faire;suspension-mountain-climber
+656;Pike aux sangles de suspension;Suspension Pike;Sangles de suspension;Sangle abdominale;Épaules, Triceps;Abdos et gainage;Avancé;non;3;A faire;suspension-pike
+670;Planche bras tendus aux sangles de suspension;Suspension High Plank;Sangles de suspension;Sangle abdominale;Épaules;Abdos et gainage;Intermédiaire;non;3;A faire;suspension-high-plank
+675;Planche latérale aux sangles de suspension;Suspension Side Plank;Sangles de suspension;Sangle abdominale;Épaules, Lombaires, Fessiers;Abdos et gainage;Intermédiaire;oui;3;A faire;suspension-side-plank
+672;Relevé de genoux en planche aux sangles de suspension;Suspension Knee Tuck;Sangles de suspension;Sangle abdominale;Épaules;Abdos et gainage;Avancé;non;3;A faire;suspension-knee-tuck
+654;Rollout à genoux aux sangles de suspension;Suspension Kneeling Rollout;Sangles de suspension;Sangle abdominale;Dos, Épaules;Abdos et gainage;Avancé;non;3;A faire;suspension-kneeling-rollout
+325;Pallof press à l’élastique;Pallof Press;Élastique;Sangle abdominale;Pectoraux, Triceps;Abdos et gainage;Débutant;non;3;A faire;pallof-press
+301;Crunch à genoux à la poulie;Kneeling Cable Crunch;Poulie;Sangle abdominale;;Abdos et gainage, Isolation;Débutant;non;3;A faire;kneeling-cable-crunch
+309;Abduction de hanche à la machine;Machine Hip Abduction;Machine;Fessiers;Sangle abdominale;Abduction de hanche;Débutant;non;3;A faire;machine-hip-abduction
+382;Abduction de hanche debout à la poulie basse, bassin stable;Standing Cable Hip Abduction;Poulie;Fessiers;Sangle abdominale, Quadriceps;Abduction de hanche;Débutant;non;3;A faire;standing-cable-hip-abduction
+427;Clamshell avec élastique;Banded Clamshell;Élastique;Fessiers;Sangle abdominale;Abduction de hanche;Débutant;oui;3;A faire;banded-clamshell
+583;Monster walk à l'élastique;Banded Monster Walk;Élastique;Fessiers;Quadriceps, Ischio-jambiers, Sangle abdominale;Abduction de hanche;Débutant;non;3;A faire;banded-monster-walk
+7;Abduction de hanche à l'élastique;Band Hip Abduction;Élastique, Rack à squat;Fessiers;;Abduction de hanche;Débutant;non;3;A faire;band-hip-abduction
+234;Abduction de hanche à la poulie basse, talon en tête;Cable Hip Abduction;Poulie;Fessiers;Sangle abdominale, Quadriceps;Abduction de hanche, Isolation;Débutant;non;3;A faire;cable-hip-abduction
+311;Hip thrust à la machine;Machine Hip Thrust;Machine;Fessiers;Ischio-jambiers, Adducteurs, Sangle abdominale;Charnière de hanche;Débutant;non;3;A faire;machine-hip-thrust
+203;Soulevé de terre roumain sumo à la barre guidée;Smith Machine Sumo Romanian Deadlift;Machine;Fessiers;Ischio-jambiers;Charnière de hanche;Intermédiaire;non;3;A faire;smith-machine-sumo-romanian-deadlift
+615;Soulevé de terre roumain à la machine (levier à disques);Machine Romanian Deadlift (plate-loaded lever);Machine;Ischio-jambiers, Fessiers;Lombaires, Adducteurs, Avant-bras;Charnière de hanche;Débutant;non;3;A faire;lever-romanian-deadlift-plate-loaded
+238;Pull-through à la poulie basse;Cable Pull Through;Poulie;Fessiers, Ischio-jambiers;Sangle abdominale, Lombaires;Charnière de hanche;Débutant;non;3;A faire;cable-pull-through
+631;Charnière de hanche assistée aux sangles de suspension;Suspension Assisted Hip Hinge;Sangles de suspension;Fessiers, Ischio-jambiers;Lombaires;Charnière de hanche;Débutant;non;3;A faire;suspension-assisted-hip-hinge
+635;Charnière de hanche sur une jambe assistée aux sangles de suspension;Suspension Assisted Single-Leg Hinge;Sangles de suspension;Fessiers, Ischio-jambiers;Lombaires;Charnière de hanche;Intermédiaire;oui;3;A faire;suspension-assisted-single-leg-hinge
+671;Pont fessier aux sangles de suspension;Suspension Hip Press;Sangles de suspension;Fessiers, Ischio-jambiers;Sangle abdominale, Lombaires;Charnière de hanche;Intermédiaire;non;3;A faire;suspension-hip-press
+421;Good morning à l'élastique;Band Good Morning;Élastique;Fessiers, Ischio-jambiers;Lombaires, Sangle abdominale;Charnière de hanche;Intermédiaire;non;3;A faire;band-good-morning
+422;Pull-through à l'élastique;Band Pull-Through;Élastique;Fessiers;Ischio-jambiers, Lombaires;Charnière de hanche;Intermédiaire;non;3;A faire;band-pull-through
+11;Soulevé de terre roumain à l'élastique;Band Romanian Deadlift;Élastique;Fessiers, Ischio-jambiers;Sangle abdominale;Charnière de hanche;Débutant;non;3;A faire;band-romanian-deadlift
+215;Pont fessier à l'élastique;Band Glute Bridge;Élastique;Fessiers;Ischio-jambiers, Sangle abdominale;Charnière de hanche, Isolation;Débutant;non;3;A faire;band-glute-bridge
+666;Départ de sprinteur aux sangles de suspension;Suspension Sprinter Start;Sangles de suspension;Fessiers, Quadriceps;Ischio-jambiers, Mollets, Sangle abdominale;Fente;Intermédiaire;non;3;A faire;suspension-sprinter-start
+634;Fente arrière assistée aux sangles de suspension;Suspension Assisted Reverse Lunge;Sangles de suspension;Quadriceps, Fessiers;Ischio-jambiers, Mollets, Sangle abdominale;Fente;Débutant;oui;3;A faire;suspension-assisted-reverse-lunge
+673;Fente avec pied arrière suspendu aux sangles de suspension;Suspension Lunge;Sangles de suspension;Quadriceps, Fessiers;Ischio-jambiers, Sangle abdominale;Fente;Avancé;oui;3;A faire;suspension-lunge
+644;Fente croisée en équilibre aux sangles de suspension;Suspension Crossing Balance Lunge;Sangles de suspension;Fessiers, Quadriceps;Ischio-jambiers, Mollets, Sangle abdominale;Fente;Intermédiaire;oui;3;A faire;suspension-crossing-balance-lunge
+633;Fente latérale assistée aux sangles de suspension;Suspension Assisted Lateral Lunge;Sangles de suspension;Quadriceps, Fessiers;Adducteurs, Ischio-jambiers, Sangle abdominale;Fente;Intermédiaire;oui;3;A faire;suspension-assisted-lateral-lunge
+626;Fente bulgare à la barre guidée (pied arrière sur banc);Smith Machine Bulgarian Split Squat (rear foot on bench);Machine, Banc;Quadriceps, Fessiers;Ischio-jambiers, Adducteurs, Mollets, Sangle abdominale;Fente, Squat;Intermédiaire;oui;3;A faire;smith-machine-bulgarian-split-squat
+408;Enroulement à la bobine Andrieu;Wrist Roller;Bobine Andrieu, Disque de musculation;Avant-bras;;Isolation;Débutant;non;3;A faire;wrist-roller
+310;Adduction de hanche à la machine;Machine Hip Adduction;Machine;Adducteurs;;Isolation;Débutant;non;3;A faire;machine-hip-adduction
+315;Curl au pupitre à la machine;Machine Preacher Curl;Machine;Biceps;Avant-bras;Isolation;Débutant;non;3;A faire;machine-preacher-curl
+502;Extension lombaire assise à la machine;Machine Back Extension;Machine;Lombaires;Fessiers;Isolation;Débutant;non;3;A faire;machine-back-extension
+316;Extension triceps à la machine;Machine Tricep Extension;Machine;Triceps;;Isolation;Débutant;non;3;A faire;machine-tricep-extension
+281;Kickback fessier à la machine;Glute Kickback Machine;Machine;Fessiers;Ischio-jambiers;Isolation;Débutant;oui;3;A faire;glute-kickback-machine
+242;Leg curl allongé sur une jambe à la machine;Machine Single Leg Lying Leg Curl;Machine;Ischio-jambiers;Mollets;Isolation;Débutant;oui;3;A faire;cable-single-leg-laying-leg-curl
+306;Leg curl allongé à la machine;Lying Leg Curl;Machine;Ischio-jambiers;Mollets, Fessiers;Isolation;Débutant;non;3;A faire;lying-leg-curl
+348;Leg curl assis à la machine;Seated Leg Curl;Machine;Ischio-jambiers;Mollets;Isolation;Débutant;non;3;A faire;seated-leg-curl
+188;Leg extension à la machine à disques;Machine Plate Loaded Leg Extension;Machine;Quadriceps;;Isolation;Débutant;non;3;A faire;machine-plate-loaded-leg-extension
+183;Leg extension à la machine à pile de poids;Machine Leg Extension;Machine;Quadriceps;;Isolation;Débutant;non;3;A faire;machine-leg-extension
+186;Pec deck;Machine Pec Fly;Machine;Pectoraux;Épaules;Isolation;Débutant;non;3;A faire;machine-pec-fly
+202;Shrug debout à la barre guidée;Smith Machine Standing Shrugs;Machine;Trapèzes;;Isolation;Débutant;non;3;A faire;smith-machine-standing-shrugs
+629;Shrug à la machine à mollets debout;Shrug on a standing calf raise machine;Machine;Trapèzes;Épaules, Dos;Isolation;Débutant;non;3;A faire;standing-calf-raise-machine-shrug
+383;Élévation des talons debout (à la machine);Standing Calf Raise (Machine);Machine;Mollets;;Isolation;Débutant;non;3;A faire;standing-calf-raise-machine
+617;Élévation des talons en position assise à la machine à disques;Machine Seated Calf Raises;Machine;Mollets;;Isolation;Débutant;non;3;A faire;machine-seated-calf-raises
+679;Élévation des talons en position assise à la machine, avec pause en haut;Machine Seated Calf Raise;Machine;Mollets;;Isolation;Débutant;non;3;A faire;calf-raise-seated
+291;Élévation des talons à la presse à cuisses horizontale;Calf Press;Machine;Mollets;Quadriceps, Ischio-jambiers;Isolation;Débutant;non;3;A faire;horizontal-leg-press-calf-press
+581;Élévation des talons à la presse à cuisses à siège mobile;Leg Press Calf Raise;Machine;Mollets;;Isolation;Débutant;non;3;A faire;leg-press-calf-raise
+314;Élévations latérales à la machine;Machine Lateral Raise;Machine;Épaules;;Isolation;Débutant;non;3;A faire;machine-lateral-raise
+370;Élévation des talons à la barre guidée;Smith Machine Calf Raise;Machine, Caisson;Mollets;;Isolation;Débutant;non;3;A faire;smith-machine-calf-raise
+225;Bayesian curl à la poulie basse;Bayesian Curl;Poulie;Biceps;Avant-bras;Isolation;Intermédiaire;non;3;A faire;bayesian-curl
+61;Curl avec barre à la poulie basse;Cable Bar Curl;Poulie;Biceps;;Isolation;Débutant;non;3;A faire;cable-bar-curl
+239;Curl marteau à la corde (poulie);Cable Rope Hammer Curl;Poulie;Biceps;Avant-bras;Isolation;Débutant;non;3;A faire;cable-rope-hammer-curl
+179;Extension triceps au triangle (poulie haute);Machine Cable V Bar Push Downs;Poulie;Triceps;;Isolation;Débutant;non;3;A faire;machine-cable-v-bar-push-downs
+445;Extension triceps au-dessus de la tête à la barre droite (poulie);Cable Overhead Straight Bar Extensions;Poulie;Triceps;;Isolation;Débutant;non;3;A faire;cable-overhead-straight-bar-extensions
+599;Extension triceps au-dessus de la tête à la corde (poulie basse);Cable Overhead Tricep Press;Poulie;Triceps;;Isolation;Intermédiaire;non;3;A faire;cable-overhead-tricep-press
+240;Extension triceps au-dessus de la tête à la corde (poulie haute);Cable Rope Overhead Tricep Extension;Poulie;Triceps;Sangle abdominale;Isolation;Débutant;non;3;A faire;cable-rope-overhead-tricep-extension
+452;Extension triceps croisée à la poulie haute;Cross-Body Cable Tricep Extension;Poulie;Triceps;;Isolation;Intermédiaire;oui;3;A faire;cross-body-cable-tricep-extension
+79;Extension triceps unilatérale à la corde (poulie haute);Cable Single Arm Rope Pushdown;Poulie;Triceps;;Isolation;Débutant;oui;3;A faire;cable-single-arm-rope-pushdown
+74;Extension triceps à la corde (poulie haute);Cable Rope Pushdown;Poulie;Triceps;;Isolation;Débutant;non;3;A faire;cable-rope-pushdown
+63;Extension triceps à la poulie haute, barre droite;Cable Bar Pushdown;Poulie;Triceps;;Isolation;Débutant;non;3;A faire;cable-bar-pushdown
+243;Flexion des poignets à la poulie basse;Cable Wrist Curl;Poulie;Avant-bras;;Isolation;Débutant;non;3;A faire;cable-wrist-curl
+235;Kickback fessier à la poulie;Cable Kickback;Poulie;Fessiers;Ischio-jambiers;Isolation;Débutant;oui;3;A faire;cable-kickback
+448;Kickback triceps à la poulie;Cable Tricep Kickback;Poulie;Triceps;;Isolation;Débutant;oui;3;A faire;cable-tricep-kickback
+598;Oiseau à la poulie vis-à-vis (à hauteur d’épaules);Cable Rear Delt Fly (crossover, shoulder height);Poulie;Épaules;Trapèzes;Isolation;Débutant;non;3;A faire;cable-crossover-rear-delt-fly
+231;Rotation externe à la poulie;Cable External Rotation;Poulie;Épaules;;Isolation;Débutant;non;3;A faire;cable-external-rotation
+60;Shrug à 30 degrés à la poulie basse;Cable 30 Degree Shrug;Poulie;Trapèzes;;Isolation;Débutant;non;3;A faire;cable-30-degree-shrug
+385;Tirage bras tendus à la poulie haute;Straight-Arm Lat Pulldown;Poulie;Dos;Épaules, Trapèzes, Sangle abdominale;Isolation;Débutant;non;3;A faire;straight-arm-lat-pulldown
+71;Écarté à la poulie vis-à-vis;Cable Pec Fly;Poulie;Pectoraux;Épaules;Isolation;Débutant;non;3;A faire;cable-pec-fly
+232;Élévations frontales à la poulie;Cable Front Raise;Poulie;Épaules;Trapèzes, Sangle abdominale;Isolation;Débutant;non;3;A faire;cable-front-raise
+304;Élévations latérales en inclinaison à la poulie basse;Leaning Cable Lateral Raise;Poulie;Épaules;Trapèzes, Sangle abdominale, Triceps;Isolation;Intermédiaire;oui;3;A faire;leaning-cable-lateral-raise
+236;Élévations latérales unilatérales à la poulie basse;Cable Low Single Arm Lateral Raise;Poulie;Épaules;Trapèzes, Sangle abdominale;Isolation;Débutant;oui;3;A faire;cable-low-single-arm-lateral-raise
+66;Kickback fessier jambe tendue sur banc à la poulie basse;Cable Bench Straight Leg Kickback;Poulie, Banc;Fessiers;Sangle abdominale, Ischio-jambiers;Isolation;Débutant;oui;3;A faire;cable-bench-straight-leg-kickback
+64;Écarté pectoraux sur banc à la poulie;Cable Bench Chest Fly;Poulie, Banc;Pectoraux;;Isolation;Débutant;non;3;A faire;cable-bench-chest-fly
+661;Curl biceps unilatéral aux sangles de suspension;Suspension Single-Arm Biceps Curl;Sangles de suspension;Biceps;Avant-bras, Épaules, Sangle abdominale;Isolation;Intermédiaire;oui;3;A faire;suspension-single-arm-biceps-curl
+648;Leg curl aux sangles de suspension;Suspension Hamstring Curl;Sangles de suspension;Ischio-jambiers;Fessiers, Sangle abdominale;Isolation;Intermédiaire;non;3;A faire;suspension-hamstring-curl
+5;Curl à l'élastique;Band Curl;Élastique;Biceps;;Isolation;Débutant;non;3;A faire;band-curl
+425;Kickback triceps à l'élastique;Band Tricep Kickbacks;Élastique;Triceps;;Isolation;Débutant;non;3;A faire;band-tricep-kickbacks
+428;Relevé des pointes de pied excentrique à l'élastique;Banded Eccentric Tibialis Raise;Élastique;Tibial antérieur;;Isolation;Débutant;non;3;A faire;banded-eccentric-tibialis-raise
+214;Rotation externe bilatérale à l’élastique;Band External Rotation;Élastique;Épaules;Dos;Isolation;Débutant;non;3;A faire;band-external-rotation
+14;Shrug à l'élastique;Band Shrug;Élastique;Trapèzes;;Isolation;Débutant;non;3;A faire;band-shrug
+15;Élévations latérales unilatérales à l'élastique;Band Single Arm Lateral Raise;Élastique;Épaules;;Isolation;Débutant;oui;3;A faire;band-single-arm-lateral-raise
+9;Élévations latérales à l'élastique;Band Lateral Raise;Élastique;Épaules;;Isolation;Débutant;non;3;A faire;band-lateral-raise
+216;Leg curl à l'élastique;Band Leg Curl;Élastique, Banc;Ischio-jambiers;Mollets, Fessiers;Isolation;Débutant;non;3;A faire;band-leg-curl
+335;Extension triceps prise inversée à la poulie haute;Reverse-Grip Tricep Pushdown;Poulie;Triceps;;Isolation, Poussée;Débutant;non;3;A faire;reverse-grip-tricep-pushdown
+354;Extension triceps unilatérale au-dessus de la tête à la poulie basse;Single-Arm Overhead Cable Extension;Poulie;Triceps;;Isolation, Poussée;Débutant;oui;3;A faire;single-arm-overhead-cable-extension
+350;Écarté unilatéral à la poulie;Single-Arm Cable Fly;Poulie;Pectoraux;Épaules, Triceps, Sangle abdominale;Isolation, Poussée;Intermédiaire;oui;3;A faire;single-arm-cable-fly
+237;Écarté à la poulie de bas en haut;Cable Low-to-High Fly;Poulie;Pectoraux;Épaules;Isolation, Poussée;Intermédiaire;non;3;A faire;cable-low-to-high-fly
+233;Écarté à la poulie de haut en bas;Cable High-to-Low Fly;Poulie;Pectoraux;Épaules;Isolation, Poussée;Débutant;non;3;A faire;cable-high-to-low-fly
+668;Extension triceps debout aux sangles de suspension;Suspension Standing Triceps Extension;Sangles de suspension;Triceps;Sangle abdominale, Épaules, Pectoraux, Dos;Isolation, Poussée;Intermédiaire;non;3;A faire;suspension-standing-triceps-extension
+655;Extension triceps à genoux aux sangles de suspension;Suspension Kneeling Triceps Extension;Sangles de suspension;Triceps;Épaules, Sangle abdominale, Lombaires;Isolation, Poussée;Intermédiaire;non;3;A faire;suspension-kneeling-triceps-extension
+640;Écarté pectoraux aux sangles de suspension;Suspension Chest Fly;Sangles de suspension;Pectoraux;Épaules, Biceps, Sangle abdominale;Isolation, Poussée;Intermédiaire;non;3;A faire;suspension-chest-fly
+597;Curl en pronation à la poulie basse;Cable Bar Reverse Grip Curl;Poulie;Avant-bras;Biceps;Isolation, Tirage;Débutant;non;3;A faire;cable-bar-reverse-grip-curl
+182;Dips assis à la machine;Machine Dips;Machine;Pectoraux;Triceps;Poussée;Débutant;non;3;A faire;machine-dips
+607;Développé couché iso-latéral à la machine (Hammer Strength);Iso-Lateral Bench Press (Hammer Strength);Machine;Pectoraux;Triceps, Épaules;Poussée;Débutant;non;3;A faire;hammer-strength-iso-lateral-bench-press
+259;Développé décliné à la machine;Decline Machine Chest Press;Machine;Pectoraux;Triceps, Épaules;Poussée;Débutant;non;3;A faire;decline-machine-chest-press
+613;Développé incliné unilatéral à la machine à disques;Lever Incline Single Arm Chest Press;Machine;Pectoraux;Épaules, Triceps;Poussée;Débutant;oui;3;A faire;lever-incline-single-arm-chest-press
+292;Développé incliné à la machine;Incline Machine Chest Press;Machine;Pectoraux;Épaules, Triceps;Poussée;Débutant;non;3;A faire;incline-machine-chest-press
+187;Développé militaire à la machine à disques;Machine Plate Loaded Front Military Press;Machine;Épaules;Triceps;Poussée;Débutant;non;3;A faire;machine-front-military-press
+614;Développé pectoraux allongé à la machine à leviers (à disques);Lever Lying Chest Press (plate loaded);Machine;Pectoraux;Triceps, Épaules;Poussée;Débutant;non;3;A faire;lever-lying-chest-press-plate-loaded
+180;Développé pectoraux à la machine;Machine Chest Press;Machine;Pectoraux;Triceps, Épaules;Poussée;Débutant;non;3;A faire;machine-chest-press
+526;Développé épaules à la machine à pile de poids;Selectorized Overhead Press Machine;Machine;Épaules;Triceps;Poussée;Débutant;non;3;A faire;selectorized-overhead-press-machine
+616;Presse à cuisses à 45° sur une jambe;Single-Leg 45° Leg Press;Machine;Quadriceps, Fessiers;Ischio-jambiers, Mollets;Poussée;Débutant;oui;3;A faire;machine-45-degree-single-leg-press
+200;Développé couché prise serrée à la barre guidée;Smith Machine Close Grip Bench Press;Machine, Banc;Triceps;Pectoraux;Poussée;Débutant;non;3;A faire;smith-machine-close-grip-bench-press
+368;Développé couché à la barre guidée;Smith Machine Bench Press;Machine, Banc;Pectoraux;Triceps, Épaules;Poussée;Débutant;non;3;A faire;smith-machine-bench-press
+539;Développé décliné à la barre guidée;Smith Machine Decline Bench Press;Machine, Banc;Pectoraux;Épaules, Triceps;Poussée;Débutant;non;3;A faire;smith-machine-decline-bench-press
+201;Développé incliné à la barre guidée;Smith Machine Incline Bench Press;Machine, Banc;Pectoraux;Épaules, Triceps;Poussée;Débutant;non;3;A faire;smith-machine-incline-bench-press
+372;Développé épaules assis à la barre guidée, départ au menton;Smith Machine Seated Overhead Press;Machine, Banc;Épaules;Triceps, Sangle abdominale;Poussée;Débutant;non;3;A faire;smith-machine-seated-overhead-press
+540;Développé épaules assis à la barre guidée, départ à hauteur des yeux;Smith Machine Overhead Press;Machine, Banc;Épaules;Triceps;Poussée;Débutant;non;3;A faire;smith-machine-overhead-press
+627;Développé épaules unilatéral à la barre guidée (assis, de côté);Single-Arm Smith Machine Shoulder Press (seated, side-on);Machine, Banc;Épaules;Triceps;Poussée;Intermédiaire;oui;3;A faire;smith-machine-single-arm-shoulder-press-seated-side-on
+65;Développé pectoraux assis à la poulie;Cable Bench Press;Poulie;Pectoraux;Triceps;Poussée;Débutant;non;3;A faire;cable-bench-press
+82;Développé pectoraux debout unilatéral à la poulie;Cable Standing Single Arm Chest Press;Poulie;Pectoraux;Épaules, Triceps;Poussée;Débutant;oui;3;A faire;cable-standing-single-arm-chest-press
+67;Développé pectoraux debout à la poulie;Cable Chest Press;Poulie;Pectoraux;Épaules, Triceps;Poussée;Débutant;non;3;A faire;cable-chest-press
+70;Développé épaules à la poulie;Cable Overhead Press;Poulie;Épaules;Triceps;Poussée;Débutant;non;3;A faire;cable-overhead-press
+68;Développé décliné assis à la poulie;Seated Cable Decline Press;Poulie, Banc;Pectoraux;Triceps;Poussée;Débutant;non;3;A faire;cable-decline-bench-press
+69;Développé incliné à la poulie;Cable Incline Bench Press;Poulie, Banc;Pectoraux;Triceps, Épaules;Poussée;Débutant;non;3;A faire;cable-incline-bench-press
+643;Développé archer aux sangles de suspension;Suspension Clock Press;Sangles de suspension;Pectoraux;Épaules, Triceps, Sangle abdominale;Poussée;Intermédiaire;oui;3;A faire;suspension-clock-press
+641;Développé pectoraux aux sangles de suspension;Suspension Chest Press;Sangles de suspension;Pectoraux;Triceps, Épaules, Sangle abdominale;Poussée;Intermédiaire;non;3;A faire;suspension-chest-press
+664;Développé pectoraux sur une jambe aux sangles de suspension;Suspension Single-Leg Chest Press;Sangles de suspension;Pectoraux;Épaules, Triceps, Sangle abdominale;Poussée;Intermédiaire;oui;3;A faire;suspension-single-leg-chest-press
+662;Développé pectoraux unilatéral aux sangles de suspension;Suspension Single-Arm Chest Press;Sangles de suspension;Pectoraux;Triceps, Épaules, Sangle abdominale;Poussée;Avancé;oui;3;A faire;suspension-single-arm-chest-press
+653;Développé épaules inversé aux sangles de suspension;Suspension Inverted Shoulder Press;Sangles de suspension;Épaules, Triceps;Pectoraux, Trapèzes, Sangle abdominale;Poussée;Avancé;non;3;A faire;suspension-inverted-shoulder-press
+646;Pompe pieds surélevés aux sangles de suspension;Suspension Feet-Elevated Push-Up;Sangles de suspension;Pectoraux, Triceps;Épaules, Sangle abdominale;Poussée;Avancé;non;3;A faire;suspension-feet-elevated-push-up
+650;Élévations en I aux sangles de suspension;Suspension I Raise;Sangles de suspension;Épaules;Trapèzes, Sangle abdominale;Poussée;Débutant;non;3;A faire;suspension-i-raise
+367;Poussée de traîneau;Sled Push;Traîneau;Quadriceps;Fessiers, Ischio-jambiers, Mollets, Sangle abdominale;Poussée;Débutant;non;3;A faire;sled-push
+217;Développé épaules à l'élastique;Band Overhead Press;Élastique;Épaules;Triceps, Sangle abdominale, Trapèzes;Poussée;Débutant;non;3;A faire;band-overhead-press
+637;Pompe atomique aux sangles de suspension;Suspension Atomic Push-Up;Sangles de suspension;Pectoraux, Sangle abdominale;Triceps, Épaules;Poussée, Abdos et gainage;Avancé;non;3;A faire;suspension-atomic-push-up
+17;Squat à la barre avec élastiques;Barbell Banded Back Squat;Barre, Élastique, Rack à squat;Quadriceps;Fessiers;Squat;Intermédiaire;non;3;A faire;barbell-banded-back-squat
+227;Belt squat;Belt Squat;Machine;Quadriceps;Fessiers, Ischio-jambiers, Sangle abdominale;Squat;Débutant;non;3;A faire;belt-squat
+371;Front squat à la barre guidée;Smith Machine Front Squat;Machine;Quadriceps;Fessiers, Ischio-jambiers, Sangle abdominale, Mollets, Adducteurs;Squat;Débutant;non;3;A faire;smith-machine-front-squat
+336;Hack squat inversé;Reverse Hack Squat;Machine;Fessiers, Quadriceps;Ischio-jambiers, Mollets, Sangle abdominale;Squat;Intermédiaire;non;3;A faire;reverse-hack-squat
+308;Hack squat à la machine;Machine Hack Squat;Machine;Quadriceps;Fessiers, Ischio-jambiers, Mollets, Sangle abdominale, Adducteurs;Squat;Débutant;non;3;A faire;machine-hack-squat
+328;Pendulum squat;Pendulum Squat;Machine;Quadriceps;Fessiers, Ischio-jambiers, Sangle abdominale;Squat;Débutant;non;3;A faire;pendulum-squat-v-squat
+312;Presse à cuisses horizontale à siège mobile;Machine Horizontal Leg Press;Machine;Quadriceps, Fessiers;;Squat;Débutant;non;3;A faire;machine-horizontal-leg-press
+361;Presse à cuisses sur une jambe à la machine à pile de poids;Single-Leg Press;Machine;Quadriceps;Fessiers, Ischio-jambiers, Mollets, Sangle abdominale;Squat;Débutant;oui;3;A faire;single-leg-press
+184;Presse à cuisses à plateau mobile;Machine Leg Press;Machine;Fessiers, Quadriceps;;Squat;Débutant;non;3;A faire;machine-leg-press
+364;Sissy squat au poids du corps à la machine;Sissy Squat;Machine;Quadriceps;Sangle abdominale, Mollets;Squat;Intermédiaire;non;3;A faire;sissy-squat
+373;Squat à la barre guidée;Smith Machine Squat;Machine;Quadriceps;Fessiers, Ischio-jambiers, Sangle abdominale, Mollets;Squat;Débutant;non;3;A faire;smith-machine-squat
+503;Sissy squat à la machine, haltère contre la poitrine;Machine Goblet Sissy Squat;Machine, Haltères;Quadriceps;Fessiers, Sangle abdominale;Squat;Intermédiaire;non;3;A faire;machine-goblet-sissy-squat
+636;Pistol squat assisté aux sangles de suspension;Suspension Assisted Single-Leg Squat;Sangles de suspension;Quadriceps, Fessiers;Ischio-jambiers, Mollets;Squat;Intermédiaire;oui;3;A faire;suspension-assisted-single-leg-squat
+556;Squat aux sangles de suspension;Suspension Squat;Sangles de suspension;Quadriceps;Fessiers, Ischio-jambiers;Squat;Débutant;non;3;A faire;suspension-squat
+218;Squat à l’élastique;Band Squat;Élastique;Quadriceps, Fessiers;Ischio-jambiers, Sangle abdominale;Squat;Débutant;non;3;A faire;band-squat
+667;Squat avec rowing aux sangles de suspension;Suspension Squat Row;Sangles de suspension;Quadriceps, Dos;Fessiers, Biceps, Épaules, Trapèzes;Squat, Tirage;Débutant;non;3;A faire;suspension-squat-row
+313;Pull-over à la machine;Machine Lat Pullover;Machine;Dos;Pectoraux, Triceps, Biceps;Tirage;Débutant;non;3;A faire;machine-lat-pullover
+246;Rowing barre en T buste en appui;Chest-Supported T-Bar Row;Machine;Dos, Trapèzes;Biceps, Épaules;Tirage;Débutant;non;3;A faire;chest-supported-t-bar-row
+189;Rowing barre en T à la machine à disques;Machine Plate Loaded T Bar Row;Machine;Dos;;Tirage;Intermédiaire;non;3;A faire;machine-plate-loaded-t-bar-row
+192;Rowing buste en appui en supination à la machine;Machine Underhand Row;Machine;Dos;Biceps;Tirage;Débutant;non;3;A faire;machine-underhand-row
+369;Rowing buste penché à la barre guidée;Smith Machine Bent-Over Row;Machine;Dos, Trapèzes;Biceps, Épaules, Sangle abdominale, Avant-bras;Tirage;Intermédiaire;non;3;A faire;smith-machine-bent-over-row
+608;Rowing haut unilatéral à la machine Hammer Strength;Single-Arm Hammer Strength High Row;Machine;Dos;Biceps, Épaules, Avant-bras;Tirage;Débutant;oui;3;A faire;hammer-strength-single-arm-high-row
+282;Rowing haut à la machine Hammer Strength;Hammer Strength High Row;Machine;Dos;Épaules, Biceps, Trapèzes;Tirage;Débutant;non;3;A faire;hammer-strength-high-row
+609;Rowing iso-latéral unilatéral à la machine Hammer Strength;Single-Arm Hammer Strength Iso-Lateral Row;Machine;Dos, Trapèzes;Biceps, Épaules;Tirage;Débutant;oui;3;A faire;hammer-strength-single-arm-iso-lateral-row
+283;Rowing iso-latéral à la machine Hammer Strength;Hammer Strength Iso-Lateral Row;Machine;Dos, Trapèzes;Épaules, Biceps;Tirage;Débutant;non;3;A faire;hammer-strength-iso-lateral-row
+185;Rowing prise neutre à la machine;Machine Neutral Row;Machine;Dos;Biceps, Épaules;Tirage;Débutant;non;3;A faire;machine-neutral-row
+496;Tirage poitrine iso-latéral prise large à la machine à disques;Lever Lateral Wide Pulldown;Machine;Dos;Biceps, Épaules;Tirage;Débutant;non;3;A faire;lever-lateral-wide-pulldown
+307;Traction assistée à la machine;Machine Assisted Pull Up;Machine;Dos;Biceps, Trapèzes, Épaules, Avant-bras;Tirage;Débutant;non;3;A faire;machine-assisted-pull-up
+76;Face pull assis au sol à la corde (poulie);Cable Seated Rope Face Pull;Poulie;Épaules;Trapèzes;Tirage;Débutant;non;3;A faire;cable-seated-rope-face-pull
+72;Face pull debout à la corde (poulie);Cable Rope Face Pulls;Poulie;Épaules;Dos, Trapèzes;Tirage;Débutant;non;3;A faire;machine-face-pulls
+73;Face pull en chevalier servant à la corde (poulie);Cable Rope Kneeling Face Pull;Poulie;Épaules;Trapèzes;Tirage;Débutant;non;3;A faire;cable-rope-kneeling-face-pull
+62;Face pull à la poulie haute avec barre coudée;Cable Bar Face Pull;Poulie;Épaules;Dos;Tirage;Débutant;non;3;A faire;cable-bar-face-pull
+241;Pull-over à la corde (poulie);Cable Rope Pullover;Poulie;Dos;Sangle abdominale, Épaules, Triceps;Tirage;Débutant;non;3;A faire;cable-rope-pullover
+75;Rowing debout prise neutre à la poulie;Cable Row Bar Standing Row;Poulie;Dos;Biceps;Tirage;Débutant;non;3;A faire;cable-row-bar-standing-row
+447;Rowing haut unilatéral à la poulie;Cable Single Arm Rear Delt Row;Poulie;Épaules;Trapèzes, Dos;Tirage;Intermédiaire;oui;3;A faire;cable-single-arm-rear-delt-row
+600;Rowing menton à la corde (poulie);Cable Rope Upright Row;Poulie;Épaules;Trapèzes, Biceps;Tirage;Débutant;non;3;A faire;cable-rope-upright-row
+603;Rowing menton à la poulie;Cable Upright Row;Poulie;Épaules;Trapèzes, Biceps;Tirage;Débutant;non;3;A faire;cable-upright-row
+78;Rowing prise neutre unilatéral à la poulie;Cable Single Arm Neutral Grip Row;Poulie;Dos;Biceps;Tirage;Débutant;oui;3;A faire;cable-single-arm-neutral-grip-row
+83;Rowing unilatéral à la poulie avec rotation de l’avant-bras;Cable Supinating Row;Poulie;Dos;Épaules, Biceps;Tirage;Débutant;non;3;A faire;cable-supinating-row
+80;Rowing unilatéral à la poulie, prise en supination fixe;Cable Single Arm Underhand Grip Row;Poulie;Dos;Biceps;Tirage;Débutant;oui;3;A faire;cable-single-arm-underhand-grip-row
+549;Tirage bras tendus à la corde (poulie, charge légère);Straight Arm Rope Pulldown (Light);Poulie;Dos;Épaules, Sangle abdominale, Triceps;Tirage;Débutant;non;3;A faire;straight-arm-rope-pulldown-light
+601;Tirage horizontal assis unilatéral à la poulie basse;Seated Single-Arm Cable Row;Poulie;Dos, Trapèzes;Biceps, Épaules;Tirage;Débutant;oui;3;A faire;cable-seated-single-arm-row
+407;Tirage horizontal prise large à la poulie basse;Wide-Grip Seated Cable Row;Poulie;Dos, Trapèzes;Épaules, Biceps, Sangle abdominale, Lombaires;Tirage;Débutant;non;3;A faire;wide-grip-seated-cable-row
+191;Tirage horizontal à la poulie basse;Machine Seated Cable Row;Poulie;Dos;Biceps;Tirage;Débutant;non;3;A faire;machine-seated-cable-row
+405;Tirage poitrine prise large à la poulie haute;Wide-Grip Lat Pulldown;Poulie;Dos;Biceps, Épaules, Trapèzes, Sangle abdominale, Avant-bras;Tirage;Débutant;non;3;A faire;wide-grip-lat-pulldown
+322;Tirage poitrine prise neutre à la poulie haute;Neutral-Grip Lat Pulldown;Poulie;Dos;Biceps, Trapèzes, Épaules;Tirage;Débutant;non;3;A faire;neutral-grip-lat-pulldown
+194;Tirage poitrine prise serrée à la poulie haute;Narrow Pulldown;Poulie;Dos;Biceps, Trapèzes;Tirage;Débutant;non;3;A faire;narrow-pulldown
+353;Tirage poitrine unilatéral à la poulie haute;Single-Arm Lat Pulldown;Poulie;Dos;Biceps, Épaules, Trapèzes, Sangle abdominale, Avant-bras;Tirage;Débutant;oui;3;A faire;single-arm-lat-pulldown
+303;Tirage poitrine à la poulie haute;Lat Pulldown;Poulie;Dos;Biceps, Trapèzes, Épaules, Sangle abdominale, Avant-bras;Tirage;Débutant;non;3;A faire;lat-pulldown
+190;Tirage poitrine à la poulie haute avec barre large;Machine Pulldown;Poulie;Dos;Biceps;Tirage;Débutant;non;3;A faire;machine-pulldown
+602;Rowing unilatéral à la poulie haute, assis sur banc (buste en appui);Single-Arm High Cable Row, Seated on a Bench (chest-supported);Poulie, Banc;Dos;Épaules, Trapèzes, Biceps;Tirage;Débutant;oui;3;A faire;cable-single-arm-high-row-bench-supported
+651;Curl biceps allongé aux sangles de suspension;Suspension Inverted Biceps Curl;Sangles de suspension;Biceps;Avant-bras;Tirage;Intermédiaire;non;3;A faire;suspension-inverted-biceps-curl
+638;Curl biceps aux sangles de suspension;Suspension Biceps Curl;Sangles de suspension;Biceps;Avant-bras, Sangle abdominale;Tirage;Intermédiaire;non;3;A faire;suspension-biceps-curl
+645;Face pull aux sangles de suspension;Suspension Face Pull;Sangles de suspension;Épaules, Dos;Trapèzes, Biceps, Sangle abdominale;Tirage;Intermédiaire;non;3;A faire;suspension-face-pull
+555;Rowing aux sangles de suspension;Suspension Row;Sangles de suspension;Dos;Biceps, Épaules, Sangle abdominale;Tirage;Intermédiaire;non;3;A faire;suspension-row
+660;Rowing avec rotation externe aux sangles de suspension;Suspension Shoulder Scarecrow;Sangles de suspension;Épaules, Trapèzes;Dos, Biceps, Sangle abdominale;Tirage;Intermédiaire;non;3;A faire;suspension-shoulder-scarecrow
+663;Rowing unilatéral aux sangles de suspension;Suspension Single-Arm Row;Sangles de suspension;Dos;Biceps, Épaules, Trapèzes, Sangle abdominale, Avant-bras;Tirage;Intermédiaire;oui;3;A faire;suspension-single-arm-row
+652;Traction australienne aux sangles de suspension;Suspension Inverted Row;Sangles de suspension;Dos, Trapèzes;Biceps, Épaules, Avant-bras, Sangle abdominale;Tirage;Intermédiaire;non;3;A faire;suspension-inverted-row
+676;Écarté en T aux sangles de suspension;Suspension T Fly;Sangles de suspension;Épaules, Trapèzes;Sangle abdominale;Tirage;Intermédiaire;non;3;A faire;suspension-t-fly
+677;Écarté en W aux sangles de suspension;Suspension W Fly;Sangles de suspension;Épaules, Trapèzes;Dos;Tirage;Intermédiaire;non;3;A faire;suspension-w-fly
+665;Écarté haut-bas aux sangles de suspension;Suspension Split Fly;Sangles de suspension;Épaules, Dos;Trapèzes, Sangle abdominale;Tirage;Intermédiaire;non;3;A faire;suspension-split-fly
+678;Élévations en Y aux sangles de suspension;Suspension Y Raise;Sangles de suspension;Épaules;Trapèzes, Sangle abdominale;Tirage;Débutant;non;3;A faire;suspension-y-raise
+366;Tirage de traîneau;Sled Pull;Traîneau;Dos, Biceps, Quadriceps;Fessiers, Ischio-jambiers, Sangle abdominale, Avant-bras, Mollets;Tirage;Débutant;non;3;A faire;sled-pull
+6;Face pull haut à l’élastique;Band High Face Pull;Élastique;Épaules;Trapèzes;Tirage;Débutant;non;3;A faire;band-high-face-pull
+10;Pull-over à l'élastique;Band Pullover;Élastique;Dos;;Tirage;Débutant;non;3;A faire;band-pullover
+12;Rowing à l'élastique;Band Row;Élastique;Dos;Biceps;Tirage;Débutant;non;3;A faire;band-row
+424;Tirage bras tendus à l'élastique;Band Straight Arm Pulldown;Élastique;Dos;Épaules, Triceps;Tirage;Débutant;non;3;A faire;band-straight-arm-pulldown
+13;Tirage poitrine assis à l'élastique;Band Seated Pulldown;Élastique;Dos;Biceps, Avant-bras;Tirage;Débutant;non;3;A faire;band-seated-pulldown
+8;Tirage poitrine à genoux à l’élastique;Band Kneeling Pulldown;Élastique;Dos;Biceps;Tirage;Débutant;non;3;A faire;band-kneeling-pulldown
+213;Traction assistée à l'élastique;Band Assisted Pull-Up;Élastique, Barre de traction;Dos;Biceps, Trapèzes, Épaules, Sangle abdominale;Tirage;Débutant;non;3;A faire;band-assisted-pull-up
+338;Pec deck inversé;Reverse Pec Deck;Machine;Épaules;Trapèzes, Dos;Tirage, Isolation;Débutant;non;3;A faire;reverse-pec-deck
+659;Curl en pronation aux sangles de suspension;Suspension Reverse Biceps Curl;Sangles de suspension;Biceps, Avant-bras;Sangle abdominale;Tirage, Isolation;Intermédiaire;non;3;A faire;suspension-reverse-biceps-curl
+193;Mountain climber;Mountain Climber;Poids du corps;Sangle abdominale;;Abdos et gainage, Cardio;Débutant;non;4;A faire;mountain-climber
+474;Turkish get-up à l'haltère;Turkish Get-Up (Dumbbell);Haltères;Épaules, Sangle abdominale;Fessiers, Quadriceps;Abdos et gainage, Mobilité;Intermédiaire;oui;4;A faire;dumbbell-turkish-get-up
+577;Turkish get-up à la kettlebell avec passage sur l’avant-bras;Turkish Get-Up;Kettlebell;Sangle abdominale, Épaules, Fessiers;Quadriceps, Ischio-jambiers, Dos;Abdos et gainage, Mobilité;Débutant;oui;4;A faire;turkish-get-up
+299;Turkish get-up à la kettlebell, coude fléchi en fin de retour;Kettlebell Turkish Get-Up;Kettlebell;Sangle abdominale, Épaules, Fessiers;Quadriceps, Ischio-jambiers, Trapèzes, Dos;Abdos et gainage, Mobilité;Intermédiaire;oui;4;A faire;kettlebell-turkish-get-up
+438;Crunch bicyclette;Bicycle Crunches;Poids du corps;Sangle abdominale;;Abdos et gainage, Rotation;Débutant;non;4;A faire;bicycle-crunches
+224;Ondulations aux cordes;Battle Ropes;Cordes ondulatoires;Épaules, Sangle abdominale;Avant-bras, Trapèzes, Fessiers, Quadriceps, Triceps;Cardio;Intermédiaire;non;4;A faire;battle-ropes
+209;Air bike;Assault Bike;Machine;Quadriceps;Fessiers, Ischio-jambiers, Mollets, Épaules, Sangle abdominale;Cardio;Intermédiaire;non;4;A faire;assault-bike
+207;Arc Trainer;Arc Trainer;Machine;Quadriceps;Fessiers, Ischio-jambiers, Mollets;Cardio;Débutant;non;4;A faire;arc-trainer
+390;Course au seuil;Tempo Run;Machine;Quadriceps, Fessiers, Mollets;Ischio-jambiers, Sangle abdominale, Tibial antérieur;Cardio;Intermédiaire;non;4;A faire;tempo-run
+397;Course sur tapis;Treadmill Run;Machine;Quadriceps, Fessiers, Mollets;Ischio-jambiers, Sangle abdominale;Cardio;Débutant;non;4;A faire;treadmill-run
+340;Fractionné au rameur;Rowing Intervals;Machine;Quadriceps, Dos;Fessiers, Ischio-jambiers, Biceps, Épaules, Trapèzes;Cardio;Intermédiaire;non;4;A faire;rowing-intervals
+293;Marche inclinée sur tapis;Incline Treadmill Walk;Machine;Fessiers, Quadriceps;Ischio-jambiers, Mollets;Cardio;Débutant;non;4;A faire;incline-treadmill-walk
+341;Rameur à intensité constante;Steady-State Rowing Machine;Machine;Quadriceps, Dos;Fessiers, Ischio-jambiers, Biceps, Sangle abdominale;Cardio;Débutant;non;4;A faire;rowing-machine-steady-state
+381;Simulateur d'escaliers;Stair Climber;Machine;Fessiers, Quadriceps;Mollets, Ischio-jambiers, Sangle abdominale;Cardio;Intermédiaire;non;4;A faire;stair-climber
+365;Ski-ergomètre;Ski Erg;Machine;Dos, Sangle abdominale, Triceps;Épaules, Pectoraux, Quadriceps, Fessiers, Trapèzes;Cardio;Intermédiaire;non;4;A faire;ski-erg
+305;Sortie longue;Long Run;Machine;Mollets, Quadriceps;Ischio-jambiers, Fessiers, Sangle abdominale;Cardio;Intermédiaire;non;4;A faire;long-run
+342;Sprint au rameur;Rowing Sprint;Machine;Quadriceps, Dos;Ischio-jambiers, Biceps, Trapèzes, Épaules, Avant-bras;Cardio;Intermédiaire;non;4;A faire;rowing-sprint
+400;VersaClimber;VersaClimber;Machine;Quadriceps, Fessiers, Dos;Épaules, Sangle abdominale, Mollets, Biceps, Ischio-jambiers;Cardio;Intermédiaire;non;4;A faire;versaclimber
+294;Vélo d'intérieur (à volant d'inertie);Indoor Cycling (Spin Bike);Machine;Quadriceps;Fessiers, Ischio-jambiers, Mollets;Cardio;Débutant;non;4;A faire;indoor-cycling-spin
+273;Vélo elliptique;Elliptical;Machine;Quadriceps, Fessiers;Ischio-jambiers, Mollets, Sangle abdominale, Épaules;Cardio;Débutant;non;4;A faire;elliptical
+386;Battements de jambes en crawl;Swim Kick Drill;Poids du corps;Quadriceps, Fessiers, Ischio-jambiers;Sangle abdominale, Mollets, Dos, Épaules;Cardio;Intermédiaire;non;4;A faire;swim-kick-drill
+229;Brasse;Breaststroke Swim;Poids du corps;Dos, Pectoraux, Adducteurs;Sangle abdominale, Épaules, Ischio-jambiers, Triceps, Trapèzes;Cardio;Intermédiaire;non;4;A faire;breaststroke-swim
+59;Burpee avec pompe sans saut final;Burpee;Poids du corps;Sangle abdominale, Pectoraux;Quadriceps;Cardio;Intermédiaire;non;4;A faire;burpee
+394;Course à pied;Running;Poids du corps;Quadriceps, Fessiers, Mollets;Ischio-jambiers, Sangle abdominale;Cardio;Débutant;non;4;A faire;trail-run
+275;Crawl;Freestyle Swim;Poids du corps;Dos, Pectoraux;Triceps, Épaules, Sangle abdominale, Biceps, Trapèzes;Cardio;Intermédiaire;non;4;A faire;freestyle-swim
+212;Dos crawlé;Backstroke Swim;Poids du corps;Dos;Épaules, Sangle abdominale, Fessiers, Quadriceps, Ischio-jambiers;Cardio;Intermédiaire;non;4;A faire;backstroke-swim
+344;Fractionné en course à pied;Running Intervals;Poids du corps;Quadriceps, Fessiers, Mollets;Ischio-jambiers, Sangle abdominale;Cardio;Intermédiaire;non;4;A faire;running-intervals
+388;Fractionné en sprint de crawl;Swim Sprint Intervals;Poids du corps;Dos, Pectoraux;Épaules, Triceps, Sangle abdominale, Quadriceps;Cardio;Avancé;non;4;A faire;swim-sprint-intervals
+230;Papillon;Butterfly Swim;Poids du corps;Dos, Pectoraux;Épaules, Sangle abdominale, Triceps, Trapèzes;Cardio;Avancé;non;4;A faire;butterfly-swim
+343;Retour au calme en course à pied;Running Cooldown;Poids du corps;Mollets;Quadriceps, Ischio-jambiers, Fessiers;Cardio;Débutant;non;4;A faire;running-cooldown
+349;Shadow boxing;Shadow Boxing;Poids du corps;Épaules, Triceps;Sangle abdominale, Pectoraux, Biceps, Avant-bras, Trapèzes;Cardio;Débutant;non;4;A faire;shadow-boxing
+543;Squat thrust;Squat Thrusts;Poids du corps;Quadriceps;Fessiers, Sangle abdominale, Épaules;Cardio;Intermédiaire;non;4;A faire;squat-thrusts
+288;Randonnée;Hiking;Poids du corps, Poteau;Quadriceps, Fessiers, Mollets;Ischio-jambiers, Sangle abdominale, Dos, Tibial antérieur;Cardio;Débutant;non;4;A faire;hiking
+252;Fractionné à vélo;Cycling Intervals;Vélo;Quadriceps;Fessiers, Ischio-jambiers, Mollets, Tibial antérieur;Cardio;Intermédiaire;non;4;A faire;cycling-intervals
+251;Retour au calme à vélo;Cycling Cooldown;Vélo;Quadriceps;Ischio-jambiers, Mollets, Fessiers;Cardio;Débutant;non;4;A faire;cycling-cooldown
+289;Répétition en côte à vélo;Hill Climb Repeats;Vélo;Quadriceps;Fessiers, Ischio-jambiers, Mollets;Cardio;Intermédiaire;non;4;A faire;hill-climb-repeats
+253;Sprint à vélo;Cycling Sprint;Vélo;Quadriceps;Fessiers, Ischio-jambiers, Mollets;Cardio;Intermédiaire;non;4;A faire;cycling-sprint
+384;Vélo à intensité constante;Steady State Ride;Vélo;Quadriceps, Fessiers;Ischio-jambiers, Mollets, Sangle abdominale;Cardio;Débutant;non;4;A faire;steady-state-ride
+254;Échauffement à vélo;Cycling Warmup;Vélo;Quadriceps;Ischio-jambiers, Mollets, Fessiers;Cardio;Débutant;non;4;A faire;cycling-warmup
+579;Marche de l’ours;Bear Crawl;Poids du corps;Sangle abdominale;Épaules, Quadriceps, Fessiers, Trapèzes;Cardio, Abdos et gainage;Intermédiaire;non;4;A faire;bear-crawl
+296;Corde à sauter;Jump Rope;Poids du corps;Mollets;Quadriceps, Épaules, Sangle abdominale;Cardio, Pliométrie;Débutant;non;4;A faire;jump-rope
+297;Jumping jack;Jumping Jack;Poids du corps;Quadriceps, Épaules;Fessiers, Mollets, Sangle abdominale, Adducteurs;Cardio, Pliométrie;Débutant;non;4;A faire;jumping-jack
+610;Montées de genoux sur place;High-Knees Running;Poids du corps;Quadriceps, Mollets;Fessiers, Ischio-jambiers, Sangle abdominale;Cardio, Pliométrie;Intermédiaire;non;4;A faire;high-knees-running
+387;Éducatif crawl bras seuls;Swim Pull Drill;Poids du corps;Dos, Pectoraux;Épaules, Triceps, Sangle abdominale, Biceps, Trapèzes;Cardio, Tirage;Intermédiaire;non;4;A faire;swim-pull-drill
+476;Windmill à l'haltère;Dumbbell Windmill;Haltères;Sangle abdominale, Épaules;Fessiers, Ischio-jambiers, Lombaires;Charnière de hanche, Rotation;Intermédiaire;oui;4;A faire;dumbbell-windmill
+176;Windmill à la kettlebell;Kettlebell Windmill;Kettlebell;Sangle abdominale;Épaules;Charnière de hanche, Rotation;Avancé;oui;4;A faire;kettlebell-windmill
+560;Fente marchée avec rotation du buste;Walking Lunge with Twist;Poids du corps;Quadriceps;Fessiers, Sangle abdominale, Ischio-jambiers;Fente, Rotation;Intermédiaire;oui;4;A faire;walking-lunge-with-twist
+612;Amplitude de flexion-extension du genou;Knee Flexion / Extension Range of Motion;Poids du corps, Chaise;Quadriceps;;Isolation, Mobilité;Débutant;non;4;A faire;knee-flexion-extension-range-of-motion
+256;Suspension passive à la barre;Dead Hang;Poids du corps, Barre de traction;Avant-bras;Dos, Épaules, Sangle abdominale;Isolation, Étirement;Débutant;non;4;A faire;dead-hang
+443;Passages d'épaules au bâton;Broomstick Pass-Throughs;Bâton;Épaules;Pectoraux;Mobilité;Débutant;non;4;A faire;broomstick-pass-throughs
+458;Halo à l’haltère;Dumbbell Halo;Haltères;Épaules;Sangle abdominale, Trapèzes, Dos, Triceps;Mobilité;Intermédiaire;non;4;A faire;dumbbell-halo
+489;Halo à la kettlebell;Kettlebell Halo;Kettlebell;Épaules;Sangle abdominale, Trapèzes;Mobilité;Intermédiaire;non;4;A faire;kettlebell-halo
+485;Cercles de hanches;Hip Circles;Poids du corps;Sangle abdominale;Fessiers, Adducteurs;Mobilité;Débutant;non;4;A faire;hip-circles
+580;Dos rond, dos creux;Cat-Camel;Poids du corps;Lombaires, Sangle abdominale;Fessiers;Mobilité;Débutant;non;4;A faire;cat-camel
+621;Extension du rachis (sur le ventre, en appui sur les mains);Spinal Extension Mobility (prone press-up);Poids du corps;Lombaires;Sangle abdominale;Mobilité;Débutant;non;4;A faire;prone-press-up-spinal-extension
+694;Flexion des épaules sur le dos (bras au-dessus de la tête vers le sol);Supine Shoulder Flexion (arms overhead to the floor);Poids du corps;Dos;Épaules, Sangle abdominale;Mobilité;Débutant;non;4;A faire;supine-overhead-shoulder-flexion-test
+559;Genou-poitrine en marchant;Walking Knee Hugs;Poids du corps;Fessiers;Ischio-jambiers, Mollets;Mobilité;Débutant;non;4;A faire;walking-knee-hugs
+483;Marche sur les talons et sur la pointe des pieds;Heel and Toe Walks;Poids du corps;Mollets, Tibial antérieur;;Mobilité;Débutant;non;4;A faire;heel-and-toe-walks
+417;Moulinets de bras (avant et arrière);Arm Circles (Front & Back);Poids du corps;Épaules;;Mobilité;Débutant;non;4;A faire;arm-circles-front-back
+689;Rotation des hanches en position assise (amplitude en rotation interne et externe);Seated Hip Rotation (internal/external rotation range);Poids du corps;Fessiers;Adducteurs;Mobilité;Débutant;non;4;A faire;seated-hip-rotation-range-test
+440;Squat to stand;Bodyweight Squat to Stand;Poids du corps;Ischio-jambiers, Fessiers, Adducteurs;Quadriceps, Mollets, Lombaires, Sangle abdominale;Mobilité;Débutant;non;4;A faire;bodyweight-squat-to-stand
+413;Transition 90/90 des hanches;90/90 Hip Switches;Poids du corps;Fessiers;Adducteurs, Sangle abdominale;Mobilité;Débutant;non;4;A faire;90-90-hip-switches
+533;Équilibre sur une jambe (proprioception de la cheville);Single-Leg Balance (Ankle Proprioception);Poids du corps;Fessiers, Quadriceps;Mollets, Sangle abdominale, Ischio-jambiers, Adducteurs, Tibial antérieur;Mobilité;Débutant;oui;4;A faire;single-leg-balance
+534;Équilibre sur une jambe avec déplacements du pied libre;Single-Leg Balance Reach;Poids du corps;Quadriceps;Fessiers, Sangle abdominale, Mollets, Ischio-jambiers, Tibial antérieur;Mobilité;Débutant;oui;4;A faire;single-leg-balance-reach
+2;Étirement des abdominaux au sol en appui sur les mains, variante 1;Abdominals Stretch Variation One;Poids du corps;Sangle abdominale;;Mobilité;Débutant;non;4;A faire;abdominals-stretch-variation-one
+4;Étirement des abdominaux debout, bras levés, variante 2;Abdominals Stretch Variation Two;Poids du corps;Sangle abdominale;;Mobilité;Débutant;non;4;A faire;abdominals-stretch-variation-two
+695;Test d’extension de hanche (test de Thomas);Hip Extension Test (Thomas Test);Poids du corps, Banc;Quadriceps;;Mobilité;Débutant;non;4;A faire;thomas-test-hip-extension
+522;Bascule du bassin en position assise (antérieure et postérieure);Seated Pelvic Tilt (Anterior / Posterior);Poids du corps, Chaise;Sangle abdominale;Lombaires, Fessiers;Mobilité;Débutant;non;4;A faire;seated-pelvic-tilt-anterior-posterior
+524;Extension thoracique assise (ouverture de la poitrine);Seated Thoracic Extension (Chest Opener);Poids du corps, Chaise;Dos;Trapèzes;Mobilité;Débutant;non;4;A faire;seated-thoracic-extension-chest-opener
+574;Rotation de cheville en position assise;Seated Ankle Circles;Poids du corps, Chaise;Mollets, Tibial antérieur;;Mobilité;Débutant;non;4;A faire;seated-ankle-circles
+520;Rétraction du menton en position assise;Seated Chin Tuck / Neck Retraction;Poids du corps, Chaise;Cou;;Mobilité;Débutant;non;4;A faire;seated-chin-tuck-neck-retraction
+523;Rétraction scapulaire en position assise;Seated Scapular Retraction;Poids du corps, Chaise;Trapèzes;Épaules;Mobilité;Débutant;non;4;A faire;seated-shoulder-rolls-scapular-retraction
+587;Balancés de jambe avant-arrière de trois quarts;Leg Swings;Poids du corps, Mur;Ischio-jambiers;Fessiers, Quadriceps;Mobilité;Débutant;non;4;A faire;leg-swings
+495;Balancés de jambe de profil (avant-arrière);Leg Swings (Front-to-Back);Poids du corps, Mur;Ischio-jambiers;Fessiers, Quadriceps;Mobilité;Débutant;non;4;A faire;leg-swings-front-to-back
+684;Test genou-mur (flexion dorsale de la cheville en fente avec mise en charge);Knee-to-Wall Test (weight-bearing ankle dorsiflexion lunge);Poids du corps, Mur;Mollets;Tibial antérieur;Mobilité;Débutant;oui;4;A faire;knee-to-wall-ankle-dorsiflexion-test
+551;Extension thoracique au rouleau de massage;Thoracic Extension over Foam Roller;Rouleau de massage;Dos;;Mobilité;Débutant;non;4;A faire;thoracic-extension-over-foam-roller
+423;Passages d'épaules à l'élastique;Band Shoulder Dislocates;Élastique;Épaules;Pectoraux;Mobilité;Débutant;non;4;A faire;band-shoulder-dislocates
+426;Mobilisation de la cheville en flexion dorsale à l'élastique;Banded Ankle Dorsiflexion Mobilization;Élastique, Caisson;Quadriceps;Fessiers, Épaules, Trapèzes;Mobilité;Débutant;non;4;A faire;banded-ankle-dorsiflexion-mobilization
+339;Balayages des ischio-jambiers en soulevé de terre roumain;Romanian Deadlift Hamstring Sweeps;Poids du corps;Ischio-jambiers;Fessiers, Mollets, Sangle abdominale, Adducteurs;Mobilité, Charnière de hanche;Débutant;non;4;A faire;romanian-deadlift-hamstring-sweeps
+480;Balancement arrière en grenouille;Frog Rock-Backs;Poids du corps;Adducteurs;Fessiers;Mobilité, Étirement;Débutant;non;4;A faire;frog-rock-backs
+688;Sirène;Mermaid;Poids du corps;Sangle abdominale, Dos;Épaules;Mobilité, Étirement;Débutant;non;4;A faire;pilates-mermaid
+565;World's greatest stretch;Worlds Greatest Stretch;Poids du corps;Fessiers;Ischio-jambiers, Pectoraux, Épaules, Quadriceps, Adducteurs;Mobilité, Étirement;Intermédiaire;non;4;A faire;worlds-greatest-stretch
+441;Bond alterné en diagonale;Bounds;Poids du corps;Quadriceps;Fessiers, Ischio-jambiers, Mollets;Pliométrie;Intermédiaire;non;4;A faire;bounds
+537;Bond du patineur;Skater Bound;Poids du corps;Quadriceps, Fessiers;Ischio-jambiers, Mollets, Sangle abdominale, Tibial antérieur;Pliométrie;Intermédiaire;oui;4;A faire;skater-bound
+535;Bond vers l’avant sur une jambe;Single-Leg Bound;Poids du corps;Quadriceps;Fessiers, Ischio-jambiers, Mollets;Pliométrie;Intermédiaire;oui;4;A faire;single-leg-bound
+541;Réception rapide en quart de squat;Snap-Down Landing;Poids du corps;Quadriceps;Fessiers, Ischio-jambiers, Mollets;Pliométrie;Débutant;non;4;A faire;snap-down-landing
+589;Réception sur une jambe à partir de deux appuis;2-to-1 Landing;Poids du corps;Quadriceps;Fessiers, Ischio-jambiers, Mollets;Pliométrie;Intermédiaire;oui;4;A faire;2-to-1-landing
+566;Saut en longueur sans élan;Broad Jump;Poids du corps;Quadriceps;Fessiers, Ischio-jambiers, Mollets, Sangle abdominale;Pliométrie;Intermédiaire;non;4;A faire;broad-jump
+557;Saut groupé;Tuck Jumps;Poids du corps;Quadriceps, Fessiers, Ischio-jambiers;Mollets, Sangle abdominale;Pliométrie;Intermédiaire;non;4;A faire;tuck-jump
+697;Saut vertical;Vertical Jump;Poids du corps;Quadriceps, Fessiers, Ischio-jambiers;Mollets, Sangle abdominale;Pliométrie;Débutant;non;4;A faire;vertical-jump
+536;Saut à cloche-pied;Single-Leg Hop;Poids du corps;Quadriceps;Fessiers, Ischio-jambiers, Mollets;Pliométrie;Intermédiaire;oui;4;A faire;single-leg-hop
+509;Sauts pogo;Pogo Hops;Poids du corps;Mollets;Quadriceps;Pliométrie;Débutant;non;4;A faire;pogo-hops
+153;Squat sauté;Jump Squats;Poids du corps;Fessiers, Quadriceps;Ischio-jambiers;Pliométrie;Débutant;non;4;A faire;jump-squats
+57;Box jump;Box Jump;Poids du corps, Caisson;Fessiers, Quadriceps;Ischio-jambiers;Pliométrie;Débutant;non;4;A faire;box-jump
+630;Test chronométré de sauts latéraux sur une jambe;Timed Side Hop Test;Serviette;Mollets;Quadriceps;Pliométrie;Intermédiaire;non;4;A faire;timed-side-hop-test
+669;Burpee sur une jambe aux sangles de suspension;Suspension Burpee;Sangles de suspension;Quadriceps, Fessiers;Pectoraux, Triceps, Épaules, Sangle abdominale;Pliométrie, Cardio;Avancé;oui;4;A faire;suspension-burpee
+488;Pompe pliométrique pieds surélevés avec réception au sol;Decline Push-Up Depth Jump;Poids du corps, Caisson;Pectoraux;Triceps, Épaules;Pliométrie, Poussée;Avancé;non;4;A faire;incline-push-up-depth-jump
+554;Marche du fermier à la barre hexagonale;Trap Bar Carry;Barre;Avant-bras, Trapèzes;Sangle abdominale, Épaules, Quadriceps;Porté de charge;Débutant;non;4;A faire;trap-bar-carry
+472;Marche avec une charge d'un seul côté à l'haltère;Dumbbell Suitcase Carry;Haltères;Sangle abdominale;Avant-bras, Trapèzes, Lombaires;Porté de charge;Intermédiaire;oui;4;A faire;dumbbell-suitcase-carry
+568;Marche du fermier aux haltères;Dumbbell Farmer Carry;Haltères;Avant-bras, Trapèzes;Épaules, Sangle abdominale;Porté de charge;Débutant;non;4;A faire;dumbbell-farmer-carry
+491;Marche avec une charge d'un seul côté à la kettlebell;Kettlebell Suitcase Carry;Kettlebell;Sangle abdominale;Avant-bras, Trapèzes, Lombaires;Porté de charge;Intermédiaire;oui;4;A faire;kettlebell-suitcase-carry
+159;Marche du fermier avec deux kettlebells;Kettlebell Farmers Carry;Kettlebell;Avant-bras;;Porté de charge;Débutant;non;4;A faire;kettlebell-farmers-carry
+508;Pompe pliométrique alternée à la kettlebell;Plyo Kettlebell Pushups;Kettlebell;Pectoraux;Épaules, Triceps, Sangle abdominale;Poussée, Pliométrie;Avancé;non;4;A faire;plyometric-kettlebell-push-up
+572;Lancer au-dessus de la tête au médecine-ball;MB Throw;Médecine-ball, Mur;Pectoraux, Triceps;Épaules, Sangle abdominale, Avant-bras;Poussée, Pliométrie;Intermédiaire;non;4;A faire;medicine-ball-throw
+620;Test de pompe pliométrique (mains décollées du sol);Plyometric Push-Up Test (hands off the floor);Poids du corps;Pectoraux;Triceps, Épaules, Sangle abdominale;Poussée, Pliométrie;Avancé;non;4;A faire;plyometric-push-up-test
+121;Russian twist à l'haltère;Dumbbell Russian Twist;Haltères;Sangle abdominale;Avant-bras;Rotation;Intermédiaire;non;4;A faire;dumbbell-russian-twist
+527;Rotation du buste à la machine à pile de poids;Selectorized Torso Rotation Machine;Machine;Sangle abdominale;;Rotation;Débutant;non;4;A faire;selectorized-torso-rotation-machine
+54;Russian twist au poids du corps;Bodyweight Russian Twist;Poids du corps;Sangle abdominale;;Rotation;Débutant;non;4;A faire;bodyweight-russian-twist
+444;Woodchop de haut en bas à la poulie;Cable Chop;Poulie;Sangle abdominale;;Rotation;Intermédiaire;non;4;A faire;cable-chop
+81;Woodchop debout de bas en haut à la poulie;Cable Standing Low To High Wood Chopper;Poulie;Sangle abdominale;;Rotation;Intermédiaire;non;4;A faire;cable-standing-low-to-high-wood-chopper
+84;Woodchop horizontal à la poulie;Cable Wood Chopper;Poulie;Sangle abdominale;;Rotation;Débutant;non;4;A faire;cable-wood-chopper
+590;Test d’endurance de la coiffe des rotateurs (rotation interne à l’élastique);Rotator Cuff Endurance Test (internal rotation, resistance band);Élastique;Épaules;Pectoraux, Dos;Rotation;Débutant;non;4;A faire;band-internal-rotation-endurance-test
+16;Woodchop horizontal à l'élastique;Band Wood Chopper;Élastique;Sangle abdominale;;Rotation;Avancé;non;4;A faire;band-wood-chopper
+692;Woodchop de haut en bas à la poulie avec pivot du pied;Standing Cable Chop;Poulie;Sangle abdominale;Épaules, Quadriceps, Fessiers;Rotation, Abdos et gainage;Intermédiaire;non;4;A faire;standing-cable-chop
+658;Rotation du buste contre résistance aux sangles de suspension;Suspension Resisted Rotation;Sangles de suspension;Sangle abdominale;Dos, Épaules;Rotation, Abdos et gainage;Intermédiaire;non;4;A faire;suspension-resisted-rotation
+514;Rotation thoracique en quadrupédie;Quadruped Thoracic Rotation;Poids du corps;Sangle abdominale;Épaules, Dos;Rotation, Mobilité;Intermédiaire;non;4;A faire;quadruped-thoracic-rotation
+505;Rotation en livre ouvert;Open Book Rotation;Serviette;Sangle abdominale;Pectoraux, Épaules;Rotation, Mobilité;Débutant;non;4;A faire;open-book-rotation
+506;Rotation en livre ouvert, paumes jointes au départ;Open Book Rotations;Serviette;Sangle abdominale;Pectoraux, Épaules;Rotation, Mobilité;Débutant;non;4;A faire;open-book-rotations
+264;Squat cosaque aux haltères;Dumbbell Cossack Squat;Haltères;Quadriceps, Adducteurs;Fessiers, Ischio-jambiers, Sangle abdominale;Squat, Mobilité;Intermédiaire;oui;4;A faire;dumbbell-cossack-squat
+513;Goblet squat à la kettlebell avec ouverture des hanches;Prying Goblet Squat;Kettlebell;Quadriceps;Fessiers, Sangle abdominale;Squat, Mobilité;Débutant;non;4;A faire;prying-goblet-squat
+571;Maintien en goblet squat à la kettlebell avec ouverture des hanches;Goblet Squat Prying Hold;Kettlebell;Quadriceps, Adducteurs;Fessiers, Sangle abdominale;Squat, Mobilité;Débutant;non;4;A faire;goblet-squat-prying-hold
+248;Squat cosaque au poids du corps;Cossack Squat;Poids du corps;Quadriceps, Adducteurs;Fessiers, Ischio-jambiers, Sangle abdominale;Squat, Mobilité;Intermédiaire;oui;4;A faire;cossack-squat
+401;Wall ball au médecine-ball;Wall Ball;Médecine-ball, Mur;Quadriceps, Fessiers, Épaules;Ischio-jambiers, Sangle abdominale, Triceps, Mollets;Squat, Pliométrie;Intermédiaire;non;4;A faire;wall-ball
+632;Squat sauté assisté aux sangles de suspension;Suspension Assisted Jump Squat;Sangles de suspension;Quadriceps, Fessiers;Ischio-jambiers, Mollets, Sangle abdominale;Squat, Pliométrie;Intermédiaire;non;4;A faire;suspension-assisted-jump-squat
+657;Power pull aux sangles de suspension;Suspension Power Pull;Sangles de suspension;Dos, Trapèzes;Biceps, Sangle abdominale, Épaules;Tirage, Rotation;Intermédiaire;oui;4;A faire;suspension-power-pull
+36;Jefferson curl à la barre;Barbell Spinal Jefferson Curl;Barre;Lombaires;Ischio-jambiers, Fessiers;Étirement;Intermédiaire;non;4;A faire;barbell-spinal-jefferson-curl
+134;Jefferson curl aux haltères;Dumbbell Spinal Jefferson Curl;Haltères;Lombaires;;Étirement;Intermédiaire;non;4;A faire;dumbbell-spinal-jefferson-curl
+172;Jefferson curl à la kettlebell;Kettlebell Spinal Jefferson Curl;Kettlebell;Lombaires;;Étirement;Intermédiaire;non;4;A faire;kettlebell-spinal-jefferson-curl
+55;Jefferson curl au poids du corps;Bodyweight Spinal Jefferson Curl;Poids du corps;Lombaires;;Étirement;Débutant;non;4;A faire;bodyweight-spinal-jefferson-curl
+414;Étirement des adducteurs et de l'aine;Adductor / Groin Stretch;Poids du corps;Adducteurs;Ischio-jambiers;Étirement;Débutant;non;4;A faire;adductor-groin-stretch
+3;Étirement latéral des abdominaux debout, variante 3;Abdominals Stretch Variation Three;Poids du corps;Sangle abdominale;;Étirement;Débutant;non;4;A faire;abdominals-stretch-variation-three
+521;Flexion latérale du cou en position assise (maintien);Seated Lateral Neck Flexion (Hold);Poids du corps, Chaise;Cou;Trapèzes;Étirement;Débutant;non;4;A faire;seated-lateral-neck-flexion-hold
+588;Étirement des extenseurs du poignet en position assise;Seated Wrist Extensor Stretch;Poids du corps, Chaise;Avant-bras;;Étirement;Débutant;non;4;A faire;seated-wrist-extensor-stretch
+525;Étirement des fléchisseurs du poignet en position assise;Seated Wrist Flexor Stretch;Poids du corps, Chaise;Avant-bras;;Étirement;Débutant;non;4;A faire;seated-wrist-flexor-stretch
+547;Étirement d'ouverture de l'épaule debout contre le mur;Standing Wall Shoulder Opening Stretch;Poids du corps, Mur;Épaules, Pectoraux;;Étirement;Débutant;non;4;A faire;standing-wall-shoulder-opening-stretch
+647;Étirement des fléchisseurs de hanche en chevalier servant aux sangles de suspension;Suspension Half-Kneeling Hip Flexor Stretch;Sangles de suspension;Quadriceps;Fessiers, Sangle abdominale;Étirement;Débutant;non;4;A faire;suspension-half-kneeling-hip-flexor-stretch
+642;Étirement des pectoraux aux sangles de suspension;Suspension Chest Stretch;Sangles de suspension;Pectoraux;Épaules;Étirement;Débutant;non;4;A faire;suspension-chest-stretch
+1;Étirement des abdominaux sur swiss ball, variante 4;Abdominals Stretch Variation Four;Swiss ball;Sangle abdominale;;Étirement;Débutant;non;4;A faire;abdominals-stretch-variation-four
+649;Étirement des ischio-jambiers aux sangles de suspension;Suspension Hamstring Stretch;Sangles de suspension;Ischio-jambiers;Mollets;Étirement, Charnière de hanche;Débutant;non;4;A faire;suspension-hamstring-stretch
+542;Étirement Spiderman;Spiderman Stretch;Poids du corps;Quadriceps, Ischio-jambiers;;Étirement, Fente;Intermédiaire;non;4;A faire;spiderman-stretch
+482;Étirement dynamique des fléchisseurs de hanche en chevalier servant;Half-Kneeling Hip Flexor Rock;Poids du corps;Quadriceps;Fessiers, Sangle abdominale, Ischio-jambiers;Étirement, Mobilité;Débutant;non;4;A faire;half-kneeling-hip-flexor-rock

@@ -1,0 +1,74 @@
+{
+  "cle": "leg-extension",
+  "catalogue": 183,
+  "nom": "Leg extension à la machine",
+  "effort": "aller",
+  "tempo": {
+    "depart": 0.2,
+    "aller": 1.3,
+    "arrivee": 0.4,
+    "retour": 2.2
+  },
+  "appuiDos": true,
+  "bassin": {
+    "y": 0.632,
+    "z": 0,
+    "angle": -14
+  },
+  "dos": {
+    "flexion": 4,
+    "tete": 4,
+    "omoplates": 0
+  },
+  "mains": {
+    "mode": "prise",
+    "largeur": 0.29,
+    "prise": 90,
+    "y": 0.6,
+    "z": -0.05,
+    "poignet": 0,
+    "coudes": {
+      "x": 0.3,
+      "y": 0,
+      "z": -1
+    }
+  },
+  "jambes": {
+    "mode": "libre",
+    "hanche": [
+      78,
+      78
+    ],
+    "genou": [
+      95,
+      8
+    ],
+    "ecart": 3,
+    "cheville": 0
+  },
+  "charge": {
+    "sur": "fixe",
+    "kg": 45,
+    "y": 0.6,
+    "z": -0.05,
+    "resistance": "tibia"
+  },
+  "materiel": [
+    {
+      "type": "leg-extension",
+      "siegeY": 0.57,
+      "dossierZ": -0.03,
+      "bord": 0.36
+    }
+  ],
+  "muscles": {
+    "principaux": [
+      "quadriceps"
+    ],
+    "secondaires": []
+  },
+  "camera": {
+    "azimut": 50,
+    "hauteur": 14
+  }
+}

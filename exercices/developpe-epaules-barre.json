@@ -1,0 +1,86 @@
+{
+  "cle": "developpe-epaules-barre",
+  "catalogue": 30,
+  "nom": "Développé épaules à la barre",
+  "effort": "aller",
+  "tempo": {
+    "depart": 0.3,
+    "aller": 1.5,
+    "arrivee": 0.3,
+    "retour": 2.0
+  },
+  "equilibre": true,
+  "bassin": {
+    "y": 0.998,
+    "z": 0,
+    "angle": -2
+  },
+  "dos": {
+    "flexion": [
+      -9,
+      -3
+    ],
+    "tete": [
+      -6,
+      4
+    ],
+    "omoplates": 0
+  },
+  "mains": {
+    "mode": "prise",
+    "largeur": 0.29,
+    "prise": 0,
+    "poignet": [
+      -12,
+      -4
+    ],
+    "coudes": {
+      "x": 0.6,
+      "y": -1,
+      "z": [
+        0.8,
+        0.2
+      ]
+    }
+  },
+  "jambes": {
+    "mode": "pose",
+    "ecart": 0.15,
+    "avance": 0,
+    "hauteur": 0,
+    "ouverture": 10,
+    "genoux": 10
+  },
+  "charge": {
+    "sur": "tronc",
+    "kg": 50,
+    "y": [
+      1.47,
+      2.1
+    ],
+    "z": [
+      0.145,
+      0.17,
+      0.0
+    ]
+  },
+  "materiel": [
+    {
+      "type": "barre"
+    }
+  ],
+  "muscles": {
+    "principaux": [
+      "epaules-avant",
+      "epaules-cote"
+    ],
+    "secondaires": [
+      "triceps",
+      "trapezes"
+    ]
+  },
+  "camera": {
+    "azimut": 35,
+    "hauteur": 6
+  }
+}

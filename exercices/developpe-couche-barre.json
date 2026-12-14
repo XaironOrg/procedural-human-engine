@@ -1,0 +1,89 @@
+{
+  "cle": "developpe-couche-barre",
+  "catalogue": 19,
+  "nom": "Développé couché à la barre",
+  "effort": "retour",
+  "tempo": {
+    "depart": 0.3,
+    "aller": 2.2,
+    "arrivee": 0.15,
+    "retour": 1.6
+  },
+  "appuiDos": true,
+  "bassin": {
+    "y": 0.487,
+    "z": 0.244,
+    "angle": -90
+  },
+  "dos": {
+    "flexion": 0,
+    "tete": -17,
+    "omoplates": [
+      -2,
+      6
+    ]
+  },
+  "mains": {
+    "mode": "prise",
+    "largeur": 0.39,
+    "prise": 0,
+    "poignet": -4,
+    "coudes": {
+      "x": 1,
+      "y": -0.8,
+      "z": 0.5
+    }
+  },
+  "jambes": {
+    "mode": "pose",
+    "ecart": 0.31,
+    "avance": 0.69,
+    "hauteur": 0,
+    "ouverture": 12,
+    "genoux": 17,
+    "poleHaut": 1.5
+  },
+  "charge": {
+    "sur": "libre",
+    "kg": 80,
+    "y": [
+      1.158,
+      0.731
+    ],
+    "z": [
+      -0.225,
+      -0.19,
+      -0.125
+    ]
+  },
+  "materiel": [
+    {
+      "type": "barre"
+    },
+    {
+      "type": "banc",
+      "y": 0.45,
+      "z": 0.05,
+      "dossier": 0.8,
+      "assise": 0.34,
+      "angle": 0
+    },
+    {
+      "type": "supports-banc",
+      "z": -0.55
+    }
+  ],
+  "muscles": {
+    "principaux": [
+      "pectoraux"
+    ],
+    "secondaires": [
+      "triceps",
+      "epaules-avant"
+    ]
+  },
+  "camera": {
+    "azimut": 38,
+    "hauteur": 26
+  }
+}

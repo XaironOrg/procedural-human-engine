@@ -1,0 +1,78 @@
+{
+  "cle": "rowing-barre",
+  "catalogue": 20,
+  "nom": "Rowing buste penché en supination à la barre",
+  "effort": "aller",
+  "tempo": {
+    "depart": 0.2,
+    "aller": 1.3,
+    "arrivee": 0.3,
+    "retour": 3.0
+  },
+  "equilibre": true,
+  "bassin": {
+    "y": 0.94,
+    "z": 0,
+    "angle": 52
+  },
+  "dos": {
+    "flexion": -4,
+    "tete": -18,
+    "omoplates": [
+      6,
+      -16
+    ]
+  },
+  "mains": {
+    "mode": "prise",
+    "largeur": 0.25,
+    "prise": 180,
+    "poignet": 0,
+    "coudes": {
+      "x": 0.25,
+      "y": 0.6,
+      "z": -1
+    }
+  },
+  "jambes": {
+    "mode": "pose",
+    "ecart": 0.15,
+    "avance": 0,
+    "hauteur": 0,
+    "ouverture": 8,
+    "genoux": 10
+  },
+  "charge": {
+    "sur": "bassin",
+    "kg": 60,
+    "y": [
+      -0.36,
+      -0.06
+    ],
+    "z": [
+      0.37,
+      0.22
+    ]
+  },
+  "materiel": [
+    {
+      "type": "barre"
+    }
+  ],
+  "muscles": {
+    "principaux": [
+      "dorsaux",
+      "haut-dos"
+    ],
+    "secondaires": [
+      "biceps",
+      "epaules-arriere",
+      "trapezes",
+      "lombaires"
+    ]
+  },
+  "camera": {
+    "azimut": 130,
+    "hauteur": 20
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "cle": "tirage-poitrine",
+  "catalogue": 303,
+  "nom": "Tirage poitrine à la poulie haute",
+  "effort": "aller",
+  "tempo": {
+    "depart": 0.25,
+    "aller": 1.4,
+    "arrivee": 0.3,
+    "retour": 2.2
+  },
+  "bassin": {
+    "y": 0.575,
+    "z": 0,
+    "angle": [
+      -4,
+      -16
+    ]
+  },
+  "dos": {
+    "flexion": [
+      0,
+      -8
+    ],
+    "tete": [
+      -4,
+      -4
+    ],
+    "omoplates": [
+      0,
+      -14
+    ]
+  },
+  "mains": {
+    "mode": "prise",
+    "largeur": 0.4,
+    "prise": 0,
+    "poignet": 0,
+    "coudes": {
+      "x": 1,
+      "y": -0.6,
+      "z": 0.15
+    }
+  },
+  "jambes": {
+    "mode": "pose",
+    "ecart": 0.17,
+    "avance": 0.42,
+    "hauteur": 0,
+    "ouverture": 8,
+    "genoux": 10,
+    "poleHaut": 1
+  },
+  "charge": {
+    "sur": "libre",
+    "kg": 55,
+    "y": [
+      1.755,
+      1.2
+    ],
+    "z": [
+      0.1,
+      0.14
+    ],
+    "resistance": "cable"
+  },
+  "materiel": [
+    {
+      "type": "poulie-haute",
+      "poulieY": 2.25,
+      "poulieZ": 0.25,
+      "siegeY": 0.5,
+      "calesY": 0.68,
+      "calesZ": 0.3
+    }
+  ],
+  "muscles": {
+    "principaux": [
+      "dorsaux"
+    ],
+    "secondaires": [
+      "biceps",
+      "trapezes",
+      "epaules-arriere",
+      "abdos",
+      "avant-bras"
+    ]
+  },
+  "camera": {
+    "azimut": 150,
+    "hauteur": 12
+  }
+}
