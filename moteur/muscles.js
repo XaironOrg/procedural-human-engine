@@ -25,7 +25,7 @@ export function activation(m) {
   for (const g of m.principaux || []) for (const z of zonesDe(g)) a[z] = PRINCIPAL;
   return a;
 }
-const simple = (t) => ` ${(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `;
+export const simple = (t) => ` ${(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `;
 /** Geste de la carte reconnu dans un nom d'exercice (le mot le plus long gagne), ou ''. */
 export function gesteDe(...noms) {
   const t = noms.map(simple).join('|'); let bon = '', n = 0;

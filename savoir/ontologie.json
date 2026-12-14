@@ -543,7 +543,6 @@
     "souleve",
     "deadlift",
     "good morning",
-    "hip thrust",
     "pull through",
     "swing",
     "rack pull",
@@ -905,28 +904,41 @@
   }
  },
  "positions": {
-  "debout": {
-   "nom": "Debout"
+  "debout": {"hauteur": [0.8, 1.3], "nom": "Debout", "buste": [-25, 25], "pose": {"equilibre": true, "bassin": {"y": 0.998, "z": 0, "angle": 0}, "dos": 0, "jambes": {"mode": "pose", "ecart": 0.15, "avance": 0, "hauteur": 0, "ouverture": 10, "genoux": 10}}},
+  "penche": {"hauteur": [0.6, 1.2], 
+   "nom": "Buste penché, debout",
+   "buste": [30, 100]
   },
-  "penche": {
-   "nom": "Buste penché, debout"
+  "assis": {"hauteur": [0.3, 0.85], "nom": "Assis, buste libre", "buste": [-40, 50], "pose": {"bassin": {"y": 0.552, "z": 0.1, "angle": 0}, "dos": 0, "jambes": {"mode": "pose", "ecart": 0.14, "avance": 0.52, "hauteur": 0, "ouverture": 8, "genoux": 10, "poleHaut": 1}, "materiel": [{"type": "banc", "y": 0.49, "z": -0.1, "dossier": 0.6, "assise": 0.34, "angle": 0}]}},
+  "assis-dossier": {"hauteur": [0.2, 0.85], "nom": "Assis contre un dossier", "buste": [-60, 20], "pose": {"appuiDos": true, "bassin": {"y": 0.552, "z": 0, "angle": -16}, "dos": 4, "jambes": {"mode": "pose", "ecart": 0.2, "avance": 0.42, "hauteur": 0, "ouverture": 8, "genoux": 10, "poleHaut": 1}, "materiel": [{"type": "banc", "y": 0.49, "z": -0.085, "dossier": 0.8, "assise": 0.4, "angle": 82}]}},
+  "allonge": {"hauteur": [0.3, 0.7], 
+   "nom": "Allongé sur le dos, sur un banc",
+   "buste": [-110, -30]
   },
-  "assis": {
-   "nom": "Assis, buste libre"
-  },
-  "assis-dossier": {
-   "nom": "Assis contre un dossier"
-  },
-  "allonge": {
-   "nom": "Allongé sur le dos, sur un banc"
+  "dos-sur-banc": {
+   "nom": "Haut du dos sur un banc, pieds au sol, bassin libre",
+   "buste": [-110, -60]
   },
   "suspendu": {
-   "nom": "Suspendu à une barre"
+   "nom": "Suspendu à une barre",
+   "buste": [-60, 35]
   },
   "appui-sol": {
-   "nom": "En appui sur les mains et les pieds"
+   "nom": "En appui sur les mains et les pieds",
+   "buste": [40, 110]
   }
  },
+ "exigences": [
+  {"mots": "prise (tres )?large", "mesure": "ecart-mains", "min": 0.07, "dit": "mains au moins 7 cm plus écartées que les épaules", "regle": "mains.largeur vers 0.32 ou plus"},
+  {"mots": "prise (tres )?serree", "mesure": "ecart-mains", "max": 0.03, "dit": "mains pas plus écartées que les épaules", "regle": "mains.largeur vers 0.18"},
+  {"mots": "front squat", "sauf": "halteres|kettlebell", "mesure": "charge-devant", "min": 0.03, "dit": "barre posée devant les épaules", "regle": "charge.sur dos et charge.cote avant"},
+  {"mots": "pronation", "mesure": "prise", "max": 45, "dit": "paumes vers le bas ou devant", "regle": "mains.prise 0"},
+  {"mots": "prise neutre|marteau", "mesure": "prise", "min": 60, "max": 120, "dit": "paumes face à face", "regle": "mains.prise 90"},
+  {"mots": "supination|prise inversee", "mesure": "prise", "min": 135, "dit": "paumes vers le haut ou vers soi", "regle": "mains.prise 180"},
+  {"mots": "(developpe|ecarte|curl|rowing|banc)( [a-z]+)* incline", "sauf": "machine|poulie|pompe", "mesure": "banc", "min": 15, "max": 75, "dit": "dossier du banc incliné", "regle": "angle du banc vers 30"},
+  {"mots": "assis(e)?", "sauf": "au sol|assiste", "mesure": "assis", "min": 1, "dit": "corps assis", "regle": "position assis ou assis-dossier"},
+  {"mots": "unilateral(e|es|aux)?|alterne(e|es|s)?|(une|un|chaque) (jambe|bras|pied)|fente(s)?|bulgare|split|croise(e|es|s)?", "mesure": "impossible", "dit": "deux côtés qui ne font pas la même chose", "regle": "le moteur bouge encore les deux côtés pareil : garde ce brouillon, ne le valide pas"}
+ ],
  "resistances": {
   "poids": "le poids de la charge, vers le bas",
   "cable": "un câble, vers sa poulie",
@@ -934,6 +946,7 @@
   "tibia": "un boudin poussé vers l’avant par le bas des jambes",
   "tibia-arriere": "un boudin tiré vers l’arrière par le bas des jambes",
   "pieds": "un plateau poussé par les pieds",
+  "bassin": "une charge posée sur les hanches, haut du dos appuyé",
   "direction": "une poignée de machine, dans le sens indiqué"
  }
 }

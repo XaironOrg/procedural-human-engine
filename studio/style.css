@@ -39,3 +39,5 @@ dialog{border:0;border-radius:10px;padding:20px;width:min(430px,94vw);color:inhe
  header{flex-wrap:wrap;padding:10px 12px;gap:8px}.nom{flex-basis:100%}.actions{width:100%}.actions .fort{margin-left:auto}button,summary,select{min-height:42px}#temps{flex-wrap:wrap;padding:8px 12px;gap:8px}.piste{order:-1;flex-basis:100%}#poses{flex:1}#vitesse{display:block}.menu>div{left:0;right:auto;top:46px}#vues{left:12px}#vues button{min-height:38px}#verdict{right:12px}#garde{display:none}.g .m,.mus .segments button,.g input[type=number]{min-height:38px}body[data-volet=volet] #temps{padding:4px 12px}body[data-volet=volet] .piste{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.place{display:flex;flex-wrap:wrap;gap:6px}

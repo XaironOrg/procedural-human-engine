@@ -5,7 +5,8 @@ import { mouvement, dossier } from '../outils/node.mjs';
 import { Materiel, MACHINES, MATERIEL, FORMES, CIBLES, fautePieces } from '../moteur/materiel.js';
 import { controle } from '../moteur/biomeca.js';
 import { CARTE, GROUPES, ACTIONS, gesteDe, attendus, connu } from '../moteur/muscles.js';
-import { copie, litCatalogue, sansAccent, lit, ecrit, brouillon, fautes, regleDe, REGLES } from '../studio/atelier.js';
+import { copie, litCatalogue, sansAccent, lit, ecrit, brouillon, fautes, litMateriel, sansEffet, modeles, regleDe, REGLES } from '../studio/atelier.js';
+import { metEnPosition, POSABLES } from '../moteur/position.js';
 import { croquis } from './croquis.mjs';
 
 const ici = (p) => new URL('../' + p, import.meta.url), CLE = /^[a-z0-9-]{2,60}$/;
@@ -24,7 +25,7 @@ const verifie = (f, o) => { mouvement.charge(f); return controle(mouvement, new 
 
 /** Résumé court d'un contrôle, en français simple. */
 export function resume(f, r = verifie(f)) {
-  const e = r.controles.filter((c) => c.niveau === 'erreur'), a = r.controles.filter((c) => c.niveau === 'attention'), l = [`${f.nom} [${f.cle}] : ${e.length ? `${e.length} erreur(s)` : 'géométrie valide'}`];
+  const e = r.controles.filter((c) => c.niveau === 'erreur'), a = r.controles.filter((c) => c.niveau === 'attention'), l = [`${f.nom} [${f.cle}] : ${e.length ? `${e.length} erreur(s)` : 'valide (géométrie, geste, posture)'}`];
   for (const c of e) l.push(`ERREUR ${c.titre} : ${c.detail}`); for (const c of a) l.push(`attention ${c.titre} : ${c.detail}`);
   l.push(`gestes vus : ${Object.entries(r.actions).map(([k, v]) => `${ACTIONS[k]} ${v}°`).join(', ') || 'aucun'}`);
   l.push(`effort estimé : ${r.efforts.slice(0, 6).filter((x) => x.valeur > 0.03).map((x) => `${x.groupe} ${Math.round(x.valeur * 100)}${x.maintien ? ' (maintien)' : ''}`).join(', ')}`);
@@ -51,13 +52,14 @@ Pièce mobile : suit = ${Object.keys(CIBLES).join(', ')} ; avec pivot:[y,z] elle
 Machines enregistrées : ${Object.values(MACHINES).map((m) => `${m.cle} (${m.nom})`).join(', ') || 'aucune'}. Dans une fiche : materiel:[{type:'machine', cle}].
 Lis d'abord les repères d'un exercice (modifier ou lire) : ils donnent la place des mains, pieds et bassin où poser les pièces.`;
   if (sujet === 'reglages') return Object.entries(REGLES).map(([, r]) => `${r.c} (${r.n}) ${r.options ? r.options.map(([k]) => k || '""').join('|') : r.bascule ? 'true|false' : `${r.min}..${r.max}${r.fixe ? ' fixe' : ''}`}`).join('\n');
-  return `Ordre conseillé : chercher, creer, ajuster, voir, modifier si besoin, valider. Ne décris jamais tout le corps : pars d'un modèle et change peu de réglages.
-gestes (modèles prêts) : ${Object.entries(CARTE.gestes).map(([k, g]) => { const m = Object.values(la).filter((f) => f.geste === k && f.etat === 'termine').map((f) => f.cle); return `${k}${m.length ? ` [${m.join(', ')}]` : ''}`; }).join(' ; ')}
+  return `Ordre conseillé : chercher, creer, ajuster, voir, modifier si besoin, valider. Ne décris jamais tout le corps : pars d'un modèle et change peu de réglages. La posture vient du modèle : prends-en un du bon geste et avec le bon matériel ; donner « position » (${POSABLES().join(', ')}) déplace alors le corps, les mains et la charge. Sans modèle précisé, creer prend le plus proche.
+gestes (modèles prêts) : ${Object.entries(CARTE.gestes).map(([k, g]) => { const m = Object.values(la).filter((f) => f.geste === k && f.etat === 'termine').map((f) => `${f.cle} (${f.position}, ${materielDe(f)})`); return `${k}${m.length ? ` [${m.join(', ')}]` : ''}`; }).join(' ; ')}
 positions : ${Object.entries(CARTE.positions).map(([k, p]) => `${k} (${p.nom})`).join(', ')}
 muscles : ${Object.keys(GROUPES).join(', ')}. Portions possibles, par exemple pec-haut, triceps-long, droit-fem.
 résistances : ${Object.entries(CARTE.resistances).map(([k, v]) => `${k} = ${v}`).join(' ; ')}
-matériel : ${Object.keys(MATERIEL).join(', ')}, machine (${Object.keys(MACHINES).join(', ') || 'aucune'})
-changements = { "chemin": valeur }. Une valeur = nombre fixe, [départ, arrivée] ou [départ, milieu, arrivée] ; null retire. Mètres et degrés, x côté, y haut, z devant. Courants : bassin.y, bassin.z, bassin.angle, mains.largeur, mains.prise (0 paumes vers le bas ou devant, 90 neutre, 180 supination), mains.bascule (avec prise 90 : poignée couchée 0, debout 90), mains.coudes.x/y/z, charge.y, charge.z, charge.kg, jambes.ecart, jambes.avance, materiel.
+matériel : ${Object.keys(MATERIEL).join(', ')}, machine (${Object.keys(MACHINES).join(', ') || 'aucune'}). Dans une fiche : "materiel": ["halteres"], ["barre", {"type":"banc","angle":30}] ou une clé de machine.
+mains.mode : prise = tiennent une barre ou une poignée qui suit la charge ; angles = haltères, bras réglés par mains.elevation, mains.plan (0 devant, 90 côté), mains.coude, avec charge.sur = mains ; paume = à plat au sol.
+changements = { "chemin": valeur }. Une valeur = nombre fixe, [départ, arrivée] ou [départ, milieu, arrivée] ; null retire. Mètres et degrés, x côté, y haut, z devant. Debout, préfère jambes.genou (pli du genou en degrés, 0 = tendu) à bassin.y : la hauteur du bassin est alors calculée ; avec charge.sur = bras, la charge pend aux bras et sa hauteur aussi. Courants : bassin.y, bassin.z, bassin.angle, mains.largeur, mains.prise (0 paumes vers le bas ou devant, 90 neutre, 180 supination), mains.bascule (avec prise 90 : poignée couchée 0, debout 90), mains.coudes.x/y/z, charge.y, charge.z, charge.kg, jambes.ecart, jambes.avance, materiel. Barre devant les épaules (front squat) : charge.sur dos avec charge.cote avant. Le nom est contrôlé : « prise large », « assis », « pronation », « front squat » doivent se voir. Un seul côté, fente ou alterné : pas encore possible, ne valide pas.
 Autres sujets du guide : reglages (tous les chemins et bornes), machine (dessiner une machine).`;
 }
 
@@ -66,29 +68,42 @@ export function lire({ cle, complet }) {
   const f = prend(cle); return `${resume(f)}\n${complet ? JSON.stringify(f) : JSON.stringify({ geste: f.geste, position: f.position, bassin: f.bassin, dos: f.dos, mains: f.mains, jambes: f.jambes, charge: f.charge, materiel: f.materiel })}`;
 }
 
+/** Prévient quand un réglage demandé ne change rien, avec la raison. */
+const inutiles = (f, ch = {}) => { const l = sansEffet(f, Object.keys(ch || {})); return l.length ? `\nSANS EFFET ici : ${l.join(', ')} (mains.mode est « ${f.mains.mode} », charge.sur est « ${f.charge?.sur || 'rien'} », jambes.mode est « ${f.jambes.mode} »)` : ''; };
 function applique(f, ch = {}) {
   if (!ch || typeof ch !== 'object' || Array.isArray(ch)) non('changements : un objet { "chemin": valeur }'); const racine = ['nom', 'geste', 'position', 'materiel', 'effort', 'equilibre', 'appuiDos', 'catalogue'];
-  for (const [c, v] of Object.entries(ch)) { if (/__proto__|prototype|constructor/.test(c) || (!racine.includes(c) && !/^(tempo|bassin|dos|mains|jambes|charge|muscles|camera)(\.[a-zA-Z]+){0,2}$/.test(c))) non(`réglage inconnu : ${c}`); ecrit(f, c, v === null ? undefined : copie(v)); }
+  for (const [c, v] of Object.entries(ch)) { if (/__proto__|prototype|constructor/.test(c) || (!racine.includes(c) && !/^(tempo|bassin|dos|mains|jambes|charge|muscles|camera)(\.[a-zA-Z]+){0,2}$/.test(c))) non(`réglage inconnu : ${c}`); ecrit(f, c, v === null ? undefined : c === 'materiel' ? litMateriel(copie(v)) : copie(v)); }
+  if (f.jambes?.mode === 'pose' && ch['jambes.genou'] === undefined && ch['bassin.y'] !== undefined && ch['bassin.y'] !== null) delete f.jambes.genou; // le dernier demandé gagne
   const l = fautes(f); if (l.length) non(l.slice(0, 5).join('\n')); return f;
 }
 
+const DU_MATERIEL = [['Haltères', 'halteres'], ['Barre', 'barre'], ['Poulie', 'poulie-haute'], ['Machine', 'machine']];
+const materielDe = (f) => (f.materiel || []).map((m) => m.cle || m.type).join(' + ') || 'sans matériel';
+/** Change de position en déplaçant vraiment le corps, quand le geste le permet. */
+function place(f, position, ch) {
+  if (!position || position === f.position) return ''; if (!Object.hasOwn(CARTE.positions, position)) non(`Position inconnue. Choix : ${Object.keys(CARTE.positions).join(', ')}`);
+  const r = metEnPosition(f, position, mouvement, !!ch?.materiel); f.position = position; return r ? `. ATTENTION : le corps n’a pas été déplacé, ${r}. À régler à la main ou prends un autre modèle.` : `. Corps mis en position « ${CARTE.positions[position].nom} », mains et charge ont suivi.`;
+}
 /** Nouvelle fiche : d'un exercice du catalogue (id), d'un modèle (cle), ou d'un geste avec une position. */
 export function creer({ catalogue, cle, nom, geste, position, modele, changements } = {}) {
   const t = fiches(), liste = Object.values(t).filter((x) => x.etat === 'termine'); let f, dit;
   if (geste && !Object.hasOwn(CARTE.gestes, geste)) non(`Geste inconnu. Choix : ${Object.keys(CARTE.gestes).join(', ')}`); if (position && !Object.hasOwn(CARTE.positions, position)) non(`Position inconnue. Choix : ${Object.keys(CARTE.positions).join(', ')}`);
   const ex = catalogue && (CATALOGUE.find((e) => e.id === +catalogue) || non(`Exercice ${catalogue} absent du catalogue`)); if (modele) prend(modele);
-  const choix = modele ? t[modele] : geste || position ? liste.map((x) => ({ x, s: (x.geste === geste ? 3 : 0) + (x.position === position ? 2 : 0) })).sort((a, b) => b.s - a.s).find((x) => x.s)?.x : null;
-  if (ex) { f = brouillon(ex, choix ? [choix] : liste, CATALOGUE); if (cle) f.cle = cle; if (nom) f.nom = nom; dit = `Point de départ : ${f.base}`; }
-  else { if (!choix) non('Donne catalogue (id), modele (clé) ou geste. Voir guide.'); if (!nom) non('Donne un nom'); f = copie(choix); delete f.catalogue; Object.assign(f, { cle: cle || sansAccent(nom).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60), nom, base: choix.nom }); if (geste) f.geste = geste; if (position) f.position = position; dit = `Point de départ : ${choix.nom}`; }
-  cleOk(f.cle); if (t[f.cle] && !(ex && t[f.cle].catalogue === ex.id && t[f.cle].etat === 'brouillon')) non(`« ${f.cle} » existe déjà (${t[f.cle].etat}) : utilise modifier, ou donne une autre cle`);
+  const veut = { geste: geste || (ex && gesteDe(ex.nom_fr, ex.nom_en)), position, materiel: changements?.materiel ? litMateriel(changements.materiel) : ex && DU_MATERIEL.filter(([m]) => ex.materiel.includes(m)).map(([, type]) => ({ type })) };
+  const notes = modeles(liste, veut), meilleurs = notes.filter((x) => x.s === notes[0].s).map((x) => x.f);
+  const choix = modele ? t[modele] : veut.geste || position ? meilleurs[0] : null;
+  if (ex) { f = brouillon(ex, modele ? [choix] : choix ? meilleurs : liste, CATALOGUE); if (geste) f.geste = geste; if (cle) f.cle = cle; if (nom) f.nom = nom; dit = `Point de départ : ${f.base}`; }
+  else { if (!choix) non('Donne catalogue (id), modele (clé) ou geste. Voir guide.'); if (!nom) non('Donne un nom'); f = copie(choix); delete f.catalogue; Object.assign(f, { cle: cle || sansAccent(nom).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60), nom, base: choix.nom }); if (geste) f.geste = geste; dit = `Point de départ : ${choix.nom}`; }
+  cleOk(f.cle); if (t[f.cle]?.etat === 'termine') non(`« ${f.cle} » est déjà terminé : utilise modifier, ou donne une autre cle`); if (t[f.cle]) dit += '. L’ancien brouillon du même nom est remplacé';
   if (f.geste && !liste.some((x) => x.geste === f.geste)) dit += `. Aucun modèle terminé pour le geste ${f.geste} : le mouvement est à régler.`;
-  applique(f, changements); if (!ex && !changements?.['muscles.principaux']) f.muscles = verifie(f).muscles; ecritFiche('brouillons', f); return `${dit}\n${resume(f)}`;
+  const mieux = modele && veut.geste && modeles(liste, veut)[0], note = (x) => modeles([x], veut)[0]?.s || 0; if (mieux && mieux.s > note(choix)) dit += `. Un modèle plus proche existe : ${mieux.f.cle} (${mieux.f.position}, ${materielDe(mieux.f)})`;
+  dit += place(f, position, changements); applique(f, changements); if (!ex && !changements?.['muscles.principaux']) f.muscles = verifie(f).muscles; ecritFiche('brouillons', f); return `${dit}${inutiles(f, changements)}\n${resume(f)}`;
 }
-export function modifier({ cle, changements }) { const f = applique(prend(cle), changements); ecritFiche('brouillons', f); return resume(f); }
+export function modifier({ cle, changements }) { const f = prend(cle), dit = place(f, changements?.position, changements); applique(f, changements); ecritFiche('brouillons', f); return (dit ? dit.slice(2) + '\n' : '') + resume(f) + inutiles(f, changements); }
 
 /** Réparation sans IA : petits pas sur les réglages mobiles tant que le contrôle s'améliore. `garder` : chemins à ne pas toucher. */
-export function ajuster({ cle, garder = [], secondes = 20 }) {
-  const f = prend(cle), debut = copie(f), t0 = Date.now(), fin = t0 + Math.min(45, Math.max(2, +secondes || 20)) * 1000, mat = new Materiel(f), figee = f.materiel?.some((m) => m.type === 'leg-extension');
+export function ajuster({ cle, changements, garder = [], secondes = 20 }) {
+  garder = [...garder, ...Object.keys(changements || {})]; const f = applique(prend(cle), changements), debut = copie(f), t0 = Date.now(), fin = t0 + Math.min(45, Math.max(2, +secondes || 20)) * 1000, mat = new Materiel(f), figee = f.materiel?.some((m) => m.type === 'leg-extension');
   const V = ['bassin.y', 'bassin.z', 'charge.y', 'charge.z', 'mains.largeur', 'jambes.avance', 'jambes.hauteur', 'mains.coudes.x', 'mains.coudes.y', 'mains.coudes.z', 'bassin.angle', 'jambes.ecart', 'jambes.genoux', 'jambes.hanche', 'jambes.genou', 'jambes.pied', 'mains.prise', 'mains.bascule', 'mains.poignet', 'dos.flexion', 'mains.y', 'mains.z', 'charge.rayon', 'mains.elevation', 'mains.plan', 'mains.coude'].filter((c) => lit(f, c) !== undefined && !garder.some((g) => c === g || c.startsWith(g + '.')));
   const pas0 = (c) => (regleDe(f, c).u === '°' ? 6 : regleDe(f, c).u === 'm' ? 0.04 : 0.3), clefs = V.flatMap((c) => { const v = lit(f, c); return Array.isArray(v) ? [[c, -1], ...v.map((_, i) => [c, i])] : [[c, 0]]; });
   let essais = 0; const loin = (g) => clefs.reduce((s, [c, i]) => { if (i < 0) return s; const a = [].concat(lit(g, c))[i], b = [].concat(lit(debut, c))[i]; return s + Math.abs(a - b) / pas0(c); }, 0);
@@ -100,7 +115,7 @@ export function ajuster({ cle, garder = [], secondes = 20 }) {
     if (!mieux) { ech /= 2; continue; } bon = mieux.n; s = mieux.x; // on prolonge dans la même direction tant que cela aide
     while (Date.now() < fin) { const n = bouge(bon, mieux.k, mieux.sens * ech * pas0(mieux.k[0])), x = note(n); if (x >= s - 1e-4) break; bon = n; s = x; }
   }
-  const ch = V.filter((c) => JSON.stringify(lit(bon, c)) !== JSON.stringify(lit(debut, c))).map((c) => `${c} ${JSON.stringify(lit(debut, c))} → ${JSON.stringify(lit(bon, c))}`); if (ch.length) ecritFiche('brouillons', bon);
+  const ch = V.filter((c) => JSON.stringify(lit(bon, c)) !== JSON.stringify(lit(debut, c))).map((c) => `${c} ${JSON.stringify(lit(debut, c))} → ${JSON.stringify(lit(bon, c))}`); if (ch.length || Object.keys(changements || {}).length) ecritFiche('brouillons', bon);
   return `${essais} essais en ${Math.round((Date.now() - t0) / 1000)} s, défaut ${avant.toFixed(1)} → ${s.toFixed(1)}\nchangé : ${ch.join(' ; ') || 'rien'}\n${resume(bon)}`;
 }
 

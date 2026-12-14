@@ -1,0 +1,64 @@
+{
+  "cle": "souleve-de-terre-roumain",
+  "catalogue": 223,
+  "nom": "Soulevé de terre roumain à la barre",
+  "geste": "charniere-hanche",
+  "position": "debout",
+  "effort": "aller",
+  "tempo": {
+    "depart": 0.3,
+    "aller": 1.7,
+    "arrivee": 0.4,
+    "retour": 2
+  },
+  "equilibre": true,
+  "bassin": {
+    "y": [0.83, 0.93, 1],
+    "z": 0,
+    "angle": [78, 0]
+  },
+  "dos": {
+    "flexion": 0,
+    "tete": [-22, 0],
+    "omoplates": 0
+  },
+  "mains": {
+    "mode": "prise",
+    "largeur": 0.29,
+    "prise": 0,
+    "poignet": 0,
+    "coudes": {
+      "x": 0.6,
+      "y": 0,
+      "z": -1
+    }
+  },
+  "jambes": {
+    "mode": "pose",
+    "ecart": 0.16,
+    "avance": 0,
+    "hauteur": 0,
+    "ouverture": 20,
+    "genoux": 30,
+    "genou": [18, 12]
+  },
+  "charge": {
+    "sur": "bras",
+    "kg": 120,
+    "y": [0.225, 0.53, 0.87],
+    "z": [0.118, 0.12, 0.12]
+  },
+  "materiel": [
+    {
+      "type": "barre"
+    }
+  ],
+  "muscles": {
+    "principaux": ["ischios", "fessiers"],
+    "secondaires": ["abdos", "obliques", "dorsaux", "haut-dos", "lombaires", "trapezes", "avant-bras"]
+  },
+  "camera": {
+    "azimut": 55,
+    "hauteur": 10
+  }
+}

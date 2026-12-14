@@ -69,13 +69,16 @@ export class Mouvement {
 
   /** Charge une fiche et résout ce qui dépend de l'équilibre (position du bassin), une fois pour tout le cycle. */
   charge(f) {
-    this.f = f; const N = 40; this.sol = null; const sol = []; let dz = 0, dy = 0;
+    this.f = f; const N = 40, genou = f.jambes.mode !== 'libre' && f.jambes.genou !== undefined; // genou imposé, pied posé : la hauteur du bassin en découle
+    this.sol = null; const sol = []; let dz = 0, dy = 0;
     for (let i = 0; i <= N; i++) {
-      if (f.equilibre || f.charge?.sur === 'bras') for (let k = 0; k < 12; k++) {
+      if (f.equilibre || genou || f.charge?.sur === 'bras') for (let k = 0; k < 12; k++) {
         this.calcule(i / N, dz, dy); const e = this.etat; let ez = 0, ey = 0;
         if (f.equilibre) ez = e.com.z - e.appuiZ;
-        if (f.charge?.sur === 'bras' && f.charge.y !== undefined) ey = e.charge.y - val(f.charge.y, i / N);
-        dz -= ez; dy -= ey; if (Math.abs(ez) + Math.abs(ey) < 2e-4) break;
+        if (genou) { const r = this.rep['.L'], o = e.cotes['.L'], a = r.cu.length(), b = r.ti.length(), l = o.chevilleVoulue.distanceTo(o.hanche), haut = o.hanche.y - o.chevilleVoulue.y; ey = (l - Math.sqrt(a * a + b * b + 2 * a * b * Math.cos(rad(val(f.jambes.genou, i / N))))) * l / Math.max(0.2, haut); }
+        else if (f.charge?.sur === 'bras' && f.charge.y !== undefined) ey = e.charge.y - val(f.charge.y, i / N);
+        dz = borne(dz - ez, -1.5, 1.5); dy = borne(dy - ey, -1.5, 1.5); // un réglage impossible reste lisible
+        if (Math.abs(ez) + Math.abs(ey) < 2e-4) break;
       }
       sol.push([dz, dy]);
     }
@@ -109,11 +112,14 @@ export class Mouvement {
 
   placeCharge(v) {
     const { f, c: C, etat: e } = this, K = f.charge || {}, M = f.mains, y = v(K.y), z = v(K.z);
-    if (K.sur === 'dos') { const o = C.os.spine01, r = K.appui || [1.492, -0.104]; e.charge = V(0, r[0], r[1]).sub(C.R0.spine01).applyMatrix4(o.matrixWorld); }
-    else if (K.sur === 'arc') { const a = rad(v(K.angle)), r = v(K.rayon); e.charge = V(0, y - r * Math.cos(a), z + C.pos('root').z - C.R0.root.z + r * Math.sin(a)); }
+    if (K.sur === 'dos') { const o = C.os.spine01, r = K.appui || (K.cote === 'avant' ? [1.475, 0.09] : [1.492, -0.104]); e.charge = V(0, r[0], r[1]).sub(C.R0.spine01).applyMatrix4(o.matrixWorld); }
+    else if (K.sur === 'arc') { // l'arc se resserre si la prise est trop large pour la longueur des bras
+      const a = rad(v(K.angle)), q = this.rep['.L'], ep = C.pos('upperarm01.L'), L = (q.bras.length() + q.av.length()) * 0.995 + PRISE[0] * 0.95, dx = v(M.largeur) - ep.x, z0 = z + C.pos('root').z - C.R0.root.z; let r = v(K.rayon);
+      const ou = () => V(0, y - r * Math.cos(a), z0 + r * Math.sin(a)); e.charge = ou(); for (let k = 0; k < 40 && r > 0.1 && Math.hypot(dx, e.charge.y - ep.y, e.charge.z - ep.z) > L; k++) { r -= 0.005; e.charge = ou(); }
+    }
     else if (K.sur === 'bras') { // bras tendus : la charge pend aux épaules
-      const r = this.rep['.L'], cl = C.os['clavicle.L']; cl.quaternion.setFromAxisAngle(Y, rad(v(f.dos?.omoplates))).multiply(axeA(V(0, 0, 1), -0.05)); cl.updateWorldMatrix(true, true);
-      const ep = C.pos('upperarm01.L'), L = (r.bras.length() + r.av.length()) * 0.997 + PRISE[0], dx = v(M.largeur) - ep.x, d = z + PRISE[1] * Math.cos(rad(v(M.prise))) - ep.z; e.charge = V(0, ep.y - Math.sqrt(Math.max(0.01, L * L - dx * dx - d * d)), z);
+      const r = this.rep['.L'], cl = C.os['clavicle.L']; cl.quaternion.setFromAxisAngle(Y, rad(v(f.dos?.omoplates))).multiply(axeA(V(0, 0, 1), -0.05)); C.os['shoulder01.L'].quaternion.setFromAxisAngle(V(0, 0, 1), -0.032); cl.updateWorldMatrix(true, true);
+      const ep = C.pos('upperarm01.L'), L = (r.bras.length() + r.av.length()) * 0.9985 + PRISE[0], dx = v(M.largeur) - ep.x, d = z - ep.z; e.charge = V(0, ep.y - Math.sqrt(Math.max(0.01, L * L + PRISE[1] ** 2 - dx * dx - d * d)), z); // main dans l'axe du bras
     }
     else if (K.sur === 'bassin') e.charge = V(0, y, z).add(C.pos('root')); // décalage depuis le bassin, axes du monde
     else if (K.sur === 'tronc') e.charge = V(0, y, z + C.pos('spine01').z - C.R0.spine01.z); // suit le recul du buste
@@ -189,7 +195,7 @@ export class Mouvement {
     const qy = axeA(Y, s * ouv).multiply(axeA(X, -rad(v(J.pied)))), qp = qy.clone().multiply(axeA(X, talon)), sol = V(s * v(J.ecart), v(J.hauteur), v(J.avance));
     const balle = sol.clone().add(V(r.avantPied.x, r.avantPied.y + R0['foot' + c].y, r.avantPied.z).applyQuaternion(qy)), chev = balle.clone().sub(r.avantPied.clone().applyQuaternion(qp));
     O.hanche = this.c.pos('upperleg01' + c); const g = rad(v(J.genoux, v(J.ouverture, 10))), pole = V(s * Math.sin(g), v(J.poleHaut, 0.25), Math.cos(g));
-    const k = this.plie(O.hanche, chev, r.cu.length(), r.ti.length(), pole); O.genou = k.j; O.cheville = k.c; this.etat.ecartPied = Math.max(this.etat.ecartPied, k.c.distanceTo(chev));
+    const k = this.plie(O.hanche, chev, r.cu.length(), r.ti.length(), pole); O.genou = k.j; O.cheville = k.c; O.chevilleVoulue = chev; this.etat.ecartPied = Math.max(this.etat.ecartPied, k.c.distanceTo(chev));
     this.poseJambe(c, O, k.axe, qp, talon);
   }
 

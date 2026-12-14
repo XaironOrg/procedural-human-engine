@@ -1,0 +1,36 @@
+{
+  "cle": "banc-travers",
+  "nom": "Banc posé en travers",
+  "pieces": [
+    {
+      "forme": "coussin",
+      "nom": "le banc",
+      "p": [0, 0.39, 0],
+      "d": [1.1, 0.08, 0.28],
+      "appui": true
+    },
+    {
+      "forme": "boite",
+      "nom": "le cadre du banc",
+      "p": [0, 0.325, 0],
+      "d": [1, 0.04, 0.06],
+      "decor": true
+    },
+    {
+      "forme": "boite",
+      "nom": "le pied du banc",
+      "p": [0.4, 0.17, 0],
+      "d": [0.06, 0.3, 0.06],
+      "miroir": true,
+      "decor": true
+    },
+    {
+      "forme": "boite",
+      "nom": "le pied du banc",
+      "p": [0.4, 0.025, 0],
+      "d": [0.06, 0.05, 0.4],
+      "miroir": true,
+      "decor": true
+    }
+  ]
+}

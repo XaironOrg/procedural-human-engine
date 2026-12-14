@@ -1,0 +1,68 @@
+{
+  "cle": "hip-thrust-barre",
+  "catalogue": 221,
+  "nom": "Hip thrust à la barre",
+  "geste": "extension-hanche",
+  "position": "dos-sur-banc",
+  "effort": "aller",
+  "tempo": {
+    "depart": 0.2,
+    "aller": 1.2,
+    "arrivee": 0.5,
+    "retour": 1.8
+  },
+  "appuiDos": true,
+  "bassin": {
+    "y": [0.283, 0.366, 0.455],
+    "z": [0.403, 0.434, 0.44],
+    "angle": [-56, -90]
+  },
+  "dos": {
+    "flexion": 0,
+    "tete": [10, 25],
+    "omoplates": 0
+  },
+  "mains": {
+    "mode": "prise",
+    "largeur": 0.3,
+    "prise": 0,
+    "coudes": {
+      "x": 1,
+      "y": -0.3,
+      "z": -0.6
+    }
+  },
+  "jambes": {
+    "mode": "pose",
+    "ecart": 0.17,
+    "avance": 0.86,
+    "hauteur": 0,
+    "ouverture": 12,
+    "genoux": 14,
+    "poleHaut": 1.5
+  },
+  "charge": {
+    "sur": "bassin",
+    "resistance": "bassin",
+    "kg": 80,
+    "y": [0.101, 0.123, 0.135],
+    "z": [0.092, 0.059, 0.02]
+  },
+  "materiel": [
+    {
+      "type": "barre"
+    },
+    {
+      "type": "machine",
+      "cle": "banc-travers"
+    }
+  ],
+  "muscles": {
+    "principaux": ["fessiers"],
+    "secondaires": ["ischios", "quadriceps"]
+  },
+  "camera": {
+    "azimut": 105,
+    "hauteur": 4
+  }
+}

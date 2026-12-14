@@ -1,0 +1,72 @@
+{
+  "cle": "developpe-epaules-assis-halteres",
+  "catalogue": 122,
+  "nom": "Développé épaules assis aux haltères",
+  "geste": "poussee-verticale",
+  "position": "assis-dossier",
+  "effort": "aller",
+  "tempo": {
+    "depart": 0.3,
+    "aller": 1.5,
+    "arrivee": 0.3,
+    "retour": 2
+  },
+  "bassin": {
+    "y": 0.552,
+    "z": 0,
+    "angle": -16
+  },
+  "dos": {
+    "flexion": 4,
+    "tete": [-6, 4],
+    "omoplates": 0
+  },
+  "mains": {
+    "mode": "prise",
+    "largeur": 0.29,
+    "prise": 0,
+    "poignet": [-5, -4],
+    "coudes": {
+      "x": 0.6,
+      "y": -1,
+      "z": [0.8, 0.2]
+    }
+  },
+  "jambes": {
+    "mode": "pose",
+    "ecart": 0.2,
+    "avance": 0.42,
+    "hauteur": 0,
+    "ouverture": 8,
+    "genoux": 10,
+    "poleHaut": 1
+  },
+  "charge": {
+    "sur": "tronc",
+    "kg": 32,
+    "y": [1.095, 1.652],
+    "z": [0.19, 0.19, 0]
+  },
+  "materiel": [
+    {
+      "type": "halteres"
+    },
+    {
+      "type": "banc",
+      "y": 0.49,
+      "z": -0.085,
+      "dossier": 0.8,
+      "assise": 0.4,
+      "angle": 82
+    }
+  ],
+  "muscles": {
+    "principaux": ["epaules-avant", "epaules-cote"],
+    "secondaires": ["triceps"]
+  },
+  "camera": {
+    "azimut": 35,
+    "hauteur": 6
+  },
+  "appuiDos": true
+}

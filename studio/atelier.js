@@ -23,16 +23,20 @@ export function regle(f, chemin, pose, v) {
 /** Rend un réglage mobile (départ → arrivée) ou fixe. */
 export function anime(f, chemin, oui, pose, defaut = 0) { const v = rond(val(lit(f, chemin), pose, defaut)); ecrit(f, chemin, oui ? [v, v] : v); }
 
-const mots = (t) => new Set(sansAccent(t).split(/[^a-z]+/).filter((m) => m.length > 3));
+const mots = (t) => new Set(sansAccent(t).split(/[^a-z]+/).filter((m) => m.length > 3).map((m) => m.replace(/s$/, '')));
 const communs = (a, b) => { const A = new Set(a), B = new Set(b); let n = 0; for (const x of A) if (B.has(x)) n++; return n / Math.max(1, A.size + B.size - n); };
 const liste = (t) => (t || '').split(/,\s*/).filter(Boolean);
+const nomDe = (e) => mots(`${e.nom_fr} ${e.nom_en}`), rares = new WeakMap();
+/** Poids d'un mot : « marteau » en dit plus long que « haltère ». */
+const rarete = (catalogue) => { if (!rares.has(catalogue)) { const n = {}; for (const e of catalogue) for (const m of nomDe(e)) n[m] = (n[m] || 0) + 1; rares.set(catalogue, (m) => Math.log(catalogue.length / (n[m] || 1))); } return rares.get(catalogue); };
+const semblables = (a, b, poids) => { const A = nomDe(a), B = nomDe(b); let n = 0, t = 0; for (const x of new Set([...A, ...B])) { const p = poids(x); t += p; if (A.has(x) && B.has(x)) n += p; } return n / (t || 1); };
 /** Fiche terminée la plus proche d'un exercice du catalogue : elle sert de point de départ. */
 export function proche(ex, fiches, catalogue) {
   const ge = gesteDe(ex.nom_fr, ex.nom_en); let bon; for (const f of fiches) {
     const r = catalogue.find((e) => e.id === f.catalogue); if (!r) continue;
-    const s = (ge && ge === f.geste ? 6 : 0) + 3 * communs(liste(ex.muscles_principaux), liste(r.muscles_principaux)) + (ex.mouvement === r.mouvement ? 2.5 : 0) + 2 * communs(liste(ex.materiel), liste(r.materiel)) + 4 * communs(mots(`${ex.nom_fr} ${ex.nom_en}`), mots(`${r.nom_fr} ${r.nom_en}`));
+    const s = (ge && ge === f.geste ? 6 : 0) + 3 * communs(liste(ex.muscles_principaux), liste(r.muscles_principaux)) + (ex.mouvement === r.mouvement ? 2.5 : 0) + 2 * communs(liste(ex.materiel), liste(r.materiel)) + 4 * semblables(ex, r, rarete(catalogue));
     if (!bon || s > bon.s) bon = { s, f };
-  } return bon.f;
+  } return bon?.f || fiches[0];
 }
 /** Brouillon : copie de la fiche proche avec les muscles et le matériel du catalogue. Le geste reste à régler. */
 export function brouillon(ex, fiches, catalogue) {
@@ -74,4 +78,11 @@ export function fautes(f) {
     for (const [k, v] of Object.entries(m)) { if (k === 'type') continue; const r = MATERIEL[m.type].champs[k]; if (!r) l.push(`${m.type}.${k} inconnu : ${Object.keys(MATERIEL[m.type].champs).join(', ') || 'aucun réglage'}`); else if (!(Number.isFinite(v) && v >= r[2] && v <= r[3])) l.push(`${m.type}.${k} : entre ${r[2]} et ${r[3]}`); }
   } return [...new Set(l)];
 }
+/** Écritures courtes acceptées pour le matériel : "halteres", ["barre", "banc"], ou une clé de machine. */
+export const litMateriel = (m) => [].concat(m).map((x) => (typeof x !== 'string' ? x : Object.hasOwn(MACHINES, x) ? { type: 'machine', cle: x } : { type: x }));
+/** Chemins changés qui ne servent à rien dans cette fiche (par exemple le pli du coude quand les mains tiennent une barre). */
+export const sansEffet = (f, chemins) => chemins.filter((c) => { const r = regleDe(f, c); return r?.si && lit(f, c) !== undefined && !r.si(f); });
+const TENUS = ['barre', 'halteres', 'machine', 'poulie-haute', 'barre-traction', 'leg-extension'], tenus = (f) => (f.materiel || []).map((m) => m.type).filter((t) => TENUS.includes(t));
+/** Fiches terminées les plus proches d'une demande, la meilleure d'abord : geste, puis matériel tenu, puis posture. */
+export const modeles = (fiches, { geste, position, materiel }) => { const v = materiel && tenus({ materiel }); return fiches.map((f) => ({ f, s: (geste && f.geste === geste ? 6 : 0) + (position && f.position === position ? 2 : 0) + (v?.length && v.some((t) => tenus(f).includes(t)) ? 3 : 0) })).filter((x) => x.s).sort((a, b) => b.s - a.s); };
 export const manque = (f) => fautes(f)[0] || '';
