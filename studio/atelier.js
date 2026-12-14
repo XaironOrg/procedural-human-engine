@@ -13,7 +13,7 @@ export function litCatalogue(texte) {
 export const sansAccent = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 export const lit = (f, chemin) => chemin.split('.').reduce((o, k) => o?.[k], f);
-export function ecrit(f, chemin, v) { const c = chemin.split('.'), fin = c.pop(); let o = f; for (const k of c) o = o[k] ??= {}; if (v === undefined) delete o[fin]; else o[fin] = v; }
+export function ecrit(f, chemin, v) { const c = chemin.split('.'), fin = c.pop(); let o = f; for (const k of c) o = Object.hasOwn(o, k) && o[k] != null ? o[k] : (o[k] = {}); if (v === undefined) delete o[fin]; else o[fin] = v; }
 const rond = (v) => Math.round(v * 1e4) / 1e4;
 /** Change un réglage dans la position montrée (0 départ, .5 milieu, 1 arrivée). */
 export function regle(f, chemin, pose, v) {

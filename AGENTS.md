@@ -17,7 +17,8 @@ npm run controle               # contrôle des fiches d'exercices
 - Une issue, une branche, une PR ; jamais de push sur `main`, fusion en squash.
 - Test d'abord : toute fonctionnalité ou correction arrive avec son test, aucun test sauté.
 - Le job `controles` de `.github/workflows/ci.yml` est vert : blancs en fin de ligne, actionlint, zizmor,
-  gitleaks, `npm ci`, `npm test` et sa garde (au moins un test exécuté, aucun sauté), `npm run build`.
+  gitleaks, `npm ci`, `npm test` et sa garde (aucun test sauté, au moins `TESTS_MINIMUM` tests), `npm run build`.
+- Qui ajoute des tests relève `TESTS_MINIMUM` dans `ci.yml` ; le baisser demande une raison écrite dans la PR.
 - Relecture de la PR par une autre famille de modèle.
 
 ## Règles du projet

@@ -72,7 +72,7 @@ export function lire({ cle, complet }) {
 const inutiles = (f, ch = {}) => { const l = sansEffet(f, Object.keys(ch || {})); return l.length ? `\nSANS EFFET ici : ${l.join(', ')} (mains.mode est « ${f.mains.mode} », charge.sur est « ${f.charge?.sur || 'rien'} », jambes.mode est « ${f.jambes.mode} »)` : ''; };
 function applique(f, ch = {}) {
   if (!ch || typeof ch !== 'object' || Array.isArray(ch)) non('changements : un objet { "chemin": valeur }'); const racine = ['nom', 'geste', 'position', 'materiel', 'effort', 'equilibre', 'appuiDos', 'catalogue'];
-  for (const [c, v] of Object.entries(ch)) { if (/__proto__|prototype|constructor/.test(c) || (!racine.includes(c) && !/^(tempo|bassin|dos|mains|jambes|charge|muscles|camera)(\.[a-zA-Z]+){0,2}$/.test(c))) non(`réglage inconnu : ${c}`); ecrit(f, c, v === null ? undefined : c === 'materiel' ? litMateriel(copie(v)) : copie(v)); }
+  for (const [c, v] of Object.entries(ch)) { if (/__proto__|prototype|constructor/.test(c) || c.split('.').some((k) => k in Object.prototype) || (!racine.includes(c) && !/^(tempo|bassin|dos|mains|jambes|charge|muscles|camera)(\.[a-zA-Z]+){0,2}$/.test(c))) non(`réglage inconnu : ${c}`); ecrit(f, c, v === null ? undefined : c === 'materiel' ? litMateriel(copie(v)) : copie(v)); }
   if (f.jambes?.mode === 'pose' && ch['jambes.genou'] === undefined && ch['bassin.y'] !== undefined && ch['bassin.y'] !== null) delete f.jambes.genou; // le dernier demandé gagne
   const l = fautes(f); if (l.length) non(l.slice(0, 5).join('\n')); return f;
 }

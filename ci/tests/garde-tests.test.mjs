@@ -41,3 +41,8 @@ test('seul le dernier résumé compte (sous-tests imbriqués)', () => {
   const imbrique = `    # tests 0\n${resume(sain)}`;
   assert.equal(verdict(imbrique).ok, true);
 });
+
+test('plancher : moins de tests que le minimum refusé', () => {
+  assert.equal(verdict(resume(sain), 47).ok, true);
+  assert.equal(verdict(resume({ ...sain, tests: 40, pass: 40 }), 47).ok, false);
+});
