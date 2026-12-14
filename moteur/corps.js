@@ -27,10 +27,10 @@ export class Corps {
     d.os.forEach(([nom, pa], i) => { const q = this.B[i]; q.position.copy(this.R0[nom]); if (pa >= 0) { q.position.sub(this.R0[d.os[pa][0]]); this.B[pa].add(q); } else this.mesh.add(q); });
     this.mesh.updateMatrixWorld(true); this.mesh.bind(new THREE.Skeleton(this.B)); this.mesh.frustumCulled = false;
   }
-  /** Colore les zones : { zone: activation 0..1 } */
-  colore(act) {
-    const a = this.d.zones.map((z) => act[z] || 0);
-    for (let i = 0; i < this.d.n; i++) if (this.d.zone[i] !== 255) this.M[i * 4] = a[this.d.zone[i]];
+  /** Colore les zones : { zone: activation 0..1 }, la seconde pour le côté droit du corps (x négatif) si elle diffère. */
+  colore(act, droite = act) {
+    const a = this.d.zones.map((z) => act[z] || 0), b = this.d.zones.map((z) => droite[z] || 0), P = this.d.P;
+    for (let i = 0; i < this.d.n; i++) if (this.d.zone[i] !== 255) this.M[i * 4] = (P[i * 3] < 0 ? b : a)[this.d.zone[i]];
     this.mesh.geometry.attributes.aM.needsUpdate = true;
   }
   pos(nom) { return this.os[nom].getWorldPosition(V(0, 0, 0)); }

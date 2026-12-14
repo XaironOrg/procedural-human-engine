@@ -4,8 +4,8 @@ import { CARTE } from './muscles.js';
 const SOLS = ['banc', 'machine', 'supports-banc'];
 /** Positions que l'on sait poser directement. */
 export const POSABLES = () => Object.keys(CARTE.positions).filter((k) => CARTE.positions[k].pose);
-/** Le geste peut-il changer de position sans être redessiné ? Seulement si le bassin et les jambes ne bougent pas. */
-export const deplacable = (f) => f.jambes?.mode === 'pose' && ![f.bassin.y, f.bassin.angle, f.jambes.genou].some(Array.isArray) && !['dos', 'bassin'].includes(f.charge?.sur);
+/** Le geste peut-il changer de position sans être redessiné ? Seulement si le bassin et les jambes ne bougent pas, et si la jambe droite n'est pas réglée à part. */
+export const deplacable = (f) => f.jambes?.mode === 'pose' && !f.droite?.jambes && ![f.bassin.y, f.bassin.angle, f.jambes.genou].some(Array.isArray) && !['dos', 'bassin'].includes(f.charge?.sur);
 
 /** Change la fiche sur place. Renvoie une explication si ce n'est pas possible. `garde` : ne touche pas au matériel. */
 export function metEnPosition(f, position, mouvement, garde) {

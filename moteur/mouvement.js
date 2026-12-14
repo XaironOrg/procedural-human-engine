@@ -27,11 +27,18 @@ const quat = (dR, aR, d, a) => new THREE.Quaternion().setFromRotationMatrix(repe
 const axeA = (axe, a) => new THREE.Quaternion().setFromAxisAngle(axe, a);
 const X = V(1, 0, 0), Y = V(0, 1, 0), croix = (a, b) => new THREE.Vector3().crossVectors(a, b);
 export const COTES = [['.L', 1], ['.R', -1]];
+const fond = (a = {}, b) => { if (!b) return a; const r = { ...a }; for (const [k, x] of Object.entries(b)) r[k] = x && typeof x === 'object' && !Array.isArray(x) ? { ...a[k], ...x } : x; return r; };
+/** Réglages d'un côté. Le bloc « droite » d'une fiche ne change que le côté droit : ses mains, jambes et muscles remplacent ceux
+ *  de la fiche ; inverse : le côté droit fait le geste à contretemps (alterné) ; mainLibre : la main droite ne tient rien. */
+export const cote = (f, c) => { const d = (c === '.R' && f.droite) || {}; return { mains: fond(f.mains, d.mains), jambes: fond(f.jambes, d.jambes), muscles: d.muscles || f.muscles, inverse: !!d.inverse, tient: !d.mainLibre }; };
 const PRISE = [0.082, 0.031]; // centre de la barre dans la main : le long de la paume, devant la paume (m)
 
 // Part de la masse du corps et position du centre de chaque segment (valeurs usuelles des tables de Winter).
 const SEGMENTS = [['upperarm01', 'lowerarm01', 0.028, 0.436], ['lowerarm01', 'wrist', 0.016, 0.43], ['wrist', 'finger3-1', 0.006, 0.8], ['upperleg01', 'lowerleg01', 0.1, 0.433], ['lowerleg01', 'foot', 0.0465, 0.433], ['foot', 'toe1-1', 0.0145, 0.5]];
 export const MASSE = 80;
+/** Point d'appui d'un pied posé (z) : milieu du pied, ou avant du pied quand le talon est levé. Un pied sur la pointe porte moitié moins
+ *  qu'un pied à plat (poids 1 contre 2) : en fente, le centre de gravité se place aux deux tiers vers le pied avant. */
+export const appuiPied = (k) => (k.talon > 0.26 ? k.avantPied.z : k.cheville.z * 0.6 + k.avantPied.z * 0.4), poidsPied = (k) => (k.talon > 0.26 ? 1 : 2);
 
 export class Mouvement {
   constructor(corps) {
@@ -69,7 +76,7 @@ export class Mouvement {
 
   /** Charge une fiche et résout ce qui dépend de l'équilibre (position du bassin), une fois pour tout le cycle. */
   charge(f) {
-    this.f = f; const N = 40, genou = f.jambes.mode !== 'libre' && f.jambes.genou !== undefined; // genou imposé, pied posé : la hauteur du bassin en découle
+    this.f = f; this.regle = Object.fromEntries(COTES.map(([c]) => [c, cote(f, c)])); const N = 40, genou = f.jambes.mode !== 'libre' && f.jambes.genou !== undefined; // genou imposé, pied posé : la hauteur du bassin en découle
     this.sol = null; const sol = []; let dz = 0, dy = 0;
     for (let i = 0; i <= N; i++) {
       if (f.equilibre || genou || f.charge?.sur === 'bras') for (let k = 0; k < 12; k++) {
@@ -90,7 +97,8 @@ export class Mouvement {
   }
 
   calcule(p, dz, dy) {
-    const { f, c: C, rep } = this, { os, R0, mesh } = C, e = (this.etat = { p, cotes: {}, ecartMain: 0, ecartPied: 0 }), B = f.bassin, v = (x, d) => val(x, p, d);
+    const { f, c: C, regle: K } = this, { os, R0, mesh } = C, e = (this.etat = { p, cotes: {}, ecartMain: 0, ecartPied: 0, tient: COTES.filter(([c]) => K[c].tient).map(([c]) => c) }), B = f.bassin, v = (x, d) => val(x, p, d);
+    const vc = { '.L': v, '.R': K['.R'].inverse ? (x, d) => val(x, 1 - p, d) : v }; // à contretemps, le côté droit est à l'autre bout du geste
     /* Bassin et tronc */
     const ang = rad(v(B.angle)); mesh.quaternion.setFromAxisAngle(X, ang);
     mesh.position.set(0, v(B.y) + dy, v(B.z) + dz).sub(R0.root.clone().applyQuaternion(mesh.quaternion));
@@ -98,15 +106,15 @@ export class Mouvement {
     const cou = rad(v(f.dos?.tete)); this.tourne('neck01', X, cou * 0.6); this.tourne('head', X, cou * 0.4);
     for (const [c] of COTES) for (const n of ['clavicle', 'shoulder01', 'toe1-1']) os[n + c].quaternion.identity();
     mesh.updateMatrixWorld(true);
-    const J = f.jambes; for (const [c, s] of COTES) { e.cotes[c] = {}; if (J.mode === 'libre') this.jambeLibre(c, s, v); }
+    const J = f.jambes, libre = (c) => K[c].jambes.mode === 'libre'; for (const [c, s] of COTES) { e.cotes[c] = {}; if (libre(c)) this.jambeLibre(c, s, vc[c]); }
     if (J.ancre) { // tout le corps est porté par la pointe des pieds
       const b = e.cotes['.L'].avantPied, d = V(0, v(J.hauteur), v(J.avance)).sub(V(0, b.y, b.z)); mesh.position.add(d); mesh.updateMatrixWorld(true);
-      for (const [c] of COTES) { const k = e.cotes[c]; for (const n of ['hanche', 'genou', 'cheville', 'avantPied']) k[n].add(d); }
+      for (const [c] of COTES) if (libre(c)) { const k = e.cotes[c]; for (const n of ['hanche', 'genou', 'cheville', 'avantPied']) k[n].add(d); }
     }
-    if (J.mode !== 'libre') for (const [c, s] of COTES) this.jambePosee(c, s, v);
+    for (const [c, s] of COTES) if (!libre(c)) this.jambePosee(c, s, vc[c]);
     /* Charge puis bras */
     const q = os.spine01.getWorldQuaternion(new THREE.Quaternion()); e.tronc = q; e.bassinQ = mesh.quaternion.clone();
-    this.placeCharge(v); for (const [c, s] of COTES) this.bras(c, s, v);
+    this.placeCharge(v); for (const [c, s] of COTES) this.bras(c, s, vc[c]);
     this.equilibre(v); return e;
   }
 
@@ -134,7 +142,7 @@ export class Mouvement {
   }
 
   bras(c, s, v) {
-    const { c: C, rep, f, etat: e } = this, { os } = C, r = rep[c], M = f.mains, O = e.cotes[c], l1 = r.bras.length(), l2 = r.av.length(), qT = e.tronc, qTi = qT.clone().invert();
+    const { c: C, rep, f, etat: e } = this, { os } = C, r = rep[c], M = this.regle[c].mains, O = e.cotes[c], l1 = r.bras.length(), l2 = r.av.length(), qT = e.tronc, qTi = qT.clone().invert();
     const prise = rad(v(M.prise)), bas = rad(v(M.bascule)), a = V(Math.cos(prise), -s * Math.sin(prise) * Math.sin(bas), -s * Math.sin(prise) * Math.cos(bas)), P = M.coudes || {}, pole = V(s * v(P.x, 1), v(P.y, -0.5), v(P.z, 0));
     const retrait = s * rad(v(f.dos?.omoplates)), clav = os['clavicle' + c], ecr = os['shoulder01' + c];
     let hausse = 0, res, h, n, poignet, G;
@@ -185,21 +193,21 @@ export class Mouvement {
     O.axeGenou = axe; O.avantPied = O.cheville.clone().add(r.avantPied.clone().applyQuaternion(qp)); O.quatPied = qp;
   }
   jambeLibre(c, s, v) {
-    const J = this.f.jambes, r = this.rep[c], O = this.etat.cotes[c], q = this.c.mesh.quaternion, h = rad(v(J.hanche)), o = rad(v(J.ecart, 4));
+    const J = this.regle[c].jambes, r = this.rep[c], O = this.etat.cotes[c], q = this.c.mesh.quaternion, h = rad(v(J.hanche)), o = rad(v(J.ecart, 4));
     const d1 = V(s * Math.sin(o), -Math.cos(h) * Math.cos(o), Math.sin(h) * Math.cos(o)).applyQuaternion(q), axe = X.clone().addScaledVector(d1, -X.dot(d1)).normalize(), d2 = d1.clone().applyAxisAngle(axe, rad(v(J.genou)));
     O.hanche = this.c.pos('upperleg01' + c); O.genou = O.hanche.clone().addScaledVector(d1, r.cu.length()); O.cheville = O.genou.clone().addScaledVector(d2, r.ti.length()); O.plante = rad(v(J.cheville)); O.libre = true;
     this.poseJambe(c, O, axe, null, rad(v(J.orteils)));
   }
   jambePosee(c, s, v) {
-    const J = this.f.jambes, r = this.rep[c], O = this.etat.cotes[c], { R0 } = this.c, ouv = rad(v(J.ouverture, 10)), talon = rad(v(J.talon));
+    const J = this.regle[c].jambes, r = this.rep[c], O = this.etat.cotes[c], { R0 } = this.c, ouv = rad(v(J.ouverture, 10)), talon = rad(v(J.talon));
     const qy = axeA(Y, s * ouv).multiply(axeA(X, -rad(v(J.pied)))), qp = qy.clone().multiply(axeA(X, talon)), sol = V(s * v(J.ecart), v(J.hauteur), v(J.avance));
     const balle = sol.clone().add(V(r.avantPied.x, r.avantPied.y + R0['foot' + c].y, r.avantPied.z).applyQuaternion(qy)), chev = balle.clone().sub(r.avantPied.clone().applyQuaternion(qp));
     O.hanche = this.c.pos('upperleg01' + c); const g = rad(v(J.genoux, v(J.ouverture, 10))), pole = V(s * Math.sin(g), v(J.poleHaut, 0.25), Math.cos(g));
-    const k = this.plie(O.hanche, chev, r.cu.length(), r.ti.length(), pole); O.genou = k.j; O.cheville = k.c; O.chevilleVoulue = chev; this.etat.ecartPied = Math.max(this.etat.ecartPied, k.c.distanceTo(chev));
+    const k = this.plie(O.hanche, chev, r.cu.length(), r.ti.length(), pole); O.genou = k.j; O.cheville = k.c; O.chevilleVoulue = chev; O.talon = talon; this.etat.ecartPied = Math.max(this.etat.ecartPied, k.c.distanceTo(chev));
     this.poseJambe(c, O, k.axe, qp, talon);
   }
 
-  /** Centre de gravité du corps avec la charge, et milieu de l'appui. */
+  /** Centre de gravité du corps avec la charge, milieu de l'appui (avant-arrière) et étendue de l'appui sur le côté. */
   equilibre() {
     const { c: C, f, etat: e } = this, s = V(0, 0, 0); let m = 0; const ajoute = (p, k) => { s.addScaledVector(p, k); m += k; };
     const liste = (e.segments = []); e.pivotDos = C.pos('spine05');
@@ -207,8 +215,10 @@ export class Mouvement {
     for (const [c] of COTES) for (const [a, b, part, k] of SEGMENTS) seg(a, C.pos(a + c), C.pos(b + c), part, k, c);
     seg('tete', C.pos('neck01'), C.pos('head').lerp(C.pos('neck01'), -0.9), 0.081, 0.6); seg('haut', C.pos('spine02'), C.pos('neck01'), 0.216, 0.45); seg('bas', C.pos('root'), C.pos('spine02'), 0.281, 0.5);
     e.comCorps = s.clone().divideScalar(m); const kg = f.charge?.kg || 0; e.kg = kg;
-    if (kg && f.charge.libre !== false) { const g = f.charge.sur === 'dos' ? e.charge : e.cotes['.L'].prise.clone().lerp(e.cotes['.R'].prise, 0.5); ajoute(g, kg); }
-    e.com = s.divideScalar(m); e.masse = m; const L = e.cotes['.L'];
-    e.appuiZ = f.equilibre === 'mains' ? L.prise.z : L.cheville.z * 0.6 + L.avantPied.z * 0.4;
+    const mains = e.tient.map((c) => e.cotes[c].prise); // la charge est dans les mains qui la tiennent
+    if (kg && f.charge.libre !== false && (f.charge.sur === 'dos' || mains.length)) { const g = f.charge.sur === 'dos' ? e.charge : mains.length > 1 ? mains[0].clone().lerp(mains[1], 0.5) : mains[0]; ajoute(g, kg); }
+    e.com = s.divideScalar(m); e.masse = m; const L = e.cotes['.L'], R = e.cotes['.R'], poses = [L, R].filter((k) => !k.libre), pieds = poses.length ? poses : [L, R];
+    e.appuiZ = f.equilibre === 'mains' ? (L.prise.z + R.prise.z) / 2 : pieds.reduce((t, k) => t + poidsPied(k) * appuiPied(k), 0) / pieds.reduce((t, k) => t + poidsPied(k), 0);
+    const xs = pieds.flatMap((k) => [k.cheville.x, k.avantPied.x]).concat(f.equilibre === 'mains' ? [L.prise.x, R.prise.x] : []); e.appuiX = [Math.min(...xs) - 0.05, Math.max(...xs) + 0.05];
   }
 }

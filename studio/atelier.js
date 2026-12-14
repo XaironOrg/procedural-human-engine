@@ -1,9 +1,9 @@
 // Logique du studio sans écran : catalogue, brouillons, modification d'un réglage. Testé dans Node.
-import { val } from '../moteur/mouvement.js';
+import { val, cote } from '../moteur/mouvement.js';
 import { depuisCatalogue } from '../moteur/biomeca.js';
 import { CARTE, GROUPES, connu, gesteDe } from '../moteur/muscles.js';
 import { MATERIEL, MACHINES, fautePieces } from '../moteur/materiel.js';
-import { GESTE, CHARGE } from './reglages.js';
+import { GESTE, CHARGE, DROITE } from './reglages.js';
 
 export const copie = (o) => JSON.parse(JSON.stringify(o));
 export function litCatalogue(texte) {
@@ -48,8 +48,11 @@ export function brouillon(ex, fiches, catalogue) {
 }
 /** Réglages hors écran du studio, acceptés dans une fiche. */
 const AUTRES = [{ c: 'jambes.poleHaut', min: -3, max: 3 }, { c: 'camera.azimut', min: -180, max: 360, fixe: true }, { c: 'camera.hauteur', min: -80, max: 89, fixe: true }];
-export const REGLES = Object.fromEntries([...GESTE.flatMap((s) => s.l), ...CHARGE.l, ...AUTRES].map((r) => [r.c + (r.c === 'jambes.ecart' ? (r.u === 'm' ? '/pose' : '/libre') : ''), r]));
-export const regleDe = (f, c) => REGLES[c === 'jambes.ecart' ? `${c}/${f.jambes?.mode === 'libre' ? 'libre' : 'pose'}` : c];
+export const REGLES = Object.fromEntries([...GESTE.flatMap((s) => s.l), ...CHARGE.l, ...DROITE.l, ...AUTRES].map((r) => [r.c + (r.c === 'jambes.ecart' ? (r.u === 'm' ? '/pose' : '/libre') : ''), r]));
+/** Le côté droit vu comme une fiche : ses mains et ses jambes à la place de celles de la fiche. */
+export const vueDroite = (f) => ({ ...f, ...cote(f, '.R') });
+const PROPRES = /^droite\.(mains|jambes)\./; // réglages du côté droit qui reprennent ceux des deux côtés
+export const regleDe = (f, c) => (PROPRES.test(c) ? regleDe(vueDroite(f), c.slice(7)) : REGLES[c === 'jambes.ecart' ? `${c}/${f.jambes?.mode === 'libre' ? 'libre' : 'pose'}` : c]);
 const PIECES = { cle: 1, catalogue: 1, nom: 1, geste: 1, position: 1, etat: 1, base: 1, materiel: 1, muscles: 1 };
 /** Explique pourquoi une valeur est refusée, ou ''. */
 export function fauteValeur(f, c, v) {
@@ -66,12 +69,12 @@ export function fauteValeur(f, c, v) {
 export function fautes(f) {
   if (!f || typeof f !== 'object' || Array.isArray(f)) return ['Ce n’est pas une fiche d’exercice.']; const l = [], obj = (o) => o && typeof o === 'object' && !Array.isArray(o);
   for (const k of ['nom', 'cle', 'tempo', 'bassin', 'mains', 'jambes', 'muscles']) if (!f[k]) l.push(`Il manque « ${k} » dans la fiche.`);
-  for (const k of ['tempo', 'bassin', 'dos', 'mains', 'jambes', 'muscles', 'charge', 'camera']) if (f[k] !== undefined && !obj(f[k])) l.push(`« ${k} » doit être un bloc.`); if (l.length) return l;
+  for (const k of ['tempo', 'bassin', 'dos', 'mains', 'jambes', 'muscles', 'charge', 'camera', 'droite']) if (f[k] !== undefined && !obj(f[k])) l.push(`« ${k} » doit être un bloc.`); if (l.length) return l;
   if (!/^[a-z0-9-]{2,60}$/.test(f.cle)) l.push('cle : lettres minuscules, chiffres et tirets'); if (typeof f.nom !== 'string' || f.nom.length > 120) l.push('nom : texte de 120 caractères au plus');
   for (const [k, t] of [['geste', 'gestes'], ['position', 'positions']]) if (f[k] && !Object.hasOwn(CARTE[t], f[k])) l.push(`${k} : ${Object.keys(CARTE[t]).join(', ')}`);
   for (const k of ['depart', 'aller', 'arrivee', 'retour']) if (f.tempo[k] === undefined) l.push(`Le rythme « ${k} » est absent.`);
-  const va = (o, p) => { for (const [k, v] of Object.entries(o)) { const c = p ? `${p}.${k}` : k; if (!p && PIECES[k]) continue; if (obj(v)) va(v, c); else { const m = fauteValeur(f, c, v); if (m) l.push(m); } } }; va(f, '');
-  for (const k of ['principaux', 'secondaires']) { const m = f.muscles[k]; if (m !== undefined && !Array.isArray(m)) l.push(`muscles.${k} : une liste`); else for (const x of m || []) if (!connu(x)) l.push(`muscle inconnu « ${x} » : ${Object.keys(GROUPES).join(', ')}`); }
+  const va = (o, p) => { for (const [k, v] of Object.entries(o)) { const c = p ? `${p}.${k}` : k; if ((!p && PIECES[k]) || c === 'droite.muscles') continue; if (obj(v)) va(v, c); else { const m = fauteValeur(f, c, v); if (m) l.push(m); } } }; va(f, '');
+  for (const [p, M] of [['muscles', f.muscles], ['droite.muscles', f.droite?.muscles]]) for (const k of ['principaux', 'secondaires']) { const m = M?.[k]; if (m !== undefined && !Array.isArray(m)) l.push(`${p}.${k} : une liste`); else for (const x of m || []) if (!connu(x)) l.push(`muscle inconnu « ${x} » : ${Object.keys(GROUPES).join(', ')}`); }
   if (f.materiel !== undefined && !Array.isArray(f.materiel)) l.push('materiel : une liste'); else for (const m of f.materiel || []) {
     if (m?.type === 'machine') { if (m.pieces) { const x = fautePieces(m.pieces); if (x) l.push(x); } else if (!Object.hasOwn(MACHINES, m.cle)) l.push(`machine inconnue « ${m.cle} » : ${Object.keys(MACHINES).join(', ') || 'aucune enregistrée'}`); continue; }
     if (!Object.hasOwn(MATERIEL, m?.type)) { l.push(`matériel inconnu « ${m?.type} » : ${Object.keys(MATERIEL).join(', ')}, machine`); continue; }
@@ -81,7 +84,7 @@ export function fautes(f) {
 /** Écritures courtes acceptées pour le matériel : "halteres", ["barre", "banc"], ou une clé de machine. */
 export const litMateriel = (m) => [].concat(m).map((x) => (typeof x !== 'string' ? x : Object.hasOwn(MACHINES, x) ? { type: 'machine', cle: x } : { type: x }));
 /** Chemins changés qui ne servent à rien dans cette fiche (par exemple le pli du coude quand les mains tiennent une barre). */
-export const sansEffet = (f, chemins) => chemins.filter((c) => { const r = regleDe(f, c); return r?.si && lit(f, c) !== undefined && !r.si(f); });
+export const sansEffet = (f, chemins) => chemins.filter((c) => { const r = regleDe(f, c); return r?.si && lit(f, c) !== undefined && !r.si(PROPRES.test(c) ? vueDroite(f) : f); });
 const TENUS = ['barre', 'halteres', 'machine', 'poulie-haute', 'barre-traction', 'leg-extension'], tenus = (f) => (f.materiel || []).map((m) => m.type).filter((t) => TENUS.includes(t));
 /** Fiches terminées les plus proches d'une demande, la meilleure d'abord : geste, puis matériel tenu, puis posture. */
 export const modeles = (fiches, { geste, position, materiel }) => { const v = materiel && tenus({ materiel }); return fiches.map((f) => ({ f, s: (geste && f.geste === geste ? 6 : 0) + (position && f.position === position ? 2 : 0) + (v?.length && v.some((t) => tenus(f).includes(t)) ? 3 : 0) })).filter((x) => x.s).sort((a, b) => b.s - a.s); };

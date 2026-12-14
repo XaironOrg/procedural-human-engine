@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { deflateSync } from 'node:zlib';
 import { activation } from '../moteur/muscles.js';
+import { cote as reglesDuCote } from '../moteur/mouvement.js';
 
 const CRC = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
 const crc = (b) => { let c = ~0; for (const x of b) c = CRC[(c ^ x) & 255] ^ (c >>> 8); return ~c >>> 0; };
@@ -14,7 +15,7 @@ const COULEUR = { mousse: [72, 77, 83], cadre: [140, 146, 153], caoutchouc: [44,
 
 /** Planche PNG : une vignette par position du geste (0 départ … 1 arrivée). */
 export function croquis(mv, mat, f, { poses = [0, 0.5, 1], azimut = f.camera?.azimut ?? 40, hauteur = f.camera?.hauteur ?? 10, cote = 320 } = {}) {
-  const c = mv.c, d = c.d, act = activation(f.muscles), actZone = d.zones.map((z) => act[z] || 0), a = THREE.MathUtils.degToRad(azimut), h = THREE.MathUtils.degToRad(hauteur);
+  const c = mv.c, d = c.d, act = activation(f.muscles), actD = activation(reglesDuCote(f, '.R').muscles), actZone = d.zones.map((z) => act[z] || 0), actDroite = d.zones.map((z) => actD[z] || 0), a = THREE.MathUtils.degToRad(azimut), h = THREE.MathUtils.degToRad(hauteur);
   const vers = [Math.sin(a) * Math.cos(h), Math.sin(h), Math.cos(a) * Math.cos(h)], dr = [Math.cos(a), 0, -Math.sin(a)], ht = [-Math.sin(a) * Math.sin(h), Math.cos(h), -Math.cos(a) * Math.sin(h)];
   const proj = (x, y, z, o, i) => { o[i] = x * dr[0] + z * dr[2]; o[i + 1] = x * ht[0] + y * ht[1] + z * ht[2]; o[i + 2] = x * vers[0] + y * vers[1] + z * vers[2]; };
   const noms = new Map(Object.entries(mat.m).map(([k, m]) => [m, COULEUR[k]])), b = [9, -9, 9, -9]; mat.prepare(mv);
@@ -35,7 +36,7 @@ export function croquis(mv, mat, f, { poses = [0, 0.5, 1], azimut = f.camera?.az
         const x0 = (P[i] - cx) * ech + S / 2, y0 = S / 2 - (P[i + 1] - cy) * ech, x1 = (P[j] - cx) * ech + S / 2, y1 = S / 2 - (P[j + 1] - cy) * ech, x2 = (P[l] - cx) * ech + S / 2, y2 = S / 2 - (P[l + 1] - cy) * ech, aire = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0); if (aire >= 0) continue; // face arrière
         const ux = P[j] - P[i], uy = P[j + 1] - P[i + 1], uz = P[j + 2] - P[i + 2], vx = P[l] - P[i], vy = P[l + 1] - P[i + 1], vz = P[l + 2] - P[i + 2], nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, nn = Math.hypot(nx, ny, nz) || 1;
         let lum = 0.5 + 0.55 * Math.max(0, (nx * L[0] + ny * L[1] + nz * L[2]) / nn), rgb = o.rgb;
-        if (o.corps) { const s = i / 3, z = d.zone[s], v = z === 255 ? 0 : actZone[z]; rgb = v > 0.5 ? [226, 28, 26] : v > 0 ? [232, 138, 122] : [186, 190, 194]; if (z === 255 || d.bord[s] < 40) lum *= 0.8; }
+        if (o.corps) { const s = i / 3, z = d.zone[s], v = z === 255 ? 0 : (d.P[i] < 0 ? actDroite : actZone)[z]; rgb = v > 0.5 ? [226, 28, 26] : v > 0 ? [232, 138, 122] : [186, 190, 194]; if (z === 255 || d.bord[s] < 40) lum *= 0.8; }
         const c0 = Math.min(255, rgb[0] * lum), c1 = Math.min(255, rgb[1] * lum), c2 = Math.min(255, rgb[2] * lum);
         const xa = Math.max(0, Math.floor(Math.min(x0, x1, x2))), xb = Math.min(S - 1, Math.ceil(Math.max(x0, x1, x2))), ya = Math.max(0, Math.floor(Math.min(y0, y1, y2))), yb = Math.min(S - 1, Math.ceil(Math.max(y0, y1, y2)));
         for (let y = ya; y <= yb; y++) for (let x = xa; x <= xb; x++) {

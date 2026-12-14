@@ -1,0 +1,72 @@
+{
+  "cle": "barbell-split-squat",
+  "catalogue": 37,
+  "nom": "Fente statique à la barre",
+  "geste": "squat",
+  "position": "debout",
+  "effort": "retour",
+  "tempo": {
+    "depart": 0.4,
+    "aller": 2,
+    "arrivee": 0.2,
+    "retour": 1.5
+  },
+  "equilibre": true,
+  "bassin": {
+    "y": [1, 0.68],
+    "z": 0,
+    "angle": [4, 10]
+  },
+  "dos": {
+    "flexion": [0, 2],
+    "tete": [0, -4],
+    "omoplates": -18
+  },
+  "mains": {
+    "mode": "prise",
+    "largeur": 0.36,
+    "prise": 0,
+    "poignet": -20,
+    "coudes": {
+      "x": 0.35,
+      "y": -1,
+      "z": -0.25
+    }
+  },
+  "jambes": {
+    "mode": "pose",
+    "ecart": 0.15,
+    "avance": 0.3,
+    "hauteur": 0,
+    "ouverture": 6,
+    "genoux": 6
+  },
+  "charge": {
+    "sur": "dos",
+    "kg": 60
+  },
+  "materiel": [
+    {
+      "type": "barre"
+    }
+  ],
+  "muscles": {
+    "principaux": ["quadriceps", "fessiers"],
+    "secondaires": ["ischios", "adducteurs", "mollets"]
+  },
+  "camera": {
+    "azimut": 70,
+    "hauteur": 10
+  },
+  "droite": {
+    "jambes": {
+      "avance": -0.3,
+      "talon": [50, 60],
+      "ouverture": 4
+    },
+    "muscles": {
+      "principaux": ["quadriceps", "flechisseurs-hanche"],
+      "secondaires": []
+    }
+  }
+}
