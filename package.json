@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "start": "node outils/build.mjs && node ia/serveur.mjs",
+    "mcp": "node ia/mcp.mjs",
+    "controle": "node outils/controle.mjs",
     "build": "node outils/build.mjs",
     "test": "node --test tests/*.test.mjs"
   },

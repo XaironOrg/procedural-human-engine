@@ -87,7 +87,7 @@ export class Rendu {
   mesure() {
     const b = new THREE.Box3(), coins = (this.points = []); this.materiel.prepare(this.mouvement);
     for (const p of [0, 0.5, 1]) {
-      const e = this.mouvement.pose(p); this.materiel.maj(e); const l = [this.corps.pos('head').add(V(0, 0.2, 0.06)), this.corps.pos('head').add(V(0, 0.2, -0.1)), e.charge || V(0, 1, 0)];
+      const e = this.mouvement.pose(p); this.materiel.maj(e); const t = this.corps.pos('head'), haut = t.clone().sub(this.corps.pos('neck01')).normalize(), l = [t.clone().addScaledVector(haut, 0.21).add(V(0, 0.06, 0.06)), t.clone().addScaledVector(haut, 0.21).add(V(0, -0.06, -0.06)), t.clone().addScaledVector(haut, 0.1).add(V(0, 0, 0.13)), t.clone().addScaledVector(haut, 0.1).add(V(0, 0, -0.1)), e.charge || V(0, 1, 0)];
       for (const k of Object.values(e.cotes)) l.push(k.hanche, k.genou, k.cheville, k.avantPied, k.epaule, k.coude, k.poignet, k.prise); for (const q of l) { b.expandByPoint(q); coins.push(q.clone()); }
       this.materiel.groupe.traverse((o) => { if (!o.isMesh) return; o.geometry.boundingBox || o.geometry.computeBoundingBox(); const g = o.geometry.boundingBox; for (let i = 0; i < 8; i++) { const q = V(i & 1 ? g.max.x : g.min.x, i & 2 ? g.max.y : g.min.y, i & 4 ? g.max.z : g.min.z).applyMatrix4(o.matrixWorld); b.expandByPoint(q); coins.push(q); } });
     }

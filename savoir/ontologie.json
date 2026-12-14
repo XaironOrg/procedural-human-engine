@@ -106,6 +106,7 @@
    "uberon": "UBERON:0002380",
    "actions": {
     "omoplate-elevation": 1,
+    "omoplate-abaissement": 1,
     "omoplate-retraction": 1
    },
    "zones": {
@@ -509,9 +510,6 @@
     "genou-extension",
     "hanche-extension"
    ],
-   "modeles": [
-    "squat-barre"
-   ],
    "mots": [
     "squat",
     "fente",
@@ -529,9 +527,6 @@
     "genou-extension",
     "hanche-extension"
    ],
-   "modeles": [
-    "machine-leg-press"
-   ],
    "mots": [
     "presse a cuisses",
     "leg press",
@@ -543,9 +538,6 @@
    "actions": [
     "hanche-extension",
     "buste-extension"
-   ],
-   "modeles": [
-    "souleve-de-terre"
    ],
    "mots": [
     "souleve",
@@ -565,11 +557,6 @@
     "epaule-adduction-horizontale",
     "coude-extension"
    ],
-   "modeles": [
-    "developpe-couche-barre",
-    "machine-chest-press",
-    "pompe"
-   ],
    "mots": [
     "developpe couche",
     "bench press",
@@ -586,9 +573,6 @@
     "epaule-flexion",
     "epaule-abduction",
     "coude-extension"
-   ],
-   "modeles": [
-    "developpe-epaules-barre"
    ],
    "mots": [
     "developpe epaules",
@@ -615,10 +599,6 @@
     "omoplate-retraction",
     "coude-flexion"
    ],
-   "modeles": [
-    "rowing-barre",
-    "machine-seated-cable-row"
-   ],
    "mots": [
     "rowing",
     "row",
@@ -631,10 +611,6 @@
     "epaule-adduction",
     "epaule-extension",
     "coude-flexion"
-   ],
-   "modeles": [
-    "tirage-poitrine",
-    "traction"
    ],
    "mots": [
     "traction",
@@ -650,9 +626,6 @@
    "actions": [
     "coude-flexion"
    ],
-   "modeles": [
-    "curl-barre"
-   ],
    "mots": [
     "curl"
    ]
@@ -661,9 +634,6 @@
    "nom": "Tendre les genoux",
    "actions": [
     "genou-extension"
-   ],
-   "modeles": [
-    "leg-extension"
    ],
    "mots": [
     "leg extension"
@@ -675,9 +645,6 @@
     "epaule-abduction",
     "epaule-flexion"
    ],
-   "modeles": [
-    "elevations-laterales"
-   ],
    "mots": [
     "elevation",
     "raise"
@@ -688,7 +655,6 @@
    "actions": [
     "genou-flexion"
    ],
-   "modeles": [],
    "mots": [
     "leg curl",
     "nordic"
@@ -699,7 +665,6 @@
    "actions": [
     "hanche-extension"
    ],
-   "modeles": [],
    "mots": [
     "hip thrust",
     "pont",
@@ -715,7 +680,6 @@
    "actions": [
     "hanche-abduction"
    ],
-   "modeles": [],
    "mots": [
     "abduction de hanche",
     "hip abduction",
@@ -729,7 +693,6 @@
    "actions": [
     "hanche-adduction"
    ],
-   "modeles": [],
    "mots": [
     "adduction",
     "copenhague"
@@ -740,7 +703,6 @@
    "actions": [
     "cheville-extension"
    ],
-   "modeles": [],
    "mots": [
     "mollet",
     "calf",
@@ -754,7 +716,6 @@
    "actions": [
     "coude-extension"
    ],
-   "modeles": [],
    "mots": [
     "triceps",
     "extension coude",
@@ -771,7 +732,6 @@
    "actions": [
     "epaule-adduction-horizontale"
    ],
-   "modeles": [],
    "mots": [
     "ecarte",
     "fly",
@@ -785,7 +745,6 @@
     "epaule-abduction-horizontale",
     "omoplate-retraction"
    ],
-   "modeles": [],
    "mots": [
     "oiseau",
     "reverse fly",
@@ -798,7 +757,6 @@
    "actions": [
     "epaule-extension"
    ],
-   "modeles": [],
    "mots": [
     "pullover",
     "pull over",
@@ -811,7 +769,6 @@
    "actions": [
     "omoplate-elevation"
    ],
-   "modeles": [],
    "mots": [
     "shrug",
     "haussement"
@@ -822,7 +779,6 @@
    "actions": [
     "epaule-rotation-externe"
    ],
-   "modeles": [],
    "mots": [
     "rotation externe",
     "external rotation",
@@ -834,7 +790,6 @@
    "actions": [
     "buste-flexion"
    ],
-   "modeles": [],
    "mots": [
     "crunch",
     "sit-up",
@@ -853,7 +808,6 @@
    "actions": [
     "buste-rotation"
    ],
-   "modeles": [],
    "mots": [
     "rotation du buste",
     "russian twist",
@@ -867,7 +821,6 @@
    "actions": [
     "buste-flexion"
    ],
-   "modeles": [],
    "mots": [
     "gainage",
     "planche",
@@ -886,7 +839,6 @@
     "poignet-flexion",
     "poignet-extension"
    ],
-   "modeles": [],
    "mots": [
     "poignet",
     "wrist"
@@ -895,7 +847,6 @@
   "etirement": {
    "nom": "Étirer",
    "actions": [],
-   "modeles": [],
    "mots": [
     "etirement",
     "stretch",
@@ -908,7 +859,6 @@
     "buste-extension",
     "hanche-extension"
    ],
-   "modeles": [],
    "mots": [
     "extension lombaire",
     "back extension",
@@ -921,7 +871,6 @@
    "actions": [
     "buste-inclinaison"
    ],
-   "modeles": [],
    "mots": [
     "flexion laterale",
     "side bend"
@@ -933,7 +882,6 @@
     "epaule-flexion",
     "coude-extension"
    ],
-   "modeles": [],
    "mots": [
     "dips"
    ]
@@ -945,7 +893,6 @@
     "hanche-extension",
     "epaule-abduction"
    ],
-   "modeles": [],
    "mots": [
     "arrache",
     "snatch",
@@ -959,32 +906,25 @@
  },
  "positions": {
   "debout": {
-   "nom": "Debout",
-   "modele": "curl-barre"
+   "nom": "Debout"
   },
   "penche": {
-   "nom": "Buste penché, debout",
-   "modele": "rowing-barre"
+   "nom": "Buste penché, debout"
   },
   "assis": {
-   "nom": "Assis, buste libre",
-   "modele": "machine-seated-cable-row"
+   "nom": "Assis, buste libre"
   },
   "assis-dossier": {
-   "nom": "Assis contre un dossier",
-   "modele": "machine-chest-press"
+   "nom": "Assis contre un dossier"
   },
   "allonge": {
-   "nom": "Allongé sur le dos, sur un banc",
-   "modele": "developpe-couche-barre"
+   "nom": "Allongé sur le dos, sur un banc"
   },
   "suspendu": {
-   "nom": "Suspendu à une barre",
-   "modele": "traction"
+   "nom": "Suspendu à une barre"
   },
   "appui-sol": {
-   "nom": "En appui sur les mains et les pieds",
-   "modele": "pompe"
+   "nom": "En appui sur les mains et les pieds"
   }
  },
  "resistances": {

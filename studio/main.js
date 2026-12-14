@@ -2,15 +2,18 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import octets from '../moteur/corps.bin.gz';
-import { FICHES, CSV } from 'donnees';
+import { FICHES, LES_MACHINES, CSV } from 'donnees';
 import { lire } from '../moteur/corps.js'; import { Rendu } from '../moteur/rendu.js'; import { exporte } from '../moteur/video.js'; import { controle } from '../moteur/biomeca.js';
-import { duree, val } from '../moteur/mouvement.js'; import { MATERIEL } from '../moteur/materiel.js'; import { GROUPES } from '../moteur/muscles.js';
+import { duree, val } from '../moteur/mouvement.js'; import { MATERIEL, MACHINES } from '../moteur/materiel.js'; import { CARTE, GROUPES, ZONES, ACTIONS, nomMuscle, attendus, connu } from '../moteur/muscles.js';
 import { GESTE, CHARGE } from './reglages.js'; import { copie, litCatalogue, sansAccent, lit, ecrit, regle, anime, brouillon, manque } from './atelier.js';
 
-const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], H = (nom, props = {}, ...enfants) => { const e = document.createElement(nom); for (const [k, v] of Object.entries(props)) if (k.startsWith('on')) e[k] = v; else if (v !== undefined && v !== false) e.setAttribute(k, v === true ? '' : v); e.append(...enfants.filter((x) => x !== undefined && x !== null && x !== false)); return e; };
-const CATALOGUE = litCatalogue(CSV), PRETES = new Map(FICHES.map((f) => [f.cle, f])), parFiche = new Map(FICHES.map((f) => [f.catalogue, f])), cleDe = (ex) => parFiche.get(ex.id)?.cle || ex.cle;
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], H = (nom, props = {}, ...enfants) => { const e = document.createElement(nom); for (const [k, v] of Object.entries(props)) if (k.startsWith('on')) e[k] = v; else if (k.startsWith('aria-')) e.setAttribute(k, String(v)); else if (v !== undefined && v !== false) e.setAttribute(k, v === true ? '' : v); e.append(...enfants.filter((x) => x !== undefined && x !== null && x !== false)); return e; };
+for (const m of LES_MACHINES) MACHINES[m.cle] = m;
+const CATALOGUE = litCatalogue(CSV), IDS = new Set(CATALOGUE.map((e) => e.id)), PRETES = new Map(), parFiche = new Map(), cleDe = (ex) => parFiche.get(ex.id) || ex.cle;
+const range = (l) => { for (const f of l) { PRETES.set(f.cle, f); if (f.catalogue) parFiche.set(f.catalogue, f.cle); } }; range(FICHES);
+const direct = { la: false, vu: new Map(), attend: new Map() }; // relié à l'atelier local : voir « Mode direct »
 const CLE = 'phe.studio.1'; let garde = {}; try { garde = JSON.parse(localStorage.getItem(CLE)) || {}; } catch { /* stockage indisponible */ }
-const sauve = () => { try { localStorage.setItem(CLE, JSON.stringify(garde)); } catch { mot('Enregistrement impossible ici : télécharge la fiche pour la garder.'); } };
+const sauve = () => { if (direct.la) return; try { localStorage.setItem(CLE, JSON.stringify(garde)); } catch { mot('Enregistrement impossible ici : télécharge la fiche pour la garder.'); } };
 let minuteur; const mot = (t) => { const m = $('#mot'); m.textContent = t; m.classList.add('la'); clearTimeout(minuteur); minuteur = setTimeout(() => m.classList.remove('la'), 3200); };
 
 const rendu = new Rendu(await lire(octets), $('#toile')), orbite = new OrbitControls(rendu.cam, $('#toile')); Object.assign(orbite, { enablePan: true, minDistance: 1, maxDistance: 14, maxPolarAngle: 1.62, zoomSpeed: 0.8 });
@@ -21,26 +24,26 @@ function ouvre(f, { neuf = true } = {}) {
   E.f = copie(f); if (neuf) { E.passe = []; E.futur = []; E.x = 0; E.libre = false; E.joue = !matchMedia('(prefers-reduced-motion:reduce)').matches; }
   applique({ cadre: neuf }); titre(); volet(); if (neuf) liste(); E.f && history.replaceState(null, '', '#' + E.f.cle);
 }
-function choisit(ex) { const c = cleDe(ex); ouvre(garde[c] || PRETES.get(c) || brouillon(ex, FICHES, CATALOGUE)); if (innerWidth <= 900) ecran('vue'); }
+function choisit(ex) { if (ex.f) { ouvre(garde[ex.cle] || ex.f); if (innerWidth <= 900) ecran('vue'); return; } const c = cleDe(ex); ouvre(garde[c] || PRETES.get(c) || brouillon(ex, [...PRETES.values()], CATALOGUE)); if (innerWidth <= 900) ecran('vue'); }
 /** Recalcule la posture après un changement. */
 function applique({ cadre = false } = {}) {
   try { rendu.charge(E.f); if (cadre || !E.libre) vue('fiche'); montre(); } catch (e) { console.error(e); mot('Ce réglage rend le geste impossible. Annule avec ↶.'); }
   frisePhases(); clearTimeout(applique.t); applique.t = setTimeout(verifie, 220);
 }
-function verifie() { if (E.export) return; try { E.bilan = controle(rendu.mouvement, rendu.materiel, E.f); } catch (e) { console.error(e); E.bilan = null; } montre(); verdict(); if (E.onglet === 'controles') volet(); }
+function verifie() { if (E.export) return; try { E.bilan = controle(rendu.mouvement, rendu.materiel, E.f); } catch (e) { console.error(e); E.bilan = null; } montre(); verdict(); if (E.onglet === 'controles' || E.onglet === 'muscles') volet(); }
 /** Change la fiche : garde l'ancienne version pour « Annuler », enregistre, redessine. */
 let serie = 0; function change(fn, { groupe, redessine = false } = {}) {
   const avant = copie(E.f); fn(E.f); if (JSON.stringify(avant) === JSON.stringify(E.f)) return;
   if (!groupe || groupe !== change.g || performance.now() - serie > 900) { E.passe.push(avant); if (E.passe.length > 100) E.passe.shift(); } change.g = groupe; serie = performance.now(); E.futur = []; consigne(); applique(); if (redessine) volet(); titre();
 }
-function consigne() { const nouveau = !garde[E.f.cle]; garde[E.f.cle] = copie(E.f); clearTimeout(consigne.t); consigne.t = setTimeout(sauve, 250); if (nouveau) liste(); }
+function consigne() { const nouveau = !garde[E.f.cle]; garde[E.f.cle] = copie(E.f); clearTimeout(consigne.t); consigne.t = setTimeout(sauve, 250); if (direct.la) envoie(E.f); if (nouveau) liste(); }
 function recule(de, vers) { if (!de.length) return; vers.push(copie(E.f)); E.f = de.pop(); change.g = null; consigne(); applique(); titre(); volet(); }
 const exo = () => CATALOGUE.find((e) => e.id === E.f.catalogue);
 
 function titre() {
-  const f = E.f, ex = exo(), noms = (l) => l.map((g) => GROUPES[g].nom.toLowerCase()).join(', '), pret = PRETES.has(f.cle); $('#titre').textContent = f.nom; $('#sous').replaceChildren(...(f.muscles.principaux.length ? [H('span', { class: 'r' }, 'En rouge : '), noms(f.muscles.principaux)] : ['Aucun muscle choisi']));
-  $('#annule').disabled = !E.passe.length; $('#refait').disabled = !E.futur.length; $('#efface').disabled = !garde[f.cle]; const b = $('#bandeau'); b.hidden = pret || f.etat !== 'brouillon';
-  if (!b.hidden) b.replaceChildren(`Brouillon : le geste vient de « ${f.base} » et reste à régler. Muscles du catalogue : ${ex?.muscles_principaux || 'non indiqués'}.`, H('button', { onclick: () => { if (!E.bilan?.ok) return mot('Corrige d’abord les erreurs de l’onglet Contrôles.'); change((g) => { g.etat = 'regle'; }); liste(); } }, 'Le geste est réglé'));
+  const f = E.f, ex = exo(), noms = (l) => l.map((g) => nomMuscle(g).toLowerCase()).join(', '), pret = PRETES.has(f.cle); $('#titre').textContent = f.nom; $('#sous').replaceChildren(...(f.muscles.principaux.length ? [H('span', { class: 'r' }, 'En rouge : '), noms(f.muscles.principaux)] : ['Aucun muscle choisi']));
+  $('#annule').disabled = !E.passe.length; $('#refait').disabled = !E.futur.length; $('#efface').disabled = !garde[f.cle]; const b = $('#bandeau'); b.hidden = (pret && !(direct.la && garde[f.cle])) || f.etat !== 'brouillon';
+  if (!b.hidden) b.replaceChildren(f.base ? `Brouillon : le geste vient de « ${f.base} » et reste à régler.` : 'Brouillon.', ex ? ` Muscles du catalogue : ${ex.muscles_principaux || 'non indiqués'}.` : '', H('button', { onclick: () => { if (!E.bilan?.ok) return mot('Corrige d’abord les erreurs de l’onglet Contrôles.'); if (direct.la) return termine(); change((g) => { g.etat = 'regle'; }); liste(); } }, 'Le geste est réglé'));
 }
 
 /* ---------- Image et temps ---------- */
@@ -57,7 +60,7 @@ let avant = performance.now(); function image(t) {
 }
 let bouge = false, finBouge; const remue = () => { bouge = true; clearTimeout(finBouge); finBouge = setTimeout(() => { bouge = false; E.sale = true; }, 180); E.sale = true; };
 orbite.addEventListener('start', () => { E.libre = true; }); orbite.addEventListener('change', remue); new ResizeObserver(() => { E.sale = true; }).observe($('#vue'));
-function vue(v) { const c = v === 'fiche' ? E.f.camera : { azimut: +v, hauteur: 6 }; rendu.cam.aspect = $('#vue').clientWidth / Math.max(1, $('#vue').clientHeight) || 1; rendu.cam.updateProjectionMatrix(); orbite.target.copy(rendu.cadre(c, 1.12)); orbite.update(); E.libre = v !== 'fiche'; E.sale = true; }
+function vue(v) { const c = v === 'fiche' ? E.f.camera : { azimut: +v, hauteur: 6 }; rendu.cam.aspect = $('#vue').clientWidth / Math.max(1, $('#vue').clientHeight) || 1; rendu.cam.updateProjectionMatrix(); const tel = innerWidth <= 900; orbite.target.copy(rendu.cadre(c, tel ? 1.26 : 1.12)); if (tel) { /* place pour les boutons de vue */ const d = rendu.cam.position.distanceTo(orbite.target) * 0.022; orbite.target.y -= d; rendu.cam.position.y -= d; } orbite.update(); E.libre = v !== 'fiche'; E.sale = true; }
 
 /* ---------- Poignées à tirer dans la vue ---------- */
 const CHARGE_LIBRE = ['libre', 'tronc', 'bassin', 'bras'], rayon = new THREE.Raycaster();
@@ -85,28 +88,37 @@ function ligne(r, f = E.f, racine = '') {
   rafraichit(); lignes.push(rafraichit); return H('div', { class: 'g' }, H('div', { class: 'h' }, H('label', { for: id }, r.n), nombre, H('span', { class: 'u' }, r.u), b), curseur);
 }
 const bloc = (s) => [H('h2', {}, s.titre), ...s.l.filter((r) => !r.si || r.si(E.f)).map((r) => ligne(r))];
+const deplie = new Set(), nb = (x) => Math.abs(x).toLocaleString('fr-FR');
 const ONGLETS = {
-  geste: () => [H('p', { class: 'aide' }, 'Choisis Départ, Milieu ou Arrivée sous la vue, puis règle. « Bouge » : la valeur change pendant le geste.'), ...GESTE.flatMap(bloc)],
+  geste: () => [H('p', { class: 'aide' }, 'Choisis Départ, Milieu ou Arrivée sous la vue, puis règle. « Bouge » : la valeur change pendant le geste.'), H('h2', {}, 'Famille'), ...[['geste', 'Geste', CARTE.gestes], ['position', 'Position', CARTE.positions]].map(([c, n, o]) => ligne({ c, n, options: [['', 'À choisir'], ...Object.entries(o).map(([k, x]) => [k, x.nom])] })), ...GESTE.flatMap(bloc)],
   materiel: () => {
-    const s = H('select', { 'aria-label': 'Ajouter un matériel', onchange: () => { const t = s.value; if (t) change((f) => { (f.materiel ||= []).push({ type: t }); if ((t === 'barre' || t === 'halteres') && !f.charge) f.charge = { sur: t === 'barre' ? 'libre' : 'mains', kg: 20, ...(t === 'barre' ? { y: 1, z: 0.3 } : {}) }; }, { redessine: true }); } }, H('option', { value: '' }, 'Ajouter un matériel'), ...Object.entries(MATERIEL).map(([t, m]) => H('option', { value: t }, m.nom)));
-    return [...(E.f.charge ? bloc(CHARGE) : []), H('h2', {}, 'Matériel'), ...(E.f.materiel || []).map((m, i) => H('div', { class: 'piece' }, H('div', { class: 'h' }, H('b', {}, MATERIEL[m.type]?.nom || m.type), H('button', { onclick: () => change((f) => { f.materiel.splice(i, 1); }, { redessine: true }) }, 'Retirer')), ...Object.entries(MATERIEL[m.type]?.champs || {}).map(([k, [n, d, min, max, pas]]) => ligne({ c: `materiel.${i}.${k}`, n, min, max, pas, d, u: pas === 1 ? '°' : 'm', fixe: true })))), H('div', { class: 'piece' }, s)];
+    const s = H('select', { 'aria-label': 'Ajouter un matériel', onchange: () => { const [t, cle] = s.value.split(':'); if (t) change((f) => { (f.materiel ||= []).push(cle ? { type: t, cle } : { type: t }); if ((t === 'barre' || t === 'halteres') && !f.charge) f.charge = { sur: t === 'barre' ? 'libre' : 'mains', kg: 20, ...(t === 'barre' ? { y: 1, z: 0.3 } : {}) }; }, { redessine: true }); } }, H('option', { value: '' }, 'Ajouter un matériel'), H('optgroup', { label: 'Matériel réglable' }, ...Object.entries(MATERIEL).map(([t, m]) => H('option', { value: t }, m.nom))), H('optgroup', { label: 'Machines' }, ...Object.values(MACHINES).map((m) => H('option', { value: `machine:${m.cle}` }, m.nom))));
+    return [...(E.f.charge ? bloc(CHARGE) : []), H('h2', {}, 'Matériel'), ...(E.f.materiel || []).map((m, i) => H('div', { class: 'piece' }, H('div', { class: 'h' }, H('b', {}, m.type === 'machine' ? m.nom || MACHINES[m.cle]?.nom || m.cle : MATERIEL[m.type]?.nom || m.type), H('button', { onclick: () => change((f) => { f.materiel.splice(i, 1); }, { redessine: true }) }, 'Retirer')), ...Object.entries(MATERIEL[m.type]?.champs || {}).map(([k, [n, d, min, max, pas]]) => ligne({ c: `materiel.${i}.${k}`, n, min, max, pas, d, u: pas === 1 ? '°' : 'm', fixe: true })))), H('div', { class: 'piece' }, s)];
   },
-  muscles: () => [H('p', { class: 'aide' }, 'Rouge : muscle principal. Rose : muscle qui aide.'), ...Object.entries(GROUPES).map(([g, { nom }]) => { const n = E.f.muscles.principaux.includes(g) ? 2 : E.f.muscles.secondaires.includes(g) ? 1 : 0; return H('div', { class: 'mus' }, H('span', {}, nom), H('div', { class: 'segments', role: 'group', 'aria-label': nom }, ...[[0, 'Non'], [1, 'Aide'], [2, 'Principal']].map(([v, t]) => H('button', { 'data-s': v, 'aria-pressed': n === v, onclick: () => change((f) => { const m = f.muscles; for (const k of ['principaux', 'secondaires']) m[k] = m[k].filter((y) => y !== g); if (v) m[v === 2 ? 'principaux' : 'secondaires'].push(g); }, { redessine: true }) }, t)))); })],
+  muscles: () => {
+    const { principaux: P, secondaires: S } = E.f.muscles, dit = (l) => l.map((g) => nomMuscle(g).toLowerCase()).join(', ') || 'aucun', prend = (m) => change((f) => { f.muscles = copie(m); }, { redessine: true });
+    const rang = (g, nom, fin) => { const n = P.includes(g) ? 2 : S.includes(g) ? 1 : 0; return H('div', { class: fin ? 'mus fin' : 'mus' }, H('span', {}, nom), H('div', { class: 'segments', role: 'group', 'aria-label': nom }, ...[[0, 'Non'], [1, 'Aide'], [2, 'Principal']].map(([v, t]) => H('button', { 'data-s': v, 'aria-pressed': n === v, onclick: () => change((f) => { const m = f.muscles; for (const k of ['principaux', 'secondaires']) m[k] = (m[k] || []).filter((y) => y !== g); if (v) m[v === 2 ? 'principaux' : 'secondaires'].push(g); }, { redessine: true }) }, t)))); };
+    const idees = [[`Muscles connus pour ce geste`, E.f.geste && attendus(E.f.geste)], ['Muscles calculés', E.bilan?.muscles]].filter(([, m]) => m?.principaux.length);
+    return [H('p', { class: 'aide' }, 'Rouge : muscle principal. Rose : muscle qui aide.'), ...idees.map(([n, m]) => H('div', { class: 'idee' }, H('div', {}, H('b', {}, n), H('small', {}, `${dit(m.principaux)}${m.secondaires.length ? `. Aident : ${dit(m.secondaires)}` : ''}`)), H('button', { onclick: () => prend(m) }, 'Utiliser'))),
+      ...Object.entries(GROUPES).flatMap(([g, { nom, zones }]) => { const fines = zones.filter((z) => ZONES[z]), la = fines.filter((z) => P.includes(z) || S.includes(z)); return [rang(g, nom), fines.length > 1 && H('details', { class: 'fines', open: la.length > 0 || deplie.has(g), ontoggle: (e) => { e.target.open ? deplie.add(g) : deplie.delete(g); } }, H('summary', {}, 'Choisir une partie'), ...fines.map((z) => rang(z, ZONES[z], true)))].filter(Boolean); })];
+  },
   controles: () => { const b = E.bilan; if (!b) return [H('p', { class: 'aide' }, 'Calcul en cours…')]; const rang = { erreur: 0, attention: 1, ok: 2 }, max = Math.max(1, ...b.efforts.map((x) => x.valeur));
-    return [H('h2', {}, b.ok ? 'Le geste est possible' : 'À corriger'), H('ul', { class: 'ctl' }, ...[...b.controles].sort((x, y) => rang[x.niveau] - rang[y.niveau]).map((c) => H('li', { class: c.niveau }, c.titre, H('small', {}, c.detail)))), H('h2', {}, 'Effort estimé par muscle'), H('div', { class: 'eff' }, ...b.efforts.filter((x) => x.valeur > 0.03).flatMap((x) => [H('span', {}, GROUPES[x.groupe].nom), H('div', { class: x.maintien ? 'tient' : '', title: `${Math.round(x.valeur * 100)}` }, H('i', { style: `width:${Math.min(100, (x.valeur / max) * 100)}%` }))])), H('p', { class: 'aide' }, 'Rouge : le muscle bouge. Gris : il maintient. C’est un calcul simplifié, sans élan, pour comparer les muscles entre eux. Ce n’est pas une mesure.')]; },
+    return [H('h2', {}, b.ok ? 'Le geste est possible' : 'À corriger'), H('ul', { class: 'ctl' }, ...[...b.controles].sort((x, y) => rang[x.niveau] - rang[y.niveau]).map((c) => H('li', { class: c.niveau }, c.titre, H('small', {}, c.detail)))), H('h2', {}, 'Mouvement vu par le moteur'), H('p', { class: 'vu' }, Object.entries(b.actions).map(([k, v]) => `${ACTIONS[k]} ${Math.round(v)}°`).join(', ') || 'Aucun mouvement net'), H('h2', {}, 'Travail par répétition'), H('dl', { class: 'travail' }, ...[['Charge', `${nb(E.f.charge?.kg || 0)} kg`], ['Pour la charge', `${nb(b.travail.charge)} J`], ['Pour le corps', `${nb(b.travail.corps)} J`], ['Puissance', `${nb(b.travail.puissance)} W`]].map(([n, v]) => H('div', {}, H('dt', {}, n), H('dd', {}, v)))), H('h2', {}, 'Effort estimé par muscle'), H('div', { class: 'eff' }, ...b.efforts.filter((x) => x.valeur > 0.03).flatMap((x) => [H('span', {}, GROUPES[x.groupe].nom), H('div', { class: x.maintien ? 'tient' : '', title: `${Math.round(x.valeur * 100)}` }, H('i', { style: `width:${Math.min(100, (x.valeur / max) * 100)}%` }))])), H('p', { class: 'aide' }, 'Rouge : le muscle bouge. Gris : il maintient. C’est un calcul simplifié, sans élan, pour comparer les muscles entre eux. Ce n’est pas une mesure.')]; },
 };
 function volet() { const c = $('#contenu'), y = c.scrollTop, meme = c.dataset.o === E.onglet; lignes = []; c.replaceChildren(...ONGLETS[E.onglet]()); c.dataset.o = E.onglet; c.scrollTop = meme ? y : 0; $$('.onglets button').forEach((b) => b.setAttribute('aria-selected', b.dataset.o === E.onglet)); }
 function verdict() { const v = $('#verdict'), b = E.bilan; if (!b) { v.textContent = 'Geste impossible'; v.className = 'non'; return; } const e = b.controles.filter((c) => c.niveau === 'erreur').length, a = b.controles.filter((c) => c.niveau === 'attention').length; v.className = e ? 'non' : a ? 'att' : 'ok'; v.textContent = e ? `${e} erreur${e > 1 ? 's' : ''} à corriger` : a ? `Valide, ${a} point${a > 1 ? 's' : ''} à vérifier` : 'Geste valide'; }
 
 /* ---------- Liste des exercices ---------- */
-const F = { t: '', muscle: '', materiel: '', etat: 'tous' }, etatDe = (ex) => { const c = cleDe(ex); return PRETES.has(c) || garde[c]?.etat === 'regle' ? 'prets' : garde[c] ? 'brouillons' : 'faire'; };
+const F = { t: '', muscle: '', materiel: '', etat: 'tous' }, etatDe = (ex) => { const c = ex.f ? ex.cle : cleDe(ex); if (direct.la && garde[c]) return 'brouillons'; return PRETES.has(c) || garde[c]?.etat === 'regle' ? 'prets' : garde[c] ? 'brouillons' : 'faire'; };
 const options = (k) => [...new Set(CATALOGUE.flatMap((e) => e[k].split(/,\s*/)))].filter(Boolean).sort((a, b) => a.localeCompare(b, 'fr'));
 for (const [id, k, n] of [['#fMuscle', 'muscles_principaux', 'Tous les muscles'], ['#fMateriel', 'materiel', 'Tout le matériel']]) { const s = $(id); s.append(H('option', { value: '' }, n), ...options(k).map((o) => H('option', {}, o))); if (s.options[0]) s.options[0].value = ''; s.onchange = () => { F[id === '#fMuscle' ? 'muscle' : 'materiel'] = s.value; liste(); }; }
+const persos = () => [...new Map([...PRETES.values(), ...Object.values(garde)].filter((f) => !IDS.has(f.catalogue)).map((f) => [f.cle, f])).values()].map((f) => ({ f, cle: f.cle, nom_fr: f.nom, nom_en: '', muscles_principaux: f.muscles.principaux.map(nomMuscle).join(', '), materiel: 'Création' }));
 function liste() {
-  const mots = sansAccent(F.t).split(/\s+/).filter(Boolean), compte = { tous: CATALOGUE.length, prets: 0, brouillons: 0 }; for (const e of CATALOGUE) { const s = etatDe(e); if (s in compte) compte[s]++; }
+  const TOUS = [...CATALOGUE, ...persos()];
+  const mots = sansAccent(F.t).split(/\s+/).filter(Boolean), compte = { tous: TOUS.length, prets: 0, brouillons: 0 }; for (const e of TOUS) { const s = etatDe(e); if (s in compte) compte[s]++; }
   $('#fEtat').replaceChildren(...[['tous', 'Tous'], ['prets', `Prêts ${compte.prets}`], ['brouillons', `Brouillons ${compte.brouillons}`]].map(([v, n]) => H('button', { 'aria-pressed': F.etat === v, onclick: () => { F.etat = v; liste(); } }, n)));
-  const a = { prets: 0, brouillons: 1, faire: 2 }, l = CATALOGUE.filter((e) => (!F.muscle || e.muscles_principaux.split(/,\s*/).includes(F.muscle)) && (!F.materiel || e.materiel.split(/,\s*/).includes(F.materiel)) && (F.etat === 'tous' || etatDe(e) === F.etat) && mots.every((m) => (e.rech ??= sansAccent(`${e.nom_fr} ${e.nom_en}`)).includes(m))).sort((x, y) => a[etatDe(x)] - a[etatDe(y)] || x.nom_fr.localeCompare(y.nom_fr, 'fr'));
-  $('#exos').replaceChildren(...(l.length ? l.map((e) => { const s = etatDe(e); return H('li', {}, H('button', { 'aria-current': E.f?.cle === cleDe(e), onclick: () => choisit(e) }, s === 'prets' ? H('i', {}, 'Prêt') : s === 'brouillons' ? H('i', { class: 'b' }, 'Brouillon') : null, H('b', {}, e.nom_fr), H('small', {}, [e.materiel, e.muscles_principaux].filter(Boolean).join(' · ')))); }) : [H('li', { class: 'vide' }, 'Aucun exercice ne correspond. Enlève un filtre.')]));
+  const a = { prets: 0, brouillons: 1, faire: 2 }, l = TOUS.filter((e) => (!F.muscle || e.muscles_principaux.split(/,\s*/).includes(F.muscle)) && (!F.materiel || e.materiel.split(/,\s*/).includes(F.materiel)) && (F.etat === 'tous' || etatDe(e) === F.etat) && mots.every((m) => (e.rech ??= sansAccent(`${e.nom_fr} ${e.nom_en}`)).includes(m))).sort((x, y) => a[etatDe(x)] - a[etatDe(y)] || x.nom_fr.localeCompare(y.nom_fr, 'fr'));
+  $('#exos').replaceChildren(...(l.length ? l.map((e) => { const s = etatDe(e); return H('li', {}, H('button', { 'aria-current': E.f?.cle === (e.f ? e.cle : cleDe(e)), onclick: () => choisit(e) }, s === 'prets' ? H('i', {}, 'Prêt') : s === 'brouillons' ? H('i', { class: 'b' }, 'Brouillon') : null, H('b', {}, e.nom_fr), H('small', {}, [e.materiel, e.muscles_principaux].filter(Boolean).join(' · ')))); }) : [H('li', { class: 'vide' }, 'Aucun exercice ne correspond. Enlève un filtre.')]));
 }
 $('#cherche').oninput = (e) => { F.t = e.target.value; liste(); };
 
@@ -120,9 +132,9 @@ $('#annule').onclick = () => recule(E.passe, E.futur); $('#refait').onclick = ()
 addEventListener('keydown', (e) => { if ($('#export').open) return; if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? recule(E.futur, E.passe) : recule(E.passe, E.futur); } else if (e.key === ' ' && !e.target.closest('button,input,select,summary')) { e.preventDefault(); $('#lecture').click(); } });
 const telecharge = (blob, nom) => { const u = URL.createObjectURL(blob), a = H('a', { href: u, download: nom }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }, ferme = () => $('.menu').removeAttribute('open');
 document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.menu')) ferme(); });
-$('#enregistre').onclick = () => { ferme(); telecharge(new Blob([JSON.stringify(E.f, null, 2) + '\n'], { type: 'application/json' }), E.f.cle + '.json'); }; $('#ouvre').onclick = () => { ferme(); $('#fichier').click(); };
-$('#fichier').onchange = async (e) => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; let j; try { j = JSON.parse(await f.text()); } catch { return mot('Ce fichier n’est pas lisible.'); } const m = manque(j); if (m) return mot(m); j.muscles.principaux = (j.muscles.principaux || []).filter((g) => GROUPES[g]); j.muscles.secondaires = (j.muscles.secondaires || []).filter((g) => GROUPES[g]); j.camera ||= { azimut: 45, hauteur: 10 }; ouvre(j); consigne(); titre(); };
-$('#efface').onclick = () => { ferme(); const c = E.f.cle, av = copie(E.f); delete garde[c]; sauve(); const ex = exo(); ouvre(PRETES.get(c) || (ex ? brouillon(ex, FICHES, CATALOGUE) : FICHES[0])); if (E.f.cle === c) { E.passe = [av]; titre(); mot('Changements effacés. ↶ pour les retrouver.'); } };
+$('#enregistre').onclick = () => { ferme(); const f = copie(E.f); for (const m of f.materiel || []) if (m.type === 'machine' && !m.pieces) Object.assign(m, copie(MACHINES[m.cle])); /* la machine part avec la fiche */ telecharge(new Blob([JSON.stringify(f, null, 2) + '\n'], { type: 'application/json' }), E.f.cle + '.json'); }; $('#ouvre').onclick = () => { ferme(); $('#fichier').click(); };
+$('#fichier').onchange = async (e) => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; let j; try { j = JSON.parse(await f.text()); } catch { return mot('Ce fichier n’est pas lisible.'); } const m = manque(j); if (m) return mot(m); j.muscles.principaux ||= []; j.muscles.secondaires ||= []; j.camera ||= { azimut: 45, hauteur: 10 }; ouvre(j); consigne(); titre(); liste(); };
+$('#efface').onclick = () => { ferme(); const c = E.f.cle, av = copie(E.f); delete garde[c]; sauve(); if (direct.la) { clearTimeout(direct.attend.get(c)); direct.attend.delete(c); direct.vu.delete(c); poste('efface', { cle: c }).catch((x) => mot(x.message)); } const ex = exo(); ouvre(PRETES.get(c) || (ex ? brouillon(ex, [...PRETES.values()], CATALOGUE) : FICHES[0])); if (E.f.cle === c) { E.passe = [av]; titre(); mot('Changements effacés. ↶ pour les retrouver.'); } };
 
 /* ---------- Export ---------- */
 const dlg = $('#export'); let stop = false; const format = () => dlg.querySelector('[name=format]:checked').value.split('x').map(Number);
@@ -133,6 +145,23 @@ $('#xVideo').onclick = async () => { retient(); occupe(true); $('#avance').hidde
 const photo = (w, h, p) => { rendu.taille(w, h, 1); rendu.cadre(E.f.camera, 1.1); if (p !== undefined) rendu.pose(p, 0.9); rendu.dessine(2); return new Promise((r) => $('#toile').toBlob(r, 'image/png')); };
 $('#xImage').onclick = async () => { retient(); occupe(true); try { telecharge(await photo(...format()), `${E.f.cle}.png`); } finally { occupe(false); } };
 
+/* ---------- Mode direct : relié à l'atelier local (npm start), donc au LLM ---------- */
+const trie = (o) => (Array.isArray(o) ? o.map(trie) : o && typeof o === 'object' ? Object.fromEntries(Object.keys(o).sort().map((k) => [k, trie(o[k])])) : o), empreinte = (f) => JSON.stringify(trie({ ...f, etat: 0 }));
+async function poste(quoi, o) { const r = await fetch(`/api/${quoi}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(o) }), j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.erreur || 'L’atelier ne répond pas.'); return j; }
+/** Enregistre dans l'atelier, au calme : un seul envoi après une série de réglages. */
+function envoie(f) { const g = copie(f); clearTimeout(direct.attend.get(g.cle)); direct.attend.set(g.cle, setTimeout(async () => { direct.vu.set(g.cle, empreinte(g)); try { await poste('fiche', g); } catch (e) { mot(`Non enregistré : ${e.message}`); } finally { direct.attend.delete(g.cle); } }, 300)); }
+async function termine() { const cle = E.f.cle; try { clearTimeout(direct.attend.get(cle)); direct.attend.delete(cle); await poste('fiche', E.f); await poste('outil/valider', { cle }); await synchro(); ouvre(PRETES.get(cle), { neuf: false }); liste(); mot('Exercice terminé et rangé.'); } catch (e) { mot(e.message.split('\n')[0]); } }
+async function synchro(debut) {
+  const a = await (await fetch('/api/etat')).json(), machines = JSON.stringify(a.machines); range(a.exercices); for (const m of a.machines) MACHINES[m.cle] = m;
+  const la = new Set(a.brouillons.map((f) => f.cle)); let neuf; for (const k of Object.keys(garde)) if (!la.has(k) && !direct.attend.has(k)) { delete garde[k]; direct.vu.delete(k); }
+  for (const f of a.brouillons) { const e = empreinte(f); if (direct.attend.has(f.cle) || direct.vu.get(f.cle) === e) continue; direct.vu.set(f.cle, e); garde[f.cle] = f; neuf = f; }
+  const refait = direct.machines && direct.machines !== machines; direct.machines = machines; if (refait) rendu.sig = ''; if (debut) return;
+  if (neuf && E.f?.cle === neuf.cle) { E.passe.push(copie(E.f)); E.futur = []; ouvre(neuf, { neuf: false }); mot('Fiche mise à jour par l’atelier.'); } else if (neuf) { ouvre(neuf); mot(`Nouveau brouillon : ${neuf.nom}`); } else if (refait) { applique(); volet(); } liste();
+}
+if (['127.0.0.1', 'localhost'].includes(location.hostname)) try {
+  const r = await fetch('/api/etat'); if (r.ok && /json/.test(r.headers.get('content-type'))) { garde = {}; direct.la = true; await synchro(true); let file = Promise.resolve(); const s = new EventSource('/api/suivi'); s.onmessage = () => { file = file.then(() => synchro()).catch(() => mot('L’atelier ne répond pas.')); }; $('#direct').hidden = false; }
+} catch { direct.la = false; }
+
 // Utilisé par la recette visuelle automatique
-window.studio = { E, rendu, FICHES, CATALOGUE, va, vue, ouvre, choisit, video, photo, retient, occupe };
-const debut = decodeURIComponent(location.hash.slice(1)), ex0 = CATALOGUE.find((e) => cleDe(e) === debut); if (ex0) choisit(ex0); else ouvre(garde[debut] || PRETES.get('squat-barre')); requestAnimationFrame(image);
+window.studio = { direct, E, rendu, FICHES, CATALOGUE, va, vue, ouvre, choisit, video, photo, retient, occupe };
+const debut = decodeURIComponent(location.hash.slice(1)), ex0 = CATALOGUE.find((e) => cleDe(e) === debut); if (ex0) choisit(ex0); else ouvre(garde[debut] || PRETES.get(debut) || PRETES.get('squat-barre')); requestAnimationFrame(image);
