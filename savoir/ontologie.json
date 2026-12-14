@@ -905,13 +905,13 @@
  },
  "positions": {
   "debout": {"hauteur": [0.8, 1.3], "nom": "Debout", "buste": [-25, 25], "pose": {"equilibre": true, "bassin": {"y": 0.998, "z": 0, "angle": 0}, "dos": 0, "jambes": {"mode": "pose", "ecart": 0.15, "avance": 0, "hauteur": 0, "ouverture": 10, "genoux": 10}}},
-  "penche": {"hauteur": [0.6, 1.2], 
+  "penche": {"hauteur": [0.6, 1.2],
    "nom": "Buste penché, debout",
    "buste": [30, 100]
   },
   "assis": {"hauteur": [0.3, 0.85], "nom": "Assis, buste libre", "buste": [-40, 50], "pose": {"bassin": {"y": 0.552, "z": 0.1, "angle": 0}, "dos": 0, "jambes": {"mode": "pose", "ecart": 0.14, "avance": 0.52, "hauteur": 0, "ouverture": 8, "genoux": 10, "poleHaut": 1}, "materiel": [{"type": "banc", "y": 0.49, "z": -0.1, "dossier": 0.6, "assise": 0.34, "angle": 0}]}},
   "assis-dossier": {"hauteur": [0.2, 0.85], "nom": "Assis contre un dossier", "buste": [-60, 20], "pose": {"appuiDos": true, "bassin": {"y": 0.552, "z": 0, "angle": -16}, "dos": 4, "jambes": {"mode": "pose", "ecart": 0.2, "avance": 0.42, "hauteur": 0, "ouverture": 8, "genoux": 10, "poleHaut": 1}, "materiel": [{"type": "banc", "y": 0.49, "z": -0.085, "dossier": 0.8, "assise": 0.4, "angle": 82}]}},
-  "allonge": {"hauteur": [0.3, 0.7], 
+  "allonge": {"hauteur": [0.3, 0.7],
    "nom": "Allongé sur le dos, sur un banc",
    "buste": [-110, -30]
   },

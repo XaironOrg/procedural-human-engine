@@ -69,7 +69,7 @@ faces = faces.filter((f) => !f.some((i) => interieur.has(i)));
   function bouche(l) { if (l.length < 3) return; const c = P.length; P.push(mul(l.reduce((a, i) => add(a, P[i]), [0, 0, 0]), 1 / l.length)); W[c] = new Map([[id.head, 1]]); K.set(c, 1); l.forEach((a, i) => faces.push([a, l[(i + 1) % l.length], c])); }
 }
 const vois = new Map(); for (const f of faces) f.forEach((a, i) => { if (K.has(a)) { if (!vois.has(a)) vois.set(a, new Set()); vois.get(a).add(f[(i + 1) % f.length]).add(f[(i + f.length - 1) % f.length]); } });
-for (let t = 0; t < 120; t++) { const n = []; for (const [i, v] of vois) { let m = [0, 0, 0]; for (const j of v) m = add(m, P[j]); m = mul(m, 1 / v.size); n.push([i, add(P[i], sub(m, P[i]), 0.6 * K.get(i))]); } for (const [i, p] of n) P[i] = p; 
+for (let t = 0; t < 120; t++) { const n = []; for (const [i, v] of vois) { let m = [0, 0, 0]; for (const j of v) m = add(m, P[j]); m = mul(m, 1 / v.size); n.push([i, add(P[i], sub(m, P[i]), 0.6 * K.get(i))]); } for (const [i, p] of n) P[i] = p;
   if (t % 10 === 9 && t < 110) for (const [i, k] of K) if (vois.has(i) && k > 0.5) { const v = sub(P[i], C), d = norm(v); P[i] = add(C, d, len(v) + (lisse(d) - len(v)) * (k - 0.5) * 2); } }
 
 /* Subdivision de Catmull-Clark (surface lisse), poids moyennés */

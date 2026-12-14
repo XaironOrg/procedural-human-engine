@@ -1,0 +1,116 @@
+# CI de procedural-human-engine, sur le standard de XaironOrg/usine-essai (docs/standard-cicd.md).
+# Un seul job, `controles` : les étapes tournent en séquence, de la moins chère à la plus chère, et le job s'arrête
+# au premier échec. Sans `needs` ni `if`, rien ne peut être sauté.
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read # lecture du dépôt par actions/checkout, rien d'autre
+
+concurrency:
+  # Une PR annule ses exécutions périmées ; sur main, chaque commit garde la sienne.
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  # Versions et empreintes figées des binaires.
+  ACTIONLINT_VERSION: "1.7.12"
+  ACTIONLINT_SHA256: "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
+  GITLEAKS_VERSION: "8.30.1"
+  GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+  ZIZMOR_VERSION: "1.33.1"
+  UV_NO_PROGRESS: "1"
+  NPM_CONFIG_AUDIT: "false"
+  NPM_CONFIG_FUND: "false"
+
+jobs:
+  controles:
+    name: controles
+    runs-on: [self-hosted, tuf]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # gitleaks lit les commits de la PR
+
+      - name: Déclencheur manuel limité à main
+        # Un lancement manuel sur la branche d'une PR donnerait un `controles` vert sans lire ses commits.
+        env:
+          EVENEMENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENEMENT" = workflow_dispatch ] && [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo "::error::lancement manuel accepté sur main seulement"
+            exit 1
+          fi
+
+      - name: Version de Node (.node-version)
+        run: |
+          attendue="v$(cat .node-version)"
+          trouvee="$(node --version)"
+          if [ "$trouvee" != "$attendue" ]; then
+            echo "::error::Node $trouvee sur le runner, $attendue attendue (.node-version)"
+            exit 1
+          fi
+
+      - name: Espaces (blancs en fin de ligne)
+        run: |
+          if git grep -nIE '[[:blank:]]+$'; then
+            echo "::error::blancs en fin de ligne"
+            exit 1
+          fi
+
+      - name: actionlint
+        run: |
+          ci/binaire.sh \
+            "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz" \
+            "$ACTIONLINT_SHA256" actionlint "$RUNNER_TEMP/outils"
+          "$RUNNER_TEMP/outils/actionlint"
+
+      - name: zizmor
+        run: ~/.local/bin/uvx --from "zizmor==${ZIZMOR_VERSION}" zizmor --offline --persona pedantic --min-severity medium --format github .
+
+      - name: gitleaks
+        env:
+          EVENEMENT: ${{ github.event_name }}
+          AVANT: ${{ github.event.before }}
+        run: |
+          ci/binaire.sh \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" \
+            "$GITLEAKS_SHA256" gitleaks "$RUNNER_TEMP/outils"
+          "$RUNNER_TEMP/outils/gitleaks" dir . --redact --no-banner --exit-code 1
+          # Sur une PR, HEAD est le commit de fusion : HEAD^1..HEAD couvre tous les commits de la branche.
+          # Sur un push, AVANT..HEAD couvre les commits poussés (tout l'historique si AVANT est inconnu).
+          if [ "$EVENEMENT" = pull_request ]; then
+            "$RUNNER_TEMP/outils/gitleaks" git . --log-opts="HEAD^1..HEAD" --redact --no-banner --exit-code 1
+          elif [ "$EVENEMENT" = push ]; then
+            if git cat-file -e "$AVANT^{commit}" 2>/dev/null; then plage="$AVANT..HEAD"; else plage=HEAD; fi
+            "$RUNNER_TEMP/outils/gitleaks" git . --log-opts="$plage" --redact --no-banner --exit-code 1
+          fi
+
+      - name: Tests de la garde des tests
+        run: node --test 'ci/tests/*.test.mjs'
+
+      - name: npm ci
+        run: npm ci --ignore-scripts
+
+      - name: npm test
+        run: npm test 2>&1 | tee "$RUNNER_TEMP/tests.txt" # pipefail : un échec de npm test arrête le job
+
+      - name: Garde des tests (au moins un test exécuté, aucun sauté)
+        run: node ci/garde-tests.mjs "$RUNNER_TEMP/tests.txt"
+
+      - name: npm run build
+        run: |
+          npm run build
+          test -s dist/index.html || { echo "::error::dist/index.html absent ou vide"; exit 1; }
