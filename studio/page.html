@@ -1,0 +1,31 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studio d’exercices 3D</title>
+<style>/*CSS*/</style></head><body data-volet="vue">
+<aside id="liste" aria-label="Exercices">
+  <div class="tete"><label class="cache" for="cherche">Chercher un exercice</label><input id="cherche" type="search" placeholder="Chercher parmi 697 exercices" autocomplete="off">
+    <div class="filtres"><label class="cache" for="fMuscle">Muscle</label><select id="fMuscle"></select><label class="cache" for="fMateriel">Matériel</label><select id="fMateriel"></select></div>
+    <div class="segments" id="fEtat" role="group" aria-label="Avancement"></div></div>
+  <ul id="exos"></ul><p class="credit">Exercise data by <a href="https://movekit.com" target="_blank" rel="noopener">MoveKit</a>, licensed under CC BY 4.0. Corps 3D : MakeHuman, CC0.</p>
+</aside>
+<main>
+  <header><div class="nom"><h1 id="titre"></h1><p id="sous"></p></div>
+    <div class="actions"><button id="annule" title="Annuler (Ctrl+Z)" aria-label="Annuler">↶</button><button id="refait" title="Rétablir (Ctrl+Maj+Z)" aria-label="Rétablir">↷</button>
+      <details class="menu"><summary>Fiche</summary><div><button id="enregistre">Télécharger la fiche</button><button id="ouvre">Ouvrir une fiche</button><button id="efface">Effacer mes changements</button></div></details><input id="fichier" type="file" accept=".json,application/json" hidden>
+      <button id="exporte" class="fort">Exporter</button></div></header>
+  <p id="bandeau" hidden></p>
+  <div id="vue"><canvas id="toile" tabindex="0" aria-label="Vue 3D : glisser pour tourner, molette pour zoomer"></canvas>
+    <button class="poignee" id="pBassin" aria-label="Déplacer le bassin"><span>Bassin</span></button><button class="poignee" id="pCharge" aria-label="Déplacer la charge"><span>Charge</span></button>
+    <div id="vues" role="group" aria-label="Point de vue"><button data-v="fiche">Vidéo</button><button data-v="0">Face</button><button data-v="90">Côté</button><button data-v="180">Dos</button><button id="garde" title="La vidéo utilisera ce point de vue">Garder cette vue</button></div>
+    <button id="verdict"></button></div>
+  <div id="temps"><button id="lecture" aria-label="Lire ou mettre en pause"></button>
+    <div class="piste"><div id="phases" aria-hidden="true"></div><input id="frise" type="range" min="0" max="1" step="0.001" value="0" aria-label="Instant du geste"></div>
+    <div class="segments" id="poses" role="group" aria-label="Position à régler"><button data-p="0">Départ</button><button data-p="0.5">Milieu</button><button data-p="1">Arrivée</button></div><button id="vitesse" title="Vitesse de lecture"></button></div>
+</main>
+<aside id="volet" aria-label="Réglages"><div class="onglets" role="tablist"><button role="tab" data-o="geste">Geste</button><button role="tab" data-o="materiel">Matériel</button><button role="tab" data-o="muscles">Muscles</button><button role="tab" data-o="controles">Contrôles</button></div><div id="contenu" role="tabpanel" tabindex="0"></div></aside>
+<nav id="bas" aria-label="Écrans"><button data-e="liste">Exercices</button><button data-e="vue">Vue</button><button data-e="volet">Réglages</button></nav>
+<dialog id="export"><form method="dialog"><h2>Exporter</h2>
+  <fieldset><legend>Format</legend><label><input type="radio" name="format" value="1920x1080" checked>Horizontal 1920 × 1080</label><label><input type="radio" name="format" value="1080x1920">Vertical 1080 × 1920</label><label><input type="radio" name="format" value="1080x1080">Carré 1080 × 1080</label></fieldset>
+  <div class="deux"><label>Répétitions<select id="xBoucles"><option>1</option><option>2</option><option>3</option><option>5</option></select></label><label>Images par seconde<select id="xIps"><option>30</option><option>60</option></select></label></div>
+  <div id="avance" hidden><progress max="1" value="0" aria-label="Avancement"></progress><p id="xTexte" role="status"></p></div>
+  <div class="bout"><button id="xFerme" value="ferme">Fermer</button><button id="xImage" type="button">Image PNG</button><button id="xVideo" type="button" class="fort">Vidéo MP4</button></div></form></dialog>
+<div id="mot" role="status"></div>
+<script type="module">/*JS*/</script></body></html>

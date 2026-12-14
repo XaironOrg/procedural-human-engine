@@ -12,21 +12,21 @@
   "equilibre": true,
   "bassin": {
     "y": [
-      0.7,
-      0.88,
+      0.83,
+      0.93,
       1.0
     ],
     "z": 0,
     "angle": [
-      68,
-      50,
+      58,
+      45,
       0
     ]
   },
   "dos": {
     "flexion": [
-      -4,
-      -2
+      8,
+      0
     ],
     "tete": [
       -22,
@@ -47,11 +47,11 @@
   },
   "jambes": {
     "mode": "pose",
-    "ecart": 0.14,
+    "ecart": 0.16,
     "avance": 0,
     "hauteur": 0,
-    "ouverture": 8,
-    "genoux": 12
+    "ouverture": 20,
+    "genoux": 30
   },
   "charge": {
     "sur": "bras",
@@ -62,9 +62,9 @@
       0.87
     ],
     "z": [
-      0.1,
-      0.09,
-      0.1
+      0.118,
+      0.12,
+      0.12
     ]
   },
   "materiel": [

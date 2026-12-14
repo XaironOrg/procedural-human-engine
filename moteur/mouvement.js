@@ -163,7 +163,9 @@ export class Mouvement {
     const a1 = quat(r.av, r.pli, d2, pli), a2 = quat(r.av, r.paume, d2, n);
     this.oriente('lowerarm01' + c, a1.clone().slerp(a2, 0.35)); this.oriente('lowerarm02' + c, a1.clone().slerp(a2, 0.8));
     const qm = quat(r.main, r.paume, h, n); this.oriente('wrist' + c, qm);
-    if (M.mode === 'paume') { for (const [nom] of r.doigts) os[nom].quaternion.identity(); for (const i of [1, 2, 3]) os[`finger1-${i}${c}`].quaternion.identity(); os['wrist' + c].updateWorldMatrix(false, true); return; }
+    if (M.mode === 'paume') { for (const [nom] of r.doigts) os[nom].quaternion.identity(); // pouce à plat sur le sol, ouvert vers l'intérieur
+      const plat = (nom, d, x, z) => this.oriente(nom, new THREE.Quaternion().setFromUnitVectors(d.clone().normalize().applyQuaternion(qm), a.clone().multiplyScalar(-s * x).addScaledVector(h, z).addScaledVector(n, 0.12).normalize()).multiply(qm));
+      plat('finger1-1' + c, r.po[0], 0.75, 0.65); plat('finger1-2' + c, r.po[1], 0.55, 0.85); plat('finger1-3' + c, r.po[1], 0.5, 0.9); os['wrist' + c].updateWorldMatrix(false, true); return; }
     r.doigts.forEach(([nom, x]) => this.tourne(nom, r.axe, x)); os['wrist' + c].updateWorldMatrix(false, true);
     const vers = (nom, d, cible) => this.oriente(nom, new THREE.Quaternion().setFromUnitVectors(d.clone().normalize().applyQuaternion(qm), cible.normalize()).multiply(qm));
     const dedans = a.clone().multiplyScalar(-s), w = (x, y, z) => dedans.clone().multiplyScalar(x).addScaledVector(n, y).addScaledVector(h, z);
