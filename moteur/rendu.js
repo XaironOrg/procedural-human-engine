@@ -81,11 +81,11 @@ export class Rendu {
   charge(f) {
     this.f = f; const sig = JSON.stringify([f.materiel, f.charge?.kg, f.charge?.sur === 'dos', f.materiel?.some((m) => m.type === 'leg-extension') && f.mains]);
     if (sig !== this.sig) { this.sig = sig; if (this.materiel) { this.scene.remove(this.materiel.groupe); this.materiel.groupe.traverse((o) => o.geometry?.dispose()); } this.materiel = new Materiel(f, this.mats); this.scene.add(this.materiel.groupe); }
-    delete this.materiel.course0; this.corps.colore(activation(f.muscles)); this.mouvement.charge(f); this.mesure(); return this;
+    this.corps.colore(activation(f.muscles)); this.mouvement.charge(f); this.mesure(); return this;
   }
   /** Volume occupé pendant tout le geste : sert au cadrage et aux ombres. */
   mesure() {
-    const b = new THREE.Box3(), coins = (this.points = []); this.amp = 0;
+    const b = new THREE.Box3(), coins = (this.points = []); this.materiel.prepare(this.mouvement);
     for (const p of [0, 0.5, 1]) {
       const e = this.mouvement.pose(p); this.materiel.maj(e); const l = [this.corps.pos('head').add(V(0, 0.2, 0.06)), this.corps.pos('head').add(V(0, 0.2, -0.1)), e.charge || V(0, 1, 0)];
       for (const k of Object.values(e.cotes)) l.push(k.hanche, k.genou, k.cheville, k.avantPied, k.epaule, k.coude, k.poignet, k.prise); for (const q of l) { b.expandByPoint(q); coins.push(q.clone()); }

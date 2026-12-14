@@ -1,37 +1,37 @@
-// Groupes musculaires : noms simples, zones du corps 3D, correspondance avec le catalogue.
-export const GROUPES = {
-  pectoraux: { nom: 'Pectoraux', zones: ['pec-bas', 'pec-haut'] },
-  'epaules-avant': { nom: 'Avant des épaules', zones: ['delt-ant'] },
-  'epaules-cote': { nom: 'Côté des épaules', zones: ['delt-lat'] },
-  'epaules-arriere': { nom: 'Arrière des épaules', zones: ['delt-post'] },
-  dorsaux: { nom: 'Grand dorsal', zones: ['dorsal', 'teres'] },
-  'haut-dos': { nom: 'Coiffe arrière (sous-épineux)', zones: ['infra'] },
-  trapezes: { nom: 'Trapèzes', zones: ['trapeze'] },
-  lombaires: { nom: 'Lombaires', zones: ['lombaire'] },
-  biceps: { nom: 'Biceps', zones: ['biceps-long', 'biceps-court', 'brachial'] },
-  triceps: { nom: 'Triceps', zones: ['triceps-lat', 'triceps-long', 'triceps-med'] },
-  'avant-bras': { nom: 'Avant-bras', zones: ['brachioradial', 'extenseurs', 'cubital-post', 'flechisseurs', 'cubital-ant'] },
-  abdos: { nom: 'Abdominaux', zones: ['abdo1', 'abdo2', 'abdo3', 'abdo4'] },
-  obliques: { nom: 'Obliques', zones: ['oblique'] },
-  dentele: { nom: 'Dentelé antérieur', zones: ['dentele0', 'dentele1', 'dentele2', 'dentele3'] },
-  fessiers: { nom: 'Fessiers', zones: ['fessier', 'fessier-moyen'] },
-  quadriceps: { nom: 'Quadriceps', zones: ['droit-fem', 'vaste-lat', 'vaste-med'] },
-  ischios: { nom: 'Ischio-jambiers', zones: ['biceps-fem', 'semi-tend'] },
-  adducteurs: { nom: 'Adducteurs', zones: ['adducteurs'] },
-  'flechisseurs-hanche': { nom: 'Fléchisseurs de hanche', zones: ['couturier', 'tfl'] },
-  mollets: { nom: 'Mollets', zones: ['jumeau-ext', 'jumeau-int', 'soleaire-ext', 'soleaire-int'] },
-  tibial: { nom: 'Tibial antérieur', zones: ['tibial', 'peroniers'] },
-  cou: { nom: 'Cou', zones: ['sterno'] },
-};
+// Muscles : noms, zones du corps 3D et liens viennent de la carte des connaissances (savoir/ontologie.json).
+import CARTE from '../savoir/ontologie.json' with { type: 'json' };
+export { CARTE };
+const muscles = Object.entries(CARTE.muscles);
+export const GROUPES = Object.fromEntries(muscles.map(([k, m]) => [k, { nom: m.nom, zones: Object.keys(m.zones) }]));
+/** Zones que l'on peut viser seules, quand le groupe entier serait trop large. */
+export const ZONES = Object.fromEntries(muscles.flatMap(([, m]) => Object.entries(m.zones).filter(([, z]) => z.nom).map(([k, z]) => [k, z.nom])));
+/** Action (« genou-extension ») -> nom simple. */
+export const ACTIONS = Object.assign({}, ...Object.values(CARTE.articulations).map((a) => a.actions));
+/** Muscles capables d'une action : { moteurs, aides }. */
+export const capables = (action) => ({ moteurs: muscles.filter(([, m]) => m.actions[action] === 1).map(([k]) => k), aides: muscles.filter(([, m]) => m.actions[action] < 1).map(([k]) => k) });
 export const DU_CATALOGUE = {
   Quadriceps: ['quadriceps'], Fessiers: ['fessiers'], 'Épaules': ['epaules-avant', 'epaules-cote', 'epaules-arriere'], Dos: ['dorsaux', 'haut-dos'], Pectoraux: ['pectoraux'],
   'Sangle abdominale': ['abdos', 'obliques'], 'Ischio-jambiers': ['ischios'], 'Trapèzes': ['trapezes'], Triceps: ['triceps'], Biceps: ['biceps'], Mollets: ['mollets'],
   'Avant-bras': ['avant-bras'], Lombaires: ['lombaires'], Adducteurs: ['adducteurs'], 'Tibial antérieur': ['tibial'], Cou: ['cou'],
 };
+export const connu = (k) => Object.hasOwn(GROUPES, k) || Object.hasOwn(ZONES, k);
+export const nomMuscle = (k) => (Object.hasOwn(GROUPES, k) ? GROUPES[k].nom : ZONES[k] || k);
+export const groupeDe = (k) => (Object.hasOwn(GROUPES, k) ? k : Object.keys(GROUPES).find((g) => GROUPES[g].zones.includes(k)));
+const zonesDe = (k) => GROUPES[k]?.zones || [k];
 export const PRINCIPAL = 1, SECONDAIRE = 0.3;
 export function activation(m) {
   const a = {};
-  for (const g of m.secondaires || []) for (const z of GROUPES[g].zones) a[z] = SECONDAIRE;
-  for (const g of m.principaux || []) for (const z of GROUPES[g].zones) a[z] = PRINCIPAL;
+  for (const g of m.secondaires || []) for (const z of zonesDe(g)) a[z] = SECONDAIRE;
+  for (const g of m.principaux || []) for (const z of zonesDe(g)) a[z] = PRINCIPAL;
   return a;
+}
+const simple = (t) => ` ${(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `;
+/** Geste de la carte reconnu dans un nom d'exercice (le mot le plus long gagne), ou ''. */
+export function gesteDe(...noms) {
+  const t = noms.map(simple).join('|'); let bon = '', n = 0;
+  for (const [k, g] of Object.entries(CARTE.gestes)) for (const m of g.mots) { const s = simple(m).trimEnd(); if (s.length > n && t.includes(s)) { bon = k; n = s.length; } } return bon;
+}
+/** Muscles attendus pour un geste : { principaux, secondaires }. */
+export function attendus(geste) {
+  const a = CARTE.gestes[geste]?.actions || [], c = a.map(capables), pr = [...new Set(c.flatMap((x) => x.moteurs))]; return { principaux: pr, secondaires: [...new Set(c.flatMap((x) => x.aides))].filter((m) => !pr.includes(m)) };
 }

@@ -2,6 +2,8 @@
   "cle": "pompe",
   "catalogue": 198,
   "nom": "Pompe",
+  "geste": "poussee-horizontale",
+  "position": "appui-sol",
   "effort": "retour",
   "tempo": {
     "depart": 0.2,
@@ -12,21 +14,12 @@
   "bassin": {
     "y": 0,
     "z": 0,
-    "angle": [
-      74.5,
-      86
-    ]
+    "angle": [74.5, 86]
   },
   "dos": {
     "flexion": 0,
-    "tete": [
-      -14,
-      -12
-    ],
-    "omoplates": [
-      6,
-      -8
-    ]
+    "tete": [-14, -12],
+    "omoplates": [6, -8]
   },
   "mains": {
     "mode": "paume",
@@ -46,14 +39,8 @@
     "hanche": 0,
     "genou": 0,
     "ecart": 2,
-    "cheville": [
-      -5,
-      -8
-    ],
-    "orteils": [
-      78,
-      88
-    ],
+    "cheville": [-5, -8],
+    "orteils": [78, 88],
     "hauteur": 0.026,
     "avance": 0
   },
@@ -65,15 +52,8 @@
   },
   "materiel": [],
   "muscles": {
-    "principaux": [
-      "pectoraux"
-    ],
-    "secondaires": [
-      "triceps",
-      "epaules-avant",
-      "abdos",
-      "dentele"
-    ]
+    "principaux": ["pectoraux"],
+    "secondaires": ["triceps", "epaules-avant", "abdos", "dentele"]
   },
   "camera": {
     "azimut": 55,

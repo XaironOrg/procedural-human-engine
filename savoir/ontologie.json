@@ -1,0 +1,999 @@
+{
+ "@context": {
+  "UBERON": "http://purl.obolibrary.org/obo/UBERON_",
+  "uberon": {
+   "@id": "http://www.w3.org/2004/02/skos/core#exactMatch",
+   "@type": "@id"
+  },
+  "nom": "http://www.w3.org/2000/01/rdf-schema#label"
+ },
+ "sources": {
+  "anatomie": "Identifiants Uberon (CC BY 3.0, https://obofoundry.org/ontology/uberon). Un identifiant peut désigner le muscle entier quand la portion n’existe pas dans Uberon.",
+  "liens": "Muscles et actions : anatomie fonctionnelle générale, 1 = moteur, 0.5 = aide. À faire relire par une personne du métier.",
+  "force": "Couple repère par côté (N·m) : réglage de départ, pas une mesure.",
+  "limites": "Amplitudes en degrés acceptées par le contrôle : réglage de départ."
+ },
+ "muscles": {
+  "pectoraux": {
+   "nom": "Pectoraux",
+   "uberon": "UBERON:0002381",
+   "force": 110,
+   "actions": {
+    "epaule-adduction-horizontale": 1,
+    "epaule-flexion": 0.5,
+    "epaule-adduction": 0.5
+   },
+   "zones": {
+    "pec-bas": {
+     "nom": "Bas des pectoraux"
+    },
+    "pec-haut": {
+     "nom": "Haut des pectoraux"
+    }
+   }
+  },
+  "epaules-avant": {
+   "nom": "Avant des épaules",
+   "uberon": "UBERON:0001476",
+   "force": 85,
+   "actions": {
+    "epaule-flexion": 1,
+    "epaule-adduction-horizontale": 0.5,
+    "epaule-abduction": 0.5
+   },
+   "zones": {
+    "delt-ant": {}
+   }
+  },
+  "epaules-cote": {
+   "nom": "Côté des épaules",
+   "uberon": "UBERON:0001476",
+   "force": 60,
+   "actions": {
+    "epaule-abduction": 1
+   },
+   "zones": {
+    "delt-lat": {}
+   }
+  },
+  "epaules-arriere": {
+   "nom": "Arrière des épaules",
+   "uberon": "UBERON:0001476",
+   "force": 50,
+   "actions": {
+    "epaule-abduction-horizontale": 1,
+    "epaule-extension": 0.5
+   },
+   "zones": {
+    "delt-post": {}
+   }
+  },
+  "dorsaux": {
+   "nom": "Grand dorsal",
+   "uberon": "UBERON:0001112",
+   "force": 120,
+   "actions": {
+    "epaule-extension": 1,
+    "epaule-adduction": 1,
+    "omoplate-abaissement": 0.5
+   },
+   "zones": {
+    "dorsal": {
+     "nom": "Grand dorsal seul",
+     "uberon": "UBERON:0001112"
+    },
+    "teres": {
+     "nom": "Grand rond",
+     "uberon": "UBERON:0001478"
+    }
+   }
+  },
+  "haut-dos": {
+   "nom": "Coiffe arrière (sous-épineux)",
+   "uberon": "UBERON:0001477",
+   "actions": {
+    "epaule-rotation-externe": 1,
+    "epaule-abduction-horizontale": 0.5
+   },
+   "zones": {
+    "infra": {
+     "uberon": "UBERON:0001477"
+    }
+   }
+  },
+  "trapezes": {
+   "nom": "Trapèzes",
+   "uberon": "UBERON:0002380",
+   "actions": {
+    "omoplate-elevation": 1,
+    "omoplate-retraction": 1
+   },
+   "zones": {
+    "trapeze": {
+     "uberon": "UBERON:0002380"
+    }
+   }
+  },
+  "lombaires": {
+   "nom": "Lombaires",
+   "uberon": "UBERON:0002462",
+   "force": 380,
+   "actions": {
+    "buste-extension": 1
+   },
+   "zones": {
+    "lombaire": {
+     "uberon": "UBERON:0002462"
+    }
+   }
+  },
+  "biceps": {
+   "nom": "Biceps",
+   "uberon": "UBERON:0001507",
+   "force": 80,
+   "actions": {
+    "coude-flexion": 1,
+    "epaule-flexion": 0.5
+   },
+   "zones": {
+    "biceps-long": {
+     "nom": "Biceps, longue portion",
+     "uberon": "UBERON:0007168"
+    },
+    "biceps-court": {
+     "nom": "Biceps, courte portion",
+     "uberon": "UBERON:0007169"
+    },
+    "brachial": {
+     "nom": "Brachial",
+     "uberon": "UBERON:0001506"
+    }
+   }
+  },
+  "triceps": {
+   "nom": "Triceps",
+   "uberon": "UBERON:0001509",
+   "force": 80,
+   "actions": {
+    "coude-extension": 1,
+    "epaule-extension": 0.5
+   },
+   "zones": {
+    "triceps-lat": {
+     "nom": "Triceps, portion latérale"
+    },
+    "triceps-long": {
+     "nom": "Triceps, longue portion"
+    },
+    "triceps-med": {
+     "nom": "Triceps, portion médiale"
+    }
+   }
+  },
+  "avant-bras": {
+   "nom": "Avant-bras",
+   "actions": {
+    "prise": 1,
+    "poignet-flexion": 1,
+    "poignet-extension": 1,
+    "coude-flexion": 0.5
+   },
+   "zones": {
+    "brachioradial": {
+     "nom": "Long supinateur",
+     "uberon": "UBERON:0011011"
+    },
+    "extenseurs": {
+     "nom": "Extenseurs de l’avant-bras",
+     "uberon": "UBERON:0007612"
+    },
+    "cubital-post": {
+     "uberon": "UBERON:0001526"
+    },
+    "flechisseurs": {
+     "nom": "Fléchisseurs de l’avant-bras",
+     "uberon": "UBERON:0001521"
+    },
+    "cubital-ant": {
+     "uberon": "UBERON:0001522"
+    }
+   }
+  },
+  "abdos": {
+   "nom": "Abdominaux",
+   "uberon": "UBERON:0002382",
+   "force": 220,
+   "actions": {
+    "buste-flexion": 1
+   },
+   "zones": {
+    "abdo1": {
+     "nom": "Abdominaux, étage 1"
+    },
+    "abdo2": {
+     "nom": "Abdominaux, étage 2"
+    },
+    "abdo3": {
+     "nom": "Abdominaux, étage 3"
+    },
+    "abdo4": {
+     "nom": "Abdominaux, étage 4"
+    }
+   }
+  },
+  "obliques": {
+   "nom": "Obliques",
+   "uberon": "UBERON:0005442",
+   "actions": {
+    "buste-inclinaison": 1,
+    "buste-rotation": 1,
+    "buste-flexion": 0.5
+   },
+   "zones": {
+    "oblique": {
+     "uberon": "UBERON:0005442"
+    }
+   }
+  },
+  "dentele": {
+   "nom": "Dentelé antérieur",
+   "uberon": "UBERON:0001125",
+   "actions": {
+    "omoplate-protraction": 1
+   },
+   "zones": {
+    "dentele0": {},
+    "dentele1": {},
+    "dentele2": {},
+    "dentele3": {}
+   }
+  },
+  "fessiers": {
+   "nom": "Fessiers",
+   "force": 230,
+   "actions": {
+    "hanche-extension": 1,
+    "hanche-abduction": 1
+   },
+   "zones": {
+    "fessier": {
+     "nom": "Grand fessier",
+     "uberon": "UBERON:0001370"
+    },
+    "fessier-moyen": {
+     "nom": "Moyen fessier",
+     "uberon": "UBERON:0001371"
+    }
+   }
+  },
+  "quadriceps": {
+   "nom": "Quadriceps",
+   "uberon": "UBERON:0001377",
+   "force": 260,
+   "actions": {
+    "genou-extension": 1,
+    "hanche-flexion": 0.5
+   },
+   "zones": {
+    "droit-fem": {
+     "nom": "Droit fémoral",
+     "uberon": "UBERON:0001378"
+    },
+    "vaste-lat": {
+     "nom": "Vaste latéral",
+     "uberon": "UBERON:0001379"
+    },
+    "vaste-med": {
+     "nom": "Vaste médial",
+     "uberon": "UBERON:0001380"
+    }
+   }
+  },
+  "ischios": {
+   "nom": "Ischio-jambiers",
+   "uberon": "UBERON:0002463",
+   "force": 170,
+   "actions": {
+    "genou-flexion": 1,
+    "hanche-extension": 1
+   },
+   "zones": {
+    "biceps-fem": {
+     "nom": "Biceps fémoral",
+     "uberon": "UBERON:0001374"
+    },
+    "semi-tend": {
+     "nom": "Semi-tendineux",
+     "uberon": "UBERON:0001375"
+    }
+   }
+  },
+  "adducteurs": {
+   "nom": "Adducteurs",
+   "uberon": "UBERON:0011144",
+   "actions": {
+    "hanche-adduction": 1,
+    "hanche-extension": 0.5
+   },
+   "zones": {
+    "adducteurs": {
+     "uberon": "UBERON:0011144"
+    }
+   }
+  },
+  "flechisseurs-hanche": {
+   "nom": "Fléchisseurs de hanche",
+   "force": 130,
+   "actions": {
+    "hanche-flexion": 1
+   },
+   "zones": {
+    "couturier": {
+     "uberon": "UBERON:0001373"
+    },
+    "tfl": {
+     "uberon": "UBERON:0001376"
+    }
+   }
+  },
+  "mollets": {
+   "nom": "Mollets",
+   "force": 170,
+   "actions": {
+    "cheville-extension": 1,
+    "genou-flexion": 0.5
+   },
+   "zones": {
+    "jumeau-ext": {
+     "nom": "Jumeau externe",
+     "uberon": "UBERON:0011908"
+    },
+    "jumeau-int": {
+     "nom": "Jumeau interne",
+     "uberon": "UBERON:0011907"
+    },
+    "soleaire-ext": {
+     "nom": "Soléaire externe",
+     "uberon": "UBERON:0001389"
+    },
+    "soleaire-int": {
+     "nom": "Soléaire interne",
+     "uberon": "UBERON:0001389"
+    }
+   }
+  },
+  "tibial": {
+   "nom": "Tibial antérieur",
+   "uberon": "UBERON:0001385",
+   "force": 50,
+   "actions": {
+    "cheville-flexion": 1
+   },
+   "zones": {
+    "tibial": {
+     "uberon": "UBERON:0001385"
+    },
+    "peroniers": {
+     "uberon": "UBERON:0001387"
+    }
+   }
+  },
+  "cou": {
+   "nom": "Cou",
+   "uberon": "UBERON:0001128",
+   "actions": {
+    "cou-flexion": 1
+   },
+   "zones": {
+    "sterno": {
+     "uberon": "UBERON:0001128"
+    }
+   }
+  }
+ },
+ "articulations": {
+  "genou": {
+   "nom": "Genou",
+   "uberon": "UBERON:0001485",
+   "limites": [
+    -2,
+    150
+   ],
+   "actions": {
+    "genou-flexion": "plier le genou",
+    "genou-extension": "tendre le genou"
+   }
+  },
+  "coude": {
+   "nom": "Coude",
+   "uberon": "UBERON:0001490",
+   "limites": [
+    -2,
+    150
+   ],
+   "actions": {
+    "coude-flexion": "plier le coude",
+    "coude-extension": "tendre le coude"
+   }
+  },
+  "hanche": {
+   "nom": "Hanche",
+   "uberon": "UBERON:0001486",
+   "limites": [
+    -25,
+    128
+   ],
+   "actions": {
+    "hanche-flexion": "monter la cuisse ou pencher le buste",
+    "hanche-extension": "redresser la hanche",
+    "hanche-abduction": "écarter la cuisse",
+    "hanche-adduction": "rapprocher la cuisse"
+   }
+  },
+  "cheville": {
+   "nom": "Cheville",
+   "uberon": "UBERON:0001488",
+   "limites": [
+    -50,
+    40
+   ],
+   "actions": {
+    "cheville-flexion": "relever la pointe du pied",
+    "cheville-extension": "pousser sur la pointe du pied"
+   }
+  },
+  "poignet": {
+   "nom": "Poignet",
+   "uberon": "UBERON:0001491",
+   "limites": [
+    0,
+    40
+   ],
+   "actions": {
+    "poignet-flexion": "plier le poignet",
+    "poignet-extension": "relever le poignet",
+    "prise": "serrer la main"
+   }
+  },
+  "epaule": {
+   "nom": "Épaule",
+   "uberon": "UBERON:0001470",
+   "limites": [
+    0,
+    180
+   ],
+   "actions": {
+    "epaule-flexion": "lever le bras devant",
+    "epaule-extension": "tirer le bras vers l’arrière",
+    "epaule-abduction": "lever le bras sur le côté",
+    "epaule-adduction": "ramener le bras vers le corps",
+    "epaule-adduction-horizontale": "ramener le bras devant la poitrine",
+    "epaule-abduction-horizontale": "ouvrir le bras vers l’arrière",
+    "epaule-rotation-externe": "tourner le bras vers l’extérieur"
+   }
+  },
+  "dos": {
+   "nom": "Dos",
+   "uberon": "UBERON:0001468",
+   "limites": [
+    -30,
+    45
+   ],
+   "actions": {
+    "buste-flexion": "enrouler le buste",
+    "buste-extension": "redresser ou tenir le buste",
+    "buste-inclinaison": "pencher le buste de côté",
+    "buste-rotation": "tourner le buste"
+   }
+  },
+  "omoplate": {
+   "nom": "Omoplate",
+   "actions": {
+    "omoplate-elevation": "hausser les épaules",
+    "omoplate-abaissement": "abaisser les épaules",
+    "omoplate-retraction": "serrer les omoplates",
+    "omoplate-protraction": "écarter les omoplates"
+   }
+  },
+  "cou": {
+   "nom": "Cou",
+   "actions": {
+    "cou-flexion": "plier le cou"
+   }
+  }
+ },
+ "gestes": {
+  "squat": {
+   "nom": "Squat",
+   "actions": [
+    "genou-extension",
+    "hanche-extension"
+   ],
+   "modeles": [
+    "squat-barre"
+   ],
+   "mots": [
+    "squat",
+    "fente",
+    "lunge",
+    "split squat",
+    "sissy",
+    "step",
+    "wall sit",
+    "chaise contre"
+   ]
+  },
+  "presse": {
+   "nom": "Pousser avec les jambes",
+   "actions": [
+    "genou-extension",
+    "hanche-extension"
+   ],
+   "modeles": [
+    "machine-leg-press"
+   ],
+   "mots": [
+    "presse a cuisses",
+    "leg press",
+    "hack squat"
+   ]
+  },
+  "charniere-hanche": {
+   "nom": "Se pencher et se redresser",
+   "actions": [
+    "hanche-extension",
+    "buste-extension"
+   ],
+   "modeles": [
+    "souleve-de-terre"
+   ],
+   "mots": [
+    "souleve",
+    "deadlift",
+    "good morning",
+    "hip thrust",
+    "pull through",
+    "swing",
+    "rack pull",
+    "hip hinge",
+    "charniere de hanche"
+   ]
+  },
+  "poussee-horizontale": {
+   "nom": "Pousser devant soi",
+   "actions": [
+    "epaule-adduction-horizontale",
+    "coude-extension"
+   ],
+   "modeles": [
+    "developpe-couche-barre",
+    "machine-chest-press",
+    "pompe"
+   ],
+   "mots": [
+    "developpe couche",
+    "bench press",
+    "chest press",
+    "pompe",
+    "push-up",
+    "push up",
+    "floor press"
+   ]
+  },
+  "poussee-verticale": {
+   "nom": "Pousser au-dessus de la tête",
+   "actions": [
+    "epaule-flexion",
+    "epaule-abduction",
+    "coude-extension"
+   ],
+   "modeles": [
+    "developpe-epaules-barre"
+   ],
+   "mots": [
+    "developpe epaules",
+    "overhead press",
+    "shoulder press",
+    "militaire",
+    "arnold",
+    "push press",
+    "nuque",
+    "landmine press",
+    "z press",
+    "bradford",
+    "anti gravite",
+    "thruster",
+    "push jerk",
+    "clean and press",
+    "clean press"
+   ]
+  },
+  "tirage-horizontal": {
+   "nom": "Tirer vers le ventre",
+   "actions": [
+    "epaule-extension",
+    "omoplate-retraction",
+    "coude-flexion"
+   ],
+   "modeles": [
+    "rowing-barre",
+    "machine-seated-cable-row"
+   ],
+   "mots": [
+    "rowing",
+    "row",
+    "tirage horizontal"
+   ]
+  },
+  "tirage-vertical": {
+   "nom": "Tirer vers le bas",
+   "actions": [
+    "epaule-adduction",
+    "epaule-extension",
+    "coude-flexion"
+   ],
+   "modeles": [
+    "tirage-poitrine",
+    "traction"
+   ],
+   "mots": [
+    "traction",
+    "pull-up",
+    "chin-up",
+    "pulldown",
+    "tirage poitrine",
+    "tirage vertical"
+   ]
+  },
+  "flexion-coude": {
+   "nom": "Plier les coudes",
+   "actions": [
+    "coude-flexion"
+   ],
+   "modeles": [
+    "curl-barre"
+   ],
+   "mots": [
+    "curl"
+   ]
+  },
+  "extension-genou": {
+   "nom": "Tendre les genoux",
+   "actions": [
+    "genou-extension"
+   ],
+   "modeles": [
+    "leg-extension"
+   ],
+   "mots": [
+    "leg extension"
+   ]
+  },
+  "elevation-bras": {
+   "nom": "Lever les bras",
+   "actions": [
+    "epaule-abduction",
+    "epaule-flexion"
+   ],
+   "modeles": [
+    "elevations-laterales"
+   ],
+   "mots": [
+    "elevation",
+    "raise"
+   ]
+  },
+  "flexion-genou": {
+   "nom": "Plier les genoux",
+   "actions": [
+    "genou-flexion"
+   ],
+   "modeles": [],
+   "mots": [
+    "leg curl",
+    "nordic"
+   ]
+  },
+  "extension-hanche": {
+   "nom": "Monter le bassin ou tirer la cuisse en arrière",
+   "actions": [
+    "hanche-extension"
+   ],
+   "modeles": [],
+   "mots": [
+    "hip thrust",
+    "pont",
+    "glute bridge",
+    "kickback fessier",
+    "hip extension",
+    "extension de hanche",
+    "frog pump"
+   ]
+  },
+  "abduction-hanche": {
+   "nom": "Écarter les cuisses",
+   "actions": [
+    "hanche-abduction"
+   ],
+   "modeles": [],
+   "mots": [
+    "abduction de hanche",
+    "hip abduction",
+    "clamshell",
+    "fire hydrant",
+    "monster walk"
+   ]
+  },
+  "adduction-hanche": {
+   "nom": "Serrer les cuisses",
+   "actions": [
+    "hanche-adduction"
+   ],
+   "modeles": [],
+   "mots": [
+    "adduction",
+    "copenhague"
+   ]
+  },
+  "extension-cheville": {
+   "nom": "Monter sur la pointe des pieds",
+   "actions": [
+    "cheville-extension"
+   ],
+   "modeles": [],
+   "mots": [
+    "mollet",
+    "calf",
+    "elevation des talons",
+    "calf raise",
+    "calf press"
+   ]
+  },
+  "extension-coude": {
+   "nom": "Tendre les coudes",
+   "actions": [
+    "coude-extension"
+   ],
+   "modeles": [],
+   "mots": [
+    "triceps",
+    "extension coude",
+    "skull crusher",
+    "kickback",
+    "skullcrusher",
+    "barre au front",
+    "tate press",
+    "jm press"
+   ]
+  },
+  "ecarte": {
+   "nom": "Ramener les bras devant soi",
+   "actions": [
+    "epaule-adduction-horizontale"
+   ],
+   "modeles": [],
+   "mots": [
+    "ecarte",
+    "fly",
+    "pec deck",
+    "crossover"
+   ]
+  },
+  "oiseau": {
+   "nom": "Ouvrir les bras vers l’arrière",
+   "actions": [
+    "epaule-abduction-horizontale",
+    "omoplate-retraction"
+   ],
+   "modeles": [],
+   "mots": [
+    "oiseau",
+    "reverse fly",
+    "face pull",
+    "rear delt"
+   ]
+  },
+  "pullover": {
+   "nom": "Ramener les bras tendus vers le corps",
+   "actions": [
+    "epaule-extension"
+   ],
+   "modeles": [],
+   "mots": [
+    "pullover",
+    "pull over",
+    "bras tendus a la poulie",
+    "straight arm"
+   ]
+  },
+  "haussement": {
+   "nom": "Hausser les épaules",
+   "actions": [
+    "omoplate-elevation"
+   ],
+   "modeles": [],
+   "mots": [
+    "shrug",
+    "haussement"
+   ]
+  },
+  "rotation-epaule": {
+   "nom": "Tourner le bras",
+   "actions": [
+    "epaule-rotation-externe"
+   ],
+   "modeles": [],
+   "mots": [
+    "rotation externe",
+    "external rotation",
+    "rotation interne"
+   ]
+  },
+  "enroulement": {
+   "nom": "Enrouler le buste ou monter les jambes",
+   "actions": [
+    "buste-flexion"
+   ],
+   "modeles": [],
+   "mots": [
+    "crunch",
+    "sit-up",
+    "releve de jambes",
+    "leg raise",
+    "enroulement",
+    "v-up",
+    "toes to bar",
+    "releve de buste",
+    "dragon flag",
+    "mountain climber"
+   ]
+  },
+  "rotation-buste": {
+   "nom": "Tourner le buste",
+   "actions": [
+    "buste-rotation"
+   ],
+   "modeles": [],
+   "mots": [
+    "rotation du buste",
+    "russian twist",
+    "woodchop",
+    "pallof",
+    "oblique"
+   ]
+  },
+  "gainage": {
+   "nom": "Tenir le corps droit",
+   "actions": [
+    "buste-flexion"
+   ],
+   "modeles": [],
+   "mots": [
+    "gainage",
+    "planche",
+    "plank",
+    "hollow",
+    "dead bug",
+    "bird dog",
+    "body saw",
+    "rollout",
+    "l sit"
+   ]
+  },
+  "poignets": {
+   "nom": "Plier les poignets",
+   "actions": [
+    "poignet-flexion",
+    "poignet-extension"
+   ],
+   "modeles": [],
+   "mots": [
+    "poignet",
+    "wrist"
+   ]
+  },
+  "etirement": {
+   "nom": "Étirer",
+   "actions": [],
+   "modeles": [],
+   "mots": [
+    "etirement",
+    "stretch",
+    "mobilite"
+   ]
+  },
+  "extension-buste": {
+   "nom": "Redresser le buste",
+   "actions": [
+    "buste-extension",
+    "hanche-extension"
+   ],
+   "modeles": [],
+   "mots": [
+    "extension lombaire",
+    "back extension",
+    "hyperextension",
+    "superman"
+   ]
+  },
+  "inclinaison-buste": {
+   "nom": "Pencher le buste de côté",
+   "actions": [
+    "buste-inclinaison"
+   ],
+   "modeles": [],
+   "mots": [
+    "flexion laterale",
+    "side bend"
+   ]
+  },
+  "dips": {
+   "nom": "Pousser vers le bas, bras le long du corps",
+   "actions": [
+    "epaule-flexion",
+    "coude-extension"
+   ],
+   "modeles": [],
+   "mots": [
+    "dips"
+   ]
+  },
+  "halterophilie": {
+   "nom": "Lancer la charge du sol vers le haut",
+   "actions": [
+    "genou-extension",
+    "hanche-extension",
+    "epaule-abduction"
+   ],
+   "modeles": [],
+   "mots": [
+    "arrache",
+    "snatch",
+    "epaule jete",
+    "clean",
+    "high pull",
+    "devil press",
+    "man maker"
+   ]
+  }
+ },
+ "positions": {
+  "debout": {
+   "nom": "Debout",
+   "modele": "curl-barre"
+  },
+  "penche": {
+   "nom": "Buste penché, debout",
+   "modele": "rowing-barre"
+  },
+  "assis": {
+   "nom": "Assis, buste libre",
+   "modele": "machine-seated-cable-row"
+  },
+  "assis-dossier": {
+   "nom": "Assis contre un dossier",
+   "modele": "machine-chest-press"
+  },
+  "allonge": {
+   "nom": "Allongé sur le dos, sur un banc",
+   "modele": "developpe-couche-barre"
+  },
+  "suspendu": {
+   "nom": "Suspendu à une barre",
+   "modele": "traction"
+  },
+  "appui-sol": {
+   "nom": "En appui sur les mains et les pieds",
+   "modele": "pompe"
+  }
+ },
+ "resistances": {
+  "poids": "le poids de la charge, vers le bas",
+  "cable": "un câble, vers sa poulie",
+  "corps": "le poids du corps",
+  "tibia": "un boudin poussé vers l’avant par le bas des jambes",
+  "tibia-arriere": "un boudin tiré vers l’arrière par le bas des jambes",
+  "pieds": "un plateau poussé par les pieds",
+  "direction": "une poignée de machine, dans le sens indiqué"
+ }
+}

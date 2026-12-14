@@ -1,0 +1,105 @@
+{
+  "cle": "poulie-basse-assise",
+  "nom": "Tirage horizontal à la poulie basse",
+  "pieces": [
+    {
+      "forme": "coussin",
+      "nom": "le siège",
+      "p": [0, 0.395, -0.05],
+      "d": [0.34, 0.07, 0.5],
+      "appui": true
+    },
+    {
+      "forme": "boite",
+      "p": [0, 0.035, 0.4],
+      "d": [0.08, 0.05, 1.5],
+      "nom": "le rail au sol"
+    },
+    {
+      "forme": "boite",
+      "p": [0, 0.2, -0.2],
+      "d": [0.07, 0.32, 0.07],
+      "decor": true
+    },
+    {
+      "forme": "boite",
+      "p": [0, 0.2, 0.1],
+      "d": [0.07, 0.32, 0.07],
+      "decor": true
+    },
+    {
+      "forme": "boite",
+      "p": [0, 0.035, -0.2],
+      "d": [0.5, 0.05, 0.07],
+      "decor": true
+    },
+    {
+      "forme": "boite",
+      "nom": "le repose-pied",
+      "p": [0.16, 0.36, 0.87],
+      "d": [0.14, 0.3, 0.03],
+      "angle": -20,
+      "miroir": true
+    },
+    {
+      "forme": "tube",
+      "a": [0.23, 0.3, 0.93],
+      "b": [0.05, 0.1, 1.1],
+      "miroir": true,
+      "decor": true,
+      "matiere": "cadre"
+    },
+    {
+      "forme": "boite",
+      "p": [0.15, 0.9, 1.25],
+      "d": [0.05, 1.75, 0.06],
+      "miroir": true,
+      "decor": true
+    },
+    {
+      "forme": "boite",
+      "p": [0, 1.75, 1.25],
+      "d": [0.35, 0.06, 0.06],
+      "decor": true
+    },
+    {
+      "forme": "boite",
+      "p": [0, 0.035, 1.25],
+      "d": [0.6, 0.05, 0.3],
+      "decor": true
+    },
+    {
+      "forme": "pile",
+      "p": [0, 0, 1.25],
+      "h": 1.72
+    },
+    {
+      "forme": "poulie",
+      "p": [0, 0.72, 1.12]
+    },
+    {
+      "forme": "cable",
+      "a": [0, 0.72, 1.08]
+    },
+    {
+      "forme": "tube",
+      "a": [0.06, 0.86, 0.655],
+      "b": [0.06, 0.86, 0.785],
+      "r": 0.014,
+      "matiere": "caoutchouc",
+      "miroir": true,
+      "suit": "charge",
+      "nom": "la poignée",
+      "tenu": true
+    },
+    {
+      "forme": "tube",
+      "a": [0.06, 0.86, 0.785],
+      "b": [0, 0.86, 0.85],
+      "r": 0.008,
+      "miroir": true,
+      "suit": "charge",
+      "decor": true
+    }
+  ]
+}

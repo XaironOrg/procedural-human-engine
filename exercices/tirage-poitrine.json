@@ -2,6 +2,8 @@
   "cle": "tirage-poitrine",
   "catalogue": 303,
   "nom": "Tirage poitrine à la poulie haute",
+  "geste": "tirage-vertical",
+  "position": "assis",
   "effort": "aller",
   "tempo": {
     "depart": 0.25,
@@ -12,24 +14,12 @@
   "bassin": {
     "y": 0.575,
     "z": 0,
-    "angle": [
-      -4,
-      -16
-    ]
+    "angle": [-4, -16]
   },
   "dos": {
-    "flexion": [
-      0,
-      -8
-    ],
-    "tete": [
-      -4,
-      -4
-    ],
-    "omoplates": [
-      0,
-      -14
-    ]
+    "flexion": [0, -8],
+    "tete": [-4, -4],
+    "omoplates": [0, -14]
   },
   "mains": {
     "mode": "prise",
@@ -54,14 +44,8 @@
   "charge": {
     "sur": "libre",
     "kg": 55,
-    "y": [
-      1.755,
-      1.2
-    ],
-    "z": [
-      0.1,
-      0.14
-    ],
+    "y": [1.755, 1.2],
+    "z": [0.1, 0.14],
     "resistance": "cable"
   },
   "materiel": [
@@ -75,16 +59,8 @@
     }
   ],
   "muscles": {
-    "principaux": [
-      "dorsaux"
-    ],
-    "secondaires": [
-      "biceps",
-      "trapezes",
-      "epaules-arriere",
-      "abdos",
-      "avant-bras"
-    ]
+    "principaux": ["dorsaux"],
+    "secondaires": ["biceps", "trapezes", "epaules-arriere", "abdos", "avant-bras"]
   },
   "camera": {
     "azimut": 150,

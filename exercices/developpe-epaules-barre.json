@@ -2,6 +2,8 @@
   "cle": "developpe-epaules-barre",
   "catalogue": 30,
   "nom": "Développé épaules à la barre",
+  "geste": "poussee-verticale",
+  "position": "debout",
   "effort": "aller",
   "tempo": {
     "depart": 0.3,
@@ -16,31 +18,19 @@
     "angle": -2
   },
   "dos": {
-    "flexion": [
-      -9,
-      -3
-    ],
-    "tete": [
-      -6,
-      4
-    ],
+    "flexion": [-9, -3],
+    "tete": [-6, 4],
     "omoplates": 0
   },
   "mains": {
     "mode": "prise",
     "largeur": 0.29,
     "prise": 0,
-    "poignet": [
-      -5,
-      -4
-    ],
+    "poignet": [-5, -4],
     "coudes": {
       "x": 0.6,
       "y": -1,
-      "z": [
-        0.8,
-        0.2
-      ]
+      "z": [0.8, 0.2]
     }
   },
   "jambes": {
@@ -54,15 +44,8 @@
   "charge": {
     "sur": "tronc",
     "kg": 50,
-    "y": [
-      1.54,
-      2.1
-    ],
-    "z": [
-      0.19,
-      0.19,
-      0.0
-    ]
+    "y": [1.54, 2.1],
+    "z": [0.19, 0.19, 0.0]
   },
   "materiel": [
     {
@@ -70,14 +53,8 @@
     }
   ],
   "muscles": {
-    "principaux": [
-      "epaules-avant",
-      "epaules-cote"
-    ],
-    "secondaires": [
-      "triceps",
-      "trapezes"
-    ]
+    "principaux": ["epaules-avant", "epaules-cote"],
+    "secondaires": ["triceps", "trapezes"]
   },
   "camera": {
     "azimut": 35,

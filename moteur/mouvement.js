@@ -129,7 +129,7 @@ export class Mouvement {
 
   bras(c, s, v) {
     const { c: C, rep, f, etat: e } = this, { os } = C, r = rep[c], M = f.mains, O = e.cotes[c], l1 = r.bras.length(), l2 = r.av.length(), qT = e.tronc, qTi = qT.clone().invert();
-    const prise = rad(v(M.prise)), a = V(Math.cos(prise), 0, -s * Math.sin(prise)), P = M.coudes || {}, pole = V(s * v(P.x, 1), v(P.y, -0.5), v(P.z, 0));
+    const prise = rad(v(M.prise)), bas = rad(v(M.bascule)), a = V(Math.cos(prise), -s * Math.sin(prise) * Math.sin(bas), -s * Math.sin(prise) * Math.cos(bas)), P = M.coudes || {}, pole = V(s * v(P.x, 1), v(P.y, -0.5), v(P.z, 0));
     const retrait = s * rad(v(f.dos?.omoplates)), clav = os['clavicle' + c], ecr = os['shoulder01' + c];
     let hausse = 0, res, h, n, poignet, G;
     for (let tour = 0; tour < 4; tour++) {
@@ -186,7 +186,7 @@ export class Mouvement {
   }
   jambePosee(c, s, v) {
     const J = this.f.jambes, r = this.rep[c], O = this.etat.cotes[c], { R0 } = this.c, ouv = rad(v(J.ouverture, 10)), talon = rad(v(J.talon));
-    const qy = axeA(Y, s * ouv), qp = qy.clone().multiply(axeA(X, talon)), sol = V(s * v(J.ecart), v(J.hauteur), v(J.avance));
+    const qy = axeA(Y, s * ouv).multiply(axeA(X, -rad(v(J.pied)))), qp = qy.clone().multiply(axeA(X, talon)), sol = V(s * v(J.ecart), v(J.hauteur), v(J.avance));
     const balle = sol.clone().add(V(r.avantPied.x, r.avantPied.y + R0['foot' + c].y, r.avantPied.z).applyQuaternion(qy)), chev = balle.clone().sub(r.avantPied.clone().applyQuaternion(qp));
     O.hanche = this.c.pos('upperleg01' + c); const g = rad(v(J.genoux, v(J.ouverture, 10))), pole = V(s * Math.sin(g), v(J.poleHaut, 0.25), Math.cos(g));
     const k = this.plie(O.hanche, chev, r.cu.length(), r.ti.length(), pole); O.genou = k.j; O.cheville = k.c; this.etat.ecartPied = Math.max(this.etat.ecartPied, k.c.distanceTo(chev));

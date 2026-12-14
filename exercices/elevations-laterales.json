@@ -2,6 +2,8 @@
   "cle": "elevations-laterales",
   "catalogue": 114,
   "nom": "Élévations latérales aux haltères",
+  "geste": "elevation-bras",
+  "position": "debout",
   "effort": "aller",
   "tempo": {
     "depart": 0.2,
@@ -22,15 +24,9 @@
   },
   "mains": {
     "mode": "angles",
-    "elevation": [
-      12,
-      88
-    ],
+    "elevation": [12, 88],
     "plan": 75,
-    "coude": [
-      12,
-      18
-    ],
+    "coude": [12, 18],
     "prise": 90
   },
   "jambes": {
@@ -51,13 +47,8 @@
     }
   ],
   "muscles": {
-    "principaux": [
-      "epaules-cote"
-    ],
-    "secondaires": [
-      "epaules-avant",
-      "trapezes"
-    ]
+    "principaux": ["epaules-cote"],
+    "secondaires": ["epaules-avant", "trapezes"]
   },
   "camera": {
     "azimut": 25,
