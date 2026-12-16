@@ -1,6 +1,7 @@
 // Tout exercice du catalogue a un geste, et ce geste se vérifie ou le dit (XAI-80).
 import test, { after } from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import { join } from 'node:path'; import { pathToFileURL } from 'node:url'; import { copieAtelier } from './atelier.mjs';
 import { CARTE, gesteDe } from '../moteur/muscles.js';
+import { MESUREES } from '../moteur/biomeca.js';
 const A = copieAtelier(); after(() => A.fin());
 const API = await import(pathToFileURL(join(A.d, 'ia/api.mjs')));
 const { verifie } = await import(pathToFileURL(join(A.d, 'outils/node.mjs')));
@@ -14,6 +15,7 @@ const NON_MESURES = {
   320: 'le cou n’est pas mesuré', 520: 'le cou n’est pas mesuré',
   413: 'les rotations de hanche ne sont pas mesurées', 485: 'les rotations de hanche ne sont pas mesurées',
   450: 'la rotation de l’avant-bras n’est pas mesurée', 458: 'la charge tourne autour de la tête, sans angle mesuré', 489: 'la charge tourne autour de la tête, sans angle mesuré',
+  176: 'charnière mêlée d’inclinaison et de rotation, bras tenu en l’air', 476: 'charnière mêlée d’inclinaison et de rotation, bras tenu en l’air',
   534: 'le pied libre se déplace dans des directions libres', 574: 'la rotation de cheville n’est pas mesurée',
 };
 const CARDIO = [207, 209, 212, 224, 229, 230, 251, 252, 253, 254, 273, 275, 288, 289, 293, 294, 296, 297, 305, 340, 341, 342, 343, 344, 349, 365, 381, 384, 386, 387, 388, 390, 394, 397, 400, 579, 610];
@@ -28,7 +30,7 @@ test('cardio : natation, course, rameur, vélo, escaliers, cordes et machines on
   for (const id of CARDIO) assert.match(de(id), /^(cardio-|saut$)/, `${id}`);
 });
 test('familles : quelques repères', () => {
-  for (const [id, g] of [[394, 'cardio-jambes'], [568, 'cardio-jambes'], [275, 'cardio-bras'], [230, 'cardio-nage'], [340, 'cardio-rameur'], [57, 'saut'], [618, 'maintien'], [426, 'flexion-cheville'], [580, 'mobilite-dos'], [523, 'retraction-omoplates'], [68, 'poussee-horizontale'], [504, 'tirage-vertical'], [401, 'squat'], [176, 'charniere-hanche']]) assert.equal(de(id), g, `${id}`);
+  for (const [id, g] of [[394, 'cardio-jambes'], [568, 'cardio-jambes'], [275, 'cardio-bras'], [230, 'cardio-nage'], [340, 'cardio-rameur'], [57, 'saut'], [618, 'maintien'], [426, 'flexion-cheville'], [580, 'mobilite-dos'], [523, 'retraction-omoplates'], [68, 'poussee-horizontale'], [504, 'tirage-vertical'], [401, 'squat'], [176, 'non-mesure'], [297, 'cardio-jumping-jack'], [365, 'cardio-ski'], [417, 'moulinet-bras'], [656, 'pike']]) assert.equal(de(id), g, `${id}`);
 });
 
 const creer = (o) => API.creer(o).split('\n'), erreurs = (l) => l.filter((x) => x.startsWith('ERREUR')).join('\n');
@@ -72,4 +74,48 @@ test('geste sans mesure possible : jamais un silence', () => {
   const l = creer({ catalogue: 485, modele: 'curl-halteres', cle: 'cercles' });
   assert.match(l.join('\n'), /attention Mouvement non vérifié/); assert.match(l.join('\n'), /mouvement non vérifié\)/);
   for (const [k, g] of Object.entries(CARTE.gestes)) if (!g.actions.length && !g.maintien) assert.ok(g.raison, `${k} : raison absente`);
+});
+
+/* ---------- Relecture de la PR 7 : fiches justes refusées, fiches fausses acceptées ---------- */
+// Debout, immobile, sans matériel ni charge : chaque cas ne change que ce qu'il veut montrer.
+const debout = (cle, catalogue, ch = {}) => creer({ catalogue, modele: 'curl-halteres', cle, changements: { materiel: [], 'charge.kg': 0, equilibre: false, 'jambes.mode': 'libre', 'jambes.hanche': 0, 'jambes.genou': 0, 'jambes.cheville': 0, 'jambes.ecart': 4, 'bassin.y': 1.1, 'bassin.angle': 0, 'dos.tete': 0, 'mains.elevation': 8, 'mains.plan': 0, 'mains.coude': 10, 'mains.prise': 90, ...ch } });
+const valide = (cle, catalogue, ch) => { assert.equal(erreurs(debout(cle, catalogue, ch)), '', cle); assert.match(API.valider({ cle }), /^Validé/); };
+const refuse = (cle, catalogue, ch) => assert.match(erreurs(debout(cle, catalogue, ch)), MOUVEMENT, cle);
+
+test('maintien à une main ou sur une jambe : le nom n’exige pas des côtés qui bougent différemment', () => {
+  valide('disques', 330, { 'droite.mainLibre': true });
+  valide('une-jambe', 533, { 'droite.jambes.genou': 90 });
+});
+test('jumping jack : bras et jambes s’écartent, un squat copié est refusé', () => {
+  valide('jack', 297, { 'jambes.ecart': [4, 25], 'mains.elevation': [10, 160], 'mains.plan': 90 });
+  assert.match(erreurs(creer({ catalogue: 297, modele: 'squat-barre', cle: 'jack-squat' })), MOUVEMENT);
+  refuse('jack-bras-seuls', 297, { 'mains.elevation': [10, 160], 'mains.plan': 90 });
+});
+test('moulinets et passages d’épaules : jugés sur tout le trajet', () => {
+  valide('moulinets', 417, { 'mains.elevation': [10, 180, 10] });
+  for (const id of [443, 423]) valide(`passage-${id}`, id, { 'mains.elevation': [40, 180, -40] });
+  refuse('moulinets-immobiles', 417, {});
+});
+test('pike : la flexion des hanches compte', () => {
+  valide('pike', 656, { 'jambes.hanche': [0, 90] });
+});
+test('ski-ergomètre : bras tirés vers le bas, un développé couché est refusé', () => {
+  valide('ski', 365, { 'mains.elevation': [150, 10] });
+  assert.match(erreurs(creer({ catalogue: 365, modele: 'developpe-couche-barre', cle: 'ski-couche' })), MOUVEMENT);
+});
+test('maintien : des hanches qui s’écartent ou une tête qui bouge se voient', () => {
+  valide('tenu-droit', 618, { 'mains.elevation': 170 });
+  refuse('tenu-ecart', 618, { 'mains.elevation': 170, 'jambes.ecart': [4, 35] });
+  refuse('tenu-tete', 618, { 'mains.elevation': 170, 'dos.tete': [-30, 30] });
+});
+test('power pull à un bras : le nom n’a pas à le dire', () => {
+  valide('power-pull', 657, { 'mains.elevation': [80, 10], 'mains.coude': [10, 110], 'droite.mainLibre': true, 'droite.mains.elevation': 8, 'droite.mains.coude': 10 });
+});
+test('saut : un leg extension, sans hanche ni cheville, est refusé', () => {
+  assert.match(erreurs(creer({ catalogue: 57, modele: 'leg-extension', cle: 'saut-genoux' })), MOUVEMENT);
+});
+test('mouvement non vérifié : le nombre d’entrées est figé, un nouveau nom rangé là se voit', () => {
+  const n = {};
+  for (const e of CATALOGUE) { const k = geste(e), g = CARTE.gestes[k]; if (!g.maintien && !g.trajet && (k === 'gainage' || !g.actions.some((a) => MESUREES.has(a)))) n[k] = (n[k] || 0) + 1; }
+  assert.deepEqual(n, { etirement: 14, 'rotation-buste': 15, gainage: 17, 'non-mesure': 14, haussement: 9, 'abduction-hanche': 8, poignets: 6, 'inclinaison-buste': 5, 'rotation-epaule': 5, 'adduction-hanche': 2 }); // 95 entrées
 });

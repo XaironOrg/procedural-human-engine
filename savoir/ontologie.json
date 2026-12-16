@@ -549,8 +549,7 @@
     "swing",
     "rack pull",
     "hip hinge",
-    "charniere de hanche",
-    "windmill"
+    "charniere de hanche"
    ]
   },
   "poussee-horizontale": {
@@ -658,8 +657,6 @@
    "mots": [
     "elevation",
     "raise",
-    "moulinets de bras",
-    "passages d epaules",
     "flexion des epaules"
    ]
   },
@@ -814,8 +811,7 @@
     "toes to bar",
     "releve de buste",
     "dragon flag",
-    "mountain climber",
-    "pike aux sangles"
+    "mountain climber"
    ]
   },
   "rotation-buste": {
@@ -986,7 +982,7 @@
    ]
   },
   "cardio-nage": {
-   "nom": "Cardio : les deux bras ensemble (brasse, papillon, ski-ergomètre)",
+   "nom": "Cardio : les deux bras ensemble (brasse, papillon)",
    "actions": [
     "epaule-flexion",
     "epaule-extension",
@@ -997,8 +993,7 @@
     "brasse",
     "breaststroke",
     "papillon",
-    "butterfly",
-    "ski erg"
+    "butterfly"
    ]
   },
   "cardio-rameur": {
@@ -1019,6 +1014,10 @@
   },
   "saut": {
    "nom": "Sauter",
+   "dont": [
+    "hanche-extension",
+    "cheville-extension"
+   ],
    "actions": [
     "genou-extension",
     "hanche-extension",
@@ -1028,7 +1027,6 @@
     "saut",
     "bond",
     "box jump",
-    "jumping jack",
     "corde a sauter",
     "jump rope",
     "reception sur une jambe",
@@ -1087,6 +1085,7 @@
    "raison": "le moteur ne mesure pas l’articulation qui fait ce mouvement, ou il enchaîne plusieurs gestes",
    "mots": [
     "turkish get up",
+    "windmill",
     "extension du cou",
     "retraction du menton",
     "transition 90 90",
@@ -1095,6 +1094,53 @@
     "halo",
     "deplacements du pied libre",
     "rotation de cheville"
+   ]
+  },
+  "cardio-jumping-jack": {
+   "nom": "Cardio : jumping jack (bras et jambes s’écartent)",
+   "actions": [
+    "epaule-abduction",
+    "hanche-abduction"
+   ],
+   "trajet": {
+    "bras": 60,
+    "pieds": 0.2
+   },
+   "mots": [
+    "jumping jack"
+   ]
+  },
+  "moulinet-bras": {
+   "nom": "Faire tourner les bras ou les passer par-dessus la tête",
+   "actions": [
+    "epaule-flexion",
+    "epaule-abduction"
+   ],
+   "trajet": {
+    "bras": 120
+   },
+   "mots": [
+    "moulinets de bras",
+    "passages d epaules"
+   ]
+  },
+  "pike": {
+   "nom": "Monter le bassin, jambes tendues (pike)",
+   "actions": [
+    "hanche-flexion",
+    "buste-flexion"
+   ],
+   "mots": [
+    "pike aux sangles"
+   ]
+  },
+  "cardio-ski": {
+   "nom": "Cardio : ski-ergomètre (bras tirés vers le bas)",
+   "actions": [
+    "epaule-extension"
+   ],
+   "mots": [
+    "ski erg"
    ]
   }
  },
@@ -1138,7 +1184,7 @@
   {"mots": "unilateral(e|es|aux)?|(une|un) (jambe|bras|pied|main)", "mesure": "un-cote", "min": 25, "dit": "un côté travaille, l’autre non", "regle": "droite.mains ou droite.jambes pour le côté au repos, et droite.mainLibre true si la main droite ne tient rien"},
   {"mots": "chaque (jambe|bras|pied|main)|croise(e|es|s)?", "mesure": "ecart-cotes", "min": 25, "dit": "les deux côtés ne font pas la même chose", "regle": "règle le côté droit à part dans droite (droite.inverse true si chaque côté fait le geste à son tour)"}
  ],
- "asymetrie": {"mots": "unilateral(e|es|aux)?|alterne(e|es|s)?|(une|un|chaque) (jambe|bras|pied|main)|fente(s)?|bulgare|split|croise(e|es|s)?", "angle": 25, "pieds": 0.3, "dit": "Les deux côtés ne font pas la même chose, et le nom ne le dit pas", "regle": "Ajoute au nom « unilatéral », « alterné », « un bras », « une jambe » ou « fente », ou rends les deux côtés pareils (retire le bloc droite)"},
+ "asymetrie": {"mots": "unilateral(e|es|aux)?|alterne(e|es|s)?|(une|un|chaque) (jambe|bras|pied|main)|fente(s)?|bulgare|power pull|split|croise(e|es|s)?", "angle": 25, "pieds": 0.3, "dit": "Les deux côtés ne font pas la même chose, et le nom ne le dit pas", "regle": "Ajoute au nom « unilatéral », « alterné », « un bras », « une jambe » ou « fente », ou rends les deux côtés pareils (retire le bloc droite)"},
  "resistances": {
   "poids": "le poids de la charge, vers le bas",
   "cable": "un câble, vers sa poulie",
