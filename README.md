@@ -34,6 +34,8 @@ Serveur MCP local, sans dépendance ni réseau :
 | `voir` | petit croquis de contrôle |
 | `valider` | marque la fiche terminée, refusé s'il reste une erreur, si le numéro du catalogue a disparu ou changé, ou si le geste contredit le nom de l'exercice |
 
+Limite de `valider` : 101 entrées du catalogue sur 697 ont un nom où aucun geste n'est reconnu. Pour elles, le geste n'est pas comparé au nom ; le numéro reste contrôlé.
+
 Le modèle ne donne que des choix. Les calculs, les contrôles et les réparations se font sans IA.
 
 ## Dossiers
