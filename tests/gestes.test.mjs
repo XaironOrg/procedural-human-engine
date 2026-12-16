@@ -173,3 +173,18 @@ test('maintien : un balancement des jambes de 5° n’est pas un mouvement, 20 c
   for (const id of [256, 619]) valide(`balance-${id}`, id, { 'jambes.hanche': [0, 5, 0] });
   refuse('monte', 618, { 'mains.elevation': 170, 'bassin.y': [1.1, 1.3] });
 });
+
+/* ---------- Relecture de la PR 8 : branches sans test, tolérance en hauteur, réglages près des seuils ---------- */
+test('ski-ergomètre : des bras qui ne finissent pas en bas sont refusés', () => {
+  refuse('ski-reste-haut', 365, { 'mains.elevation': [170, 90] });
+});
+test('saut : la seule pointe de pied suffit, sans que les pieds montent', () => {
+  valide('saut-pointe-seule', 57, { 'jambes.hanche': [30, 0], 'jambes.genou': [40, 0], 'jambes.cheville': [0, 35] });
+});
+test('maintien : un corps qui monte de 11 cm est refusé, la tolérance ne vaut qu’à l’horizontale', () => {
+  for (const id of [618, 619]) refuse(`monte-11-${id}`, id, { 'mains.elevation': 170, 'bassin.y': [1.1, 1.21] });
+});
+test('réglages justes près des seuils : pike genou à 28°, jumping jack coude à 40°', () => {
+  valide('pike-28', 656, { 'jambes.hanche': [0, 90], 'jambes.genou': 28 });
+  valide('jack-40', 297, { 'jambes.ecart': [4, 25], 'mains.elevation': [10, 160], 'mains.plan': 90, 'mains.coude': 40 });
+});

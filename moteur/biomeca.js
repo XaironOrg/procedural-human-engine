@@ -179,9 +179,11 @@ export function controle(mv, mat, f = mv.f, { instants = 9 } = {}) {
   const tendu = !pliees.length, raide = pliees.map((x) => `. Garde le ${x.a} sous ${x.max}° (vu ${x.vu}°)`).join(''), trop = pliees.reduce((s, x) => s + (x.vu - x.max) / 10, 0);
   if (geste?.maintien) { // tout le trajet, pas seulement le départ et l'arrivée : un aller-retour bouge aussi
     const trajet = Math.round(Math.max(haute, amp(vues.map((x) => x.dos)), amp(vues.map((x) => x.omoplates)), amp(vues.map((x) => x.tete)), ...COTES.flatMap(([k]) => [S[k].bras, ...['genou', 'coude', 'hanche', 'cheville'].map((a) => S[k].ext[a][1] - S[k].ext[a][0])])));
-    // Une jambe qui s’écarte ne change aucun angle mesuré : le pied, lui, se déplace. 12 cm font environ 8° à la hanche, un balancement de 5° passe.
-    const glisse = Math.max(...COTES.flatMap(([k]) => S[k].vues.map((x) => x.cheville.distanceTo(S[k].vues[0].cheville)))), tenu = trajet < 12 && glisse < 0.12;
-    dit(tenu, 'Le mouvement est bien celui du geste', `« ${geste.nom} » : rien ne doit bouger. Vu : ${tenu ? 'rien ne bouge' : `jusqu’à ${trajet}° et un pied déplacé de ${mm(glisse)} pendant le geste`}`, 'erreur', 1 + trajet / 10 + glisse * 10);
+    // Une jambe qui s’écarte ne change aucun angle mesuré : le pied, lui, se déplace. À l’horizontale, 12 cm font environ 8° à la hanche, un
+    // balancement de 5° passe. En hauteur rien ne se balance : 5 cm, c’est le corps qui monte ou descend.
+    const ecarts = COTES.flatMap(([k]) => S[k].vues.map((x) => x.cheville.clone().sub(S[k].vues[0].cheville))), glisse = Math.max(...ecarts.map((d) => Math.hypot(d.x, d.z))), monter = Math.max(...ecarts.map((d) => Math.abs(d.y)));
+    const tenu = trajet < 12 && glisse < 0.12 && monter < 0.05;
+    dit(tenu, 'Le mouvement est bien celui du geste', `« ${geste.nom} » : rien ne doit bouger. Vu : ${tenu ? 'rien ne bouge' : `jusqu’à ${trajet}° et un pied déplacé de ${mm(glisse)} à plat, ${mm(monter)} en hauteur, pendant le geste`}`, 'erreur', 1 + trajet / 10 + (glisse + monter) * 10);
     // « Une main », « une jambe » : rien ne bouge, c’est la posture qui distingue les côtés (main libre, pied levé).
     const main = mv.etat.tient.length === 1, jambe = Math.min(...S['.L'].vues.map((x, i) => Math.abs(x.cheville.y - S['.R'].vues[i].cheville.y))) >= 0.05;
     for (const [mots, ok, quoi, regle] of [['(une|un) (main|bras)', main, 'une seule main tient', 'droite.mainLibre true'], ['(une|un) (jambe|pied)', jambe, 'un pied est levé', 'droite.jambes.genou ou droite.jambes.hanche'], ['unilateral(e|es|aux)?', main || jambe, 'un seul côté travaille', 'droite.mainLibre true, ou droite.jambes']])
@@ -190,10 +192,12 @@ export function controle(mv, mat, f = mv.f, { instants = 9 } = {}) {
     const { bras, pieds = 0, cote: ouvert, petits } = geste.trajet, leve = Math.round(Math.min(S['.L'].bras, S['.R'].bras)), ecarte = amp(S['.L'].vues.map((x, i) => x.cheville.x - S['.R'].vues[i].cheville.x));
     const dehors = (x, seuil) => x.bras.x >= Math.sin(THREE.MathUtils.degToRad(seuil)), lateral = !ouvert || COTES.every(([k]) => S[k].vues.some((x) => dehors(x, ouvert)));
     // Limite : une fiche décrit une courbe de trois poses, pas une boucle. Un petit cercle y est un va-et-vient à l’horizontale : une simple pulsation des bras passe aussi.
+    // Limite : les passages d’épaules (423, 443) se valident avec une élévation latérale, ni l’élastique ni le bâton ne sont exigés.
     const cercles = petits && new RegExp(` (${petits.mots}) `).test(promis) && leve >= petits.bras && COTES.every(([k]) => S[k].vues.every((x) => Math.abs(x.A.epaule - 90) <= 25 && dehors(x, 45)));
     dit((leve >= bras || cercles) && ecarte >= pieds && lateral && tendu, 'Le mouvement est bien celui du geste', `« ${geste.nom} » demande des bras qui parcourent au moins ${bras}°${ouvert ? ' en passant sur le côté' : ''}${petits ? ` (ou, pour des ${petits.mots}, de petits cercles bras à l’horizontale)` : ''}${pieds ? ` et des pieds qui s’écartent d’au moins ${mm(pieds)}` : ''}. Vu : ${leve}°${pieds ? ` et ${mm(ecarte)}` : ''}${lateral ? '' : ', bras jamais sur le côté'}${raide}`, 'erreur', 1 + Math.max(0, bras - leve) / 10 + Math.max(0, pieds - ecarte) * 10 + (lateral ? 0 : 1) + trop);
   } else if (prevu.length && f.geste !== 'gainage') {
-    // Limites : le moteur compare des angles et des positions, sans élan. Un tirage vertical passe pour le ski-ergomètre, un squat sur la pointe des pieds pour un saut.
+    // Limites : le moteur compare des angles et des positions, sans élan. Un tirage vertical passe pour le ski-ergomètre, un squat sur la pointe des pieds pour un saut,
+    // de même qu’une simple montée sur les pointes, debout.
     // Une réception se juge sur la flexion seule : elle ne se distingue pas d’un squat.
     const h = geste.hauteur, haut = !h || COTES.every(([k]) => S[k].ext.epaule[1] >= h.haut && S[k].ext.epaule[0] <= h.bas);
     const v = geste.envol, envol = !v || new RegExp(` (${v.sauf}) `).test(promis) || COTES.some(([k]) => S[k].ext.cheville[0] <= -v.pointe || amp(S[k].vues.map((x) => x.cheville.y)) >= v.pied);
