@@ -18,7 +18,7 @@ const cleOk = (c) => (typeof c === 'string' && CLE.test(c) ? c : non('« cle » 
 export function fiches() { Object.assign(MACHINES, dossier('machines')); const o = {}; for (const f of Object.values(dossier('exercices'))) o[f.cle] = { ...f, etat: 'termine' }; for (const f of Object.values(dossier('brouillons'))) o[f.cle] = { ...f, etat: 'brouillon' }; return o; }
 const prend = (cle) => { const f = fiches(); return Object.hasOwn(f, cleOk(cle)) ? f[cle] : non(`Fiche « ${cle} » absente. Utilise chercher ou creer.`); };
 const ecritJson = (p, o) => { writeFileSync(ici(p + '.tmp'), texte(o) + '\n'); renameSync(ici(p + '.tmp'), ici(p)); }; // jamais de fichier à moitié écrit pour qui lit en même temps
-const ecritFiche = (d, f) => { const g = copie(f); if (d === 'exercices') { delete g.etat; delete g.base; } else g.etat = 'brouillon'; mkdirSync(ici(d), { recursive: true }); ecritJson(`${d}/${f.cle}.json`, g); };
+const ecritFiche = (d, f) => { const g = copie(f); if (d === 'exercices') { delete g.etat; delete g.base; delete g.origine; } else g.etat = 'brouillon'; mkdirSync(ici(d), { recursive: true }); ecritJson(`${d}/${f.cle}.json`, g); };
 /** JSON lisible : les petites listes restent sur une ligne. */
 export const texte = (o) => JSON.stringify(o, null, 2).replace(/\[\s+((?:-?[\d.e-]+,?\s*)+|(?:"[^"]*",?\s*)+)\]/g, (_, m) => `[${m.replace(/\s+/g, ' ').trim()}]`);
 const verifie = (f, o) => { mouvement.charge(f); return controle(mouvement, new Materiel(f), f, o); };
@@ -85,6 +85,8 @@ function place(f, position, ch) {
   if (!position || position === f.position) return ''; if (!Object.hasOwn(CARTE.positions, position)) non(`Position inconnue. Choix : ${Object.keys(CARTE.positions).join(', ')}`);
   const r = metEnPosition(f, position, mouvement, !!ch?.materiel); f.position = position; return r ? `. ATTENTION : le corps n’a pas été déplacé, ${r}. À régler à la main ou prends un autre modèle.` : `. Corps mis en position « ${CARTE.positions[position].nom} », mains et charge ont suivi.`;
 }
+/** Numéro du catalogue déjà acquis à une clé : celui de la fiche terminée, sinon celui noté dans le brouillon. */
+const origineDe = (cle, f) => Object.values(dossier('exercices')).find((x) => x.cle === cle)?.catalogue ?? f?.origine;
 /** Nouvelle fiche : d'un exercice du catalogue (id), d'un modèle (cle), ou d'un geste avec une position. */
 export function creer({ catalogue, cle, nom, geste, position, modele, changements } = {}) {
   const t = fiches(), liste = Object.values(t).filter((x) => x.etat === 'termine'); let f, dit;
@@ -93,9 +95,13 @@ export function creer({ catalogue, cle, nom, geste, position, modele, changement
   const veut = { geste: geste || (ex && gesteDe(ex.nom_fr, ex.nom_en)), position, materiel: changements?.materiel ? litMateriel(changements.materiel) : ex && DU_MATERIEL.filter(([m]) => ex.materiel.includes(m)).map(([, type]) => ({ type })) };
   const notes = modeles(liste, veut), meilleurs = notes.filter((x) => x.s === notes[0].s).map((x) => x.f);
   const choix = modele ? t[modele] : veut.geste || position ? meilleurs[0] : null;
-  if (ex) { f = brouillon(ex, modele ? [choix] : choix ? meilleurs : liste, CATALOGUE); if (geste) f.geste = geste; if (cle) f.cle = cle; if (nom) f.nom = nom; dit = `Point de départ : ${f.base}`; }
-  else { if (!choix) non('Donne catalogue (id), modele (clé) ou geste. Voir guide.'); if (!nom) non('Donne un nom'); f = copie(choix); delete f.catalogue; Object.assign(f, { cle: cle || sansAccent(nom).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60), nom, base: choix.nom }); if (geste) f.geste = geste; dit = `Point de départ : ${choix.nom}`; }
-  cleOk(f.cle); if (t[f.cle]?.etat === 'termine') non(`« ${f.cle} » est déjà terminé : utilise modifier, ou donne une autre cle`); if (t[f.cle]) dit += '. L’ancien brouillon du même nom est remplacé';
+  if (ex) { f = brouillon(ex, modele ? [choix] : choix ? meilleurs : liste, CATALOGUE); f.origine = ex.id; if (geste) f.geste = geste; if (cle) f.cle = cle; if (nom) f.nom = nom; dit = `Point de départ : ${f.base}`; }
+  else { if (!choix) non('Donne catalogue (id), modele (clé) ou geste. Voir guide.'); if (!nom) non('Donne un nom'); f = copie(choix); delete f.catalogue; delete f.origine; Object.assign(f, { cle: cle || sansAccent(nom).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60), nom, base: choix.nom }); if (geste) f.geste = geste; dit = `Point de départ : ${choix.nom}`; }
+  cleOk(f.cle); if (t[f.cle]?.etat === 'termine') non(`« ${f.cle} » est déjà terminé : utilise modifier, ou donne une autre cle`); if (t[f.cle]) {
+    const numero = origineDe(f.cle, t[f.cle]) ?? t[f.cle].catalogue;
+    if (numero !== undefined && ex?.id !== numero) non(`Refusé : « ${f.cle} » vient de l’exercice ${numero} du catalogue, recrée-la avec "catalogue": ${numero} ou donne une autre cle.`);
+    dit += '. L’ancien brouillon du même nom est remplacé';
+  }
   if (f.geste && !liste.some((x) => x.geste === f.geste)) dit += `. Aucun modèle terminé pour le geste ${f.geste} : le mouvement est à régler.`;
   const mieux = modele && veut.geste && modeles(liste, veut)[0], note = (x) => modeles([x], veut)[0]?.s || 0; if (mieux && mieux.s > note(choix)) dit += `. Un modèle plus proche existe : ${mieux.f.cle} (${mieux.f.position}, ${materielDe(mieux.f)})`;
   dit += place(f, position, changements); applique(f, changements); if (!ex && !changements?.['muscles.principaux']) f.muscles = verifie(f).muscles; ecritFiche('brouillons', f); return `${dit}${inutiles(f, changements)}\n${resume(f)}`;
@@ -130,15 +136,24 @@ export function machine({ cle, nom, pieces }) {
 /** Planche de 3 poses (départ, milieu, arrivée) en PNG. */
 export function voir({ cle, azimut, hauteur }) { const f = prend(cle); mouvement.charge(f); return croquis(mouvement, new Materiel(f), f, { azimut: azimut ?? f.camera?.azimut, hauteur: hauteur ?? f.camera?.hauteur }); }
 
+/** Une fiche venue du catalogue garde son numéro, et son geste ne contredit pas le nom de l'exercice. */
+function horsSujet(f) {
+  const numero = origineDe(f.cle, f);
+  if (numero !== undefined && f.catalogue === undefined) non(`Refusé : la fiche vient de l’exercice ${numero} du catalogue et son numéro a disparu, remets "catalogue": ${numero}.`);
+  if (numero !== undefined && f.catalogue !== numero) non(`Refusé : la fiche vient de l’exercice ${numero} du catalogue et porte maintenant le numéro ${f.catalogue}, remets "catalogue": ${numero}.`);
+  if (f.catalogue === undefined) return;
+  const ex = CATALOGUE.find((e) => e.id === f.catalogue) || non(`Refusé : l’exercice ${f.catalogue} est absent du catalogue.`), g = gesteDe(ex.nom_fr, ex.nom_en);
+  if (g && f.geste !== g) non(`Refusé : le geste « ${f.geste} » contredit l’exercice ${ex.id} du catalogue (« ${ex.nom_fr} »), qui attend le geste « ${g} ».`);
+}
 /** Passe un brouillon dans les exercices terminés, seulement sans erreur. */
 export function valider({ cle }) {
-  const f = prend(cle); if (f.etat !== 'brouillon') return `${f.nom} est déjà terminé.`; const r = verifie(f); if (!r.ok) non(`Refusé, il reste des erreurs.\n${resume(f, r)}`);
+  const f = prend(cle); if (f.etat !== 'brouillon') return `${f.nom} est déjà terminé.`; horsSujet(f); const r = verifie(f); if (!r.ok) non(`Refusé, il reste des erreurs.\n${resume(f, r)}`);
   ecritFiche('exercices', f); if (existsSync(ici(`brouillons/${f.cle}.json`))) rmSync(ici(`brouillons/${f.cle}.json`)); return `Validé : exercices/${f.cle}.json\n${resume(f, r)}`;
 }
 
 /* ---------- Pour le studio local ---------- */
 export const etat = () => ({ exercices: Object.values(dossier('exercices')), brouillons: Object.values(dossier('brouillons')), machines: Object.values(dossier('machines')) });
 /** Enregistre une fiche complète venue du studio, après le même contrôle de forme. */
-export function depose(f) { fiches(); const l = fautes(f); if (l.length) non(l.slice(0, 5).join('\n')); ecritFiche('brouillons', f); return { ok: true }; }
+export function depose(f) { const t = fiches(), l = fautes(f); if (l.length) non(l.slice(0, 5).join('\n')); const numero = origineDe(f.cle, t[f.cle]) ?? t[f.cle]?.catalogue ?? f.catalogue; delete f.origine; if (numero !== undefined) f.origine = numero; ecritFiche('brouillons', f); return { ok: true }; }
 /** Retire un brouillon. Les exercices terminés ne s'effacent pas d'ici. */
 export function efface({ cle } = {}) { const p = ici(`brouillons/${cleOk(cle)}.json`); if (existsSync(p)) rmSync(p); return { ok: true }; }

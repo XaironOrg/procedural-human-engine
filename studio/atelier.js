@@ -53,7 +53,7 @@ export const REGLES = Object.fromEntries([...GESTE.flatMap((s) => s.l), ...CHARG
 export const vueDroite = (f) => ({ ...f, ...cote(f, '.R') });
 const PROPRES = /^droite\.(mains|jambes)\./; // réglages du côté droit qui reprennent ceux des deux côtés
 export const regleDe = (f, c) => (PROPRES.test(c) ? regleDe(vueDroite(f), c.slice(7)) : REGLES[c === 'jambes.ecart' ? `${c}/${f.jambes?.mode === 'libre' ? 'libre' : 'pose'}` : c]);
-const PIECES = { cle: 1, catalogue: 1, nom: 1, geste: 1, position: 1, etat: 1, base: 1, materiel: 1, muscles: 1 };
+const PIECES = { cle: 1, catalogue: 1, nom: 1, geste: 1, position: 1, etat: 1, base: 1, origine: 1, materiel: 1, muscles: 1 };
 /** Explique pourquoi une valeur est refusée, ou ''. */
 export function fauteValeur(f, c, v) {
   const num = (a) => Number.isFinite(a), r = regleDe(f, c);
