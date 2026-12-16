@@ -1003,9 +1003,9 @@
   },
   "cardio-rameur": {
    "nom": "Cardio : rameur (poussée des jambes et tirage des bras)",
-   "aussi": [
-    "coude-flexion"
-   ],
+   "aussi": {
+    "coude-flexion": 45
+   },
    "actions": [
     "genou-extension",
     "hanche-extension"

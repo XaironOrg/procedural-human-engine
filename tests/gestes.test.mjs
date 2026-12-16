@@ -52,10 +52,21 @@ test('alternance trop petite : le défaut diminue en s’en approchant, ajuster 
   const defaut = (cle, h) => { foulee(cle, { 'jambes.hanche': [10, h], 'jambes.genou': [20, 35] }); return verifie(JSON.parse(readFileSync(join(A.d, `brouillons/${cle}.json`), 'utf8'))).controles.find((c) => c.titre === 'Le mouvement est bien celui du geste').ecart; };
   assert.ok(defaut('loin', 25) > defaut('pres', 30));
 });
+test('alternance vue sur le bras entier : un bras devant pendant que l’autre est derrière', () => {
+  const l = erreurs(creer({ catalogue: 275, modele: 'curl-halteres', cle: 'bras', changements: { materiel: [], 'charge.kg': 0, 'droite.inverse': true, 'mains.elevation': [-45, 72], 'mains.plan': 0, 'mains.coude': 20 } }));
+  assert.doesNotMatch(l, MOUVEMENT); assert.doesNotMatch(l, /Le nom est respecté/);
+});
+test('course alternée des hanches seules, genoux fixes : acceptée', () => {
+  const l = erreurs(foulee('hanches', { 'jambes.hanche': [-15, 45], 'jambes.genou': 8 })); assert.doesNotMatch(l, MOUVEMENT); assert.doesNotMatch(l, /Le nom est respecté/);
+});
+test('rameur : un coude à peine plié n’est pas un tirage', () => {
+  assert.match(erreurs(foulee('rame-sans-bras', { 'droite.inverse': false, 'jambes.hanche': [70, 10], 'jambes.genou': [100, 20], 'mains.coude': [10, 25] }, 340)), MOUVEMENT);
+});
 test('maintien : tenir passe, bouger est refusé', () => {
   assert.doesNotMatch(erreurs(creer({ catalogue: 618, modele: 'developpe-epaules-barre', cle: 'tenu', changements: { 'charge.y': 2.1, 'charge.z': 0, 'mains.coudes': { x: 0.6, y: -1, z: 0.2 }, 'mains.poignet': -4, 'bassin.angle': -2, 'dos.flexion': -3 } })), MOUVEMENT);
   assert.match(erreurs(creer({ catalogue: 618, modele: 'developpe-epaules-barre', cle: 'bouge' })), MOUVEMENT);
   assert.match(erreurs(foulee('aller-retour', { 'droite.inverse': false, 'jambes.hanche': [10, 70, 10], 'jambes.genou': [20, 100, 20], 'mains.coude': 20, 'mains.elevation': 8, 'mains.plan': 30, 'mains.prise': 90 }, 618)), MOUVEMENT);
+  assert.match(erreurs(creer({ catalogue: 618, modele: 'developpe-epaules-barre', cle: 'omoplates', changements: { 'charge.y': 2.1, 'charge.z': 0, 'mains.coudes': { x: 0.6, y: -1, z: 0.2 }, 'mains.poignet': -4, 'bassin.angle': -2, 'dos.flexion': -3, 'dos.omoplates': [0, 20, 0] } })), MOUVEMENT);
 });
 test('geste sans mesure possible : jamais un silence', () => {
   const l = creer({ catalogue: 485, modele: 'curl-halteres', cle: 'cercles' });
