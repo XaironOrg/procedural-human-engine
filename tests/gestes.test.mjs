@@ -3,6 +3,7 @@ import test, { after } from 'node:test'; import assert from 'node:assert/strict'
 import { CARTE, gesteDe } from '../moteur/muscles.js';
 const A = copieAtelier(); after(() => A.fin());
 const API = await import(pathToFileURL(join(A.d, 'ia/api.mjs')));
+const { verifie } = await import(pathToFileURL(join(A.d, 'outils/node.mjs')));
 const { litCatalogue } = await import(pathToFileURL(join(A.d, 'studio/atelier.js')));
 const CATALOGUE = litCatalogue(readFileSync(join(A.d, 'catalogue/exercices.csv'), 'utf8'));
 const geste = (e) => gesteDe(e.nom_fr, e.nom_en), de = (id) => geste(CATALOGUE.find((e) => e.id === id));
@@ -34,18 +35,30 @@ const creer = (o) => API.creer(o).split('\n'), erreurs = (l) => l.filter((x) => 
 const MOUVEMENT = /ERREUR Le mouvement est bien celui du geste/;
 
 test('un modèle de musculation copié sur un effort cardio est refusé', () => {
-  for (const [catalogue, modele] of [[394, 'leg-extension'], [209, 'squat-barre'], [275, 'developpe-couche-barre'], [340, 'machine-seated-cable-row']]) assert.match(erreurs(creer({ catalogue, modele, cle: `copie-${catalogue}` })), MOUVEMENT, `${catalogue}`);
+  for (const [catalogue, modele] of [[394, 'leg-extension'], [209, 'squat-barre'], [275, 'developpe-couche-barre'], [340, 'machine-seated-cable-row'], [340, 'squat-barre']]) assert.match(erreurs(creer({ catalogue, modele, cle: `copie-${catalogue}` })), MOUVEMENT, `${catalogue}`);
 });
-test('jambes en alternance : le mouvement cardio est reconnu, le nom n’a pas à l’annoncer', () => {
-  const l = erreurs(creer({ catalogue: 394, modele: 'curl-halteres', cle: 'foulee', changements: { 'jambes.mode': 'libre', 'jambes.hanche': [10, 70], 'jambes.genou': [20, 100], 'jambes.cheville': 0, 'jambes.ecart': 4, 'bassin.y': 1.1, 'droite.inverse': true, equilibre: false, 'mains.coude': 20, 'mains.elevation': 8 } }));
-  assert.doesNotMatch(l, MOUVEMENT); assert.doesNotMatch(l, /Le nom est respecté/);
+// Jambes libres, sans matériel ni charge : seul le mouvement est jugé.
+const foulee = (cle, ch = {}, catalogue = 394) => creer({ catalogue, modele: 'curl-halteres', cle, changements: { materiel: [], 'charge.kg': 0, 'jambes.mode': 'libre', 'jambes.hanche': [10, 70], 'jambes.genou': [20, 100], 'jambes.cheville': 0, 'jambes.ecart': 4, 'bassin.y': 1.1, 'droite.inverse': true, equilibre: false, 'mains.coude': 20, 'mains.elevation': 8, ...ch } });
+test('jambes en alternance : la fiche se valide, le nom n’a pas à l’annoncer', () => {
+  assert.equal(erreurs(foulee('foulee')), ''); assert.match(API.valider({ cle: 'foulee' }), /^Validé/);
+});
+test('alternance fictive : deux côtés qui plient ensemble avec un décalage, refusé', () => {
+  assert.match(erreurs(foulee('synchrone', { 'droite.inverse': false, 'jambes.hanche': [10, 50], 'droite.jambes.hanche': [40, 80], 'jambes.genou': [20, 60], 'droite.jambes.genou': [50, 90] })), MOUVEMENT);
+});
+test('alternance : une hanche figée de travers reste une asymétrie à annoncer', () => {
+  assert.match(erreurs(foulee('hanches-fixes', { 'jambes.genou': [20, 60], 'jambes.hanche': 10, 'droite.jambes.hanche': 45 })), /Le nom est respecté/);
+});
+test('alternance trop petite : le défaut diminue en s’en approchant, ajuster peut avancer', () => {
+  const defaut = (cle, h) => { foulee(cle, { 'jambes.hanche': [10, h], 'jambes.genou': [20, 35] }); return verifie(JSON.parse(readFileSync(join(A.d, `brouillons/${cle}.json`), 'utf8'))).controles.find((c) => c.titre === 'Le mouvement est bien celui du geste').ecart; };
+  assert.ok(defaut('loin', 25) > defaut('pres', 30));
 });
 test('maintien : tenir passe, bouger est refusé', () => {
   assert.doesNotMatch(erreurs(creer({ catalogue: 618, modele: 'developpe-epaules-barre', cle: 'tenu', changements: { 'charge.y': 2.1, 'charge.z': 0, 'mains.coudes': { x: 0.6, y: -1, z: 0.2 }, 'mains.poignet': -4, 'bassin.angle': -2, 'dos.flexion': -3 } })), MOUVEMENT);
   assert.match(erreurs(creer({ catalogue: 618, modele: 'developpe-epaules-barre', cle: 'bouge' })), MOUVEMENT);
+  assert.match(erreurs(foulee('aller-retour', { 'droite.inverse': false, 'jambes.hanche': [10, 70, 10], 'jambes.genou': [20, 100, 20], 'mains.coude': 20, 'mains.elevation': 8, 'mains.plan': 30, 'mains.prise': 90 }, 618)), MOUVEMENT);
 });
 test('geste sans mesure possible : jamais un silence', () => {
-  const l = creer({ catalogue: 485, cle: 'cercles' });
+  const l = creer({ catalogue: 485, modele: 'curl-halteres', cle: 'cercles' });
   assert.match(l.join('\n'), /attention Mouvement non vérifié/); assert.match(l.join('\n'), /mouvement non vérifié\)/);
   for (const [k, g] of Object.entries(CARTE.gestes)) if (!g.actions.length && !g.maintien) assert.ok(g.raison, `${k} : raison absente`);
 });
