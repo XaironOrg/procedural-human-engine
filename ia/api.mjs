@@ -25,7 +25,7 @@ const verifie = (f, o) => { mouvement.charge(f); return controle(mouvement, new 
 
 /** Résumé court d'un contrôle, en français simple. */
 export function resume(f, r = verifie(f)) {
-  const e = r.controles.filter((c) => c.niveau === 'erreur'), a = r.controles.filter((c) => c.niveau === 'attention'), l = [`${f.nom} [${f.cle}] : ${e.length ? `${e.length} erreur(s)` : 'valide (géométrie, geste, posture)'}`];
+  const e = r.controles.filter((c) => c.niveau === 'erreur'), a = r.controles.filter((c) => c.niveau === 'attention'), l = [`${f.nom} [${f.cle}] : ${e.length ? `${e.length} erreur(s)` : a.some((c) => c.titre === 'Mouvement non vérifié') ? 'valide (géométrie, posture ; mouvement non vérifié)' : 'valide (géométrie, geste, posture)'}`];
   for (const c of e) l.push(`ERREUR ${c.titre} : ${c.detail}`); for (const c of a) l.push(`attention ${c.titre} : ${c.detail}`);
   l.push(`gestes vus : ${Object.entries(r.actions).map(([k, v]) => `${ACTIONS[k]} ${v}°`).join(', ') || 'aucun'}`);
   l.push(`effort estimé : ${r.efforts.slice(0, 6).filter((x) => x.valeur > 0.03).map((x) => `${x.groupe} ${Math.round(x.valeur * 100)}${x.maintien ? ' (maintien)' : ''}`).join(', ')}`);
@@ -114,7 +114,7 @@ export function ajuster({ cle, changements, garder = [], secondes = 20 }) {
   const V = ['bassin.y', 'bassin.z', 'charge.y', 'charge.z', 'mains.largeur', 'jambes.avance', 'jambes.hauteur', 'mains.coudes.x', 'mains.coudes.y', 'mains.coudes.z', 'bassin.angle', 'jambes.ecart', 'jambes.genoux', 'jambes.hanche', 'jambes.genou', 'jambes.pied', 'mains.prise', 'mains.bascule', 'mains.poignet', 'dos.flexion', 'mains.y', 'mains.z', 'charge.rayon', 'mains.elevation', 'mains.plan', 'mains.coude'].flatMap((c) => (/^(mains|jambes)\./.test(c) ? [c, `droite.${c}`] : [c])).filter((c) => lit(f, c) !== undefined && !garder.some((g) => c === g || c.startsWith(g + '.')));
   const pas0 = (c) => (regleDe(f, c).u === '°' ? 6 : regleDe(f, c).u === 'm' ? 0.04 : 0.3), clefs = V.flatMap((c) => { const v = lit(f, c); return Array.isArray(v) ? [[c, -1], ...v.map((_, i) => [c, i])] : [[c, 0]]; });
   let essais = 0; const loin = (g) => clefs.reduce((s, [c, i]) => { if (i < 0) return s; const a = [].concat(lit(g, c))[i], b = [].concat(lit(debut, c))[i]; return s + Math.abs(a - b) / pas0(c); }, 0);
-  const note = (g) => { essais++; mat.f = g; mouvement.charge(g); const r = controle(mouvement, figee ? new Materiel(g) : mat, g, { instants: 4 }); return r.controles.reduce((s, c) => s + (c.niveau === 'erreur' ? 1 + c.ecart : c.niveau === 'attention' && !/Muscle|rouge/.test(c.titre) ? 0.3 + 0.2 * c.ecart : 0), 0) + 0.02 * loin(g); };
+  const note = (g) => { essais++; mat.f = g; mouvement.charge(g); const r = controle(mouvement, figee ? new Materiel(g) : mat, g, { instants: 4 }); return r.controles.reduce((s, c) => s + (c.niveau === 'erreur' ? 1 + c.ecart : c.niveau === 'attention' && !/Muscle|rouge|non vérifié/.test(c.titre) ? 0.3 + 0.2 * c.ecart : 0), 0) + 0.02 * loin(g); };
   let bon = f, s = note(f), ech = 1; const avant = s;
   const bouge = (g, [c, i], d) => { const r = regleDe(g, c), n = copie(g), v = lit(n, c), b = (x) => Math.round(Math.min(r.max, Math.max(r.min, x + d)) * 1e4) / 1e4; ecrit(n, c, Array.isArray(v) ? v.map((x, j) => (i < 0 || i === j ? b(x) : x)) : b(v)); return n; };
   while (s > 0.02 * loin(bon) + 1e-9 && ech > 0.1 && Date.now() < fin) {

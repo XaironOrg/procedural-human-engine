@@ -518,7 +518,9 @@
     "sissy",
     "step",
     "wall sit",
-    "chaise contre"
+    "chaise contre",
+    "wall ball",
+    "depart de sprinteur"
    ]
   },
   "presse": {
@@ -547,7 +549,8 @@
     "swing",
     "rack pull",
     "hip hinge",
-    "charniere de hanche"
+    "charniere de hanche",
+    "windmill"
    ]
   },
   "poussee-horizontale": {
@@ -563,7 +566,9 @@
     "pompe",
     "push-up",
     "push up",
-    "floor press"
+    "floor press",
+    "developpe decline",
+    "developpe archer"
    ]
   },
   "poussee-verticale": {
@@ -588,7 +593,9 @@
     "thruster",
     "push jerk",
     "clean and press",
-    "clean press"
+    "clean press",
+    "cuban press",
+    "lancer au dessus de la tete"
    ]
   },
   "tirage-horizontal": {
@@ -601,7 +608,9 @@
    "mots": [
     "rowing",
     "row",
-    "tirage horizontal"
+    "tirage horizontal",
+    "tirage de traineau",
+    "power pull"
    ]
   },
   "tirage-vertical": {
@@ -617,7 +626,8 @@
     "chin-up",
     "pulldown",
     "tirage poitrine",
-    "tirage vertical"
+    "tirage vertical",
+    "muscle up"
    ]
   },
   "flexion-coude": {
@@ -635,7 +645,8 @@
     "genou-extension"
    ],
    "mots": [
-    "leg extension"
+    "leg extension",
+    "flexion extension du genou"
    ]
   },
   "elevation-bras": {
@@ -646,7 +657,10 @@
    ],
    "mots": [
     "elevation",
-    "raise"
+    "raise",
+    "moulinets de bras",
+    "passages d epaules",
+    "flexion des epaules"
    ]
   },
   "flexion-genou": {
@@ -671,7 +685,8 @@
     "kickback fessier",
     "hip extension",
     "extension de hanche",
-    "frog pump"
+    "frog pump",
+    "balancement arriere en grenouille"
    ]
   },
   "abduction-hanche": {
@@ -799,7 +814,8 @@
     "toes to bar",
     "releve de buste",
     "dragon flag",
-    "mountain climber"
+    "mountain climber",
+    "pike aux sangles"
    ]
   },
   "rotation-buste": {
@@ -812,7 +828,9 @@
     "russian twist",
     "woodchop",
     "pallof",
-    "oblique"
+    "oblique",
+    "livre ouvert",
+    "rotation thoracique"
    ]
   },
   "gainage": {
@@ -846,6 +864,7 @@
   "etirement": {
    "nom": "Étirer",
    "actions": [],
+   "raison": "une position tenue en fin d’amplitude, sans action attendue",
    "mots": [
     "etirement",
     "stretch",
@@ -872,7 +891,8 @@
    ],
    "mots": [
     "flexion laterale",
-    "side bend"
+    "side bend",
+    "sirene"
    ]
   },
   "dips": {
@@ -900,6 +920,178 @@
     "high pull",
     "devil press",
     "man maker"
+   ]
+  },
+  "cardio-jambes": {
+   "nom": "Cardio : jambes en alternance (marche, course, vélo, escaliers)",
+   "actions": [
+    "genou-flexion",
+    "genou-extension",
+    "hanche-flexion",
+    "hanche-extension"
+   ],
+   "alterne": [
+    "genou",
+    "hanche"
+   ],
+   "mots": [
+    "course",
+    "sortie longue",
+    "running",
+    "marche inclinee",
+    "marche de l ours",
+    "marche du fermier",
+    "marche sur les talons",
+    "randonnee",
+    "hiking",
+    "velo",
+    "bike",
+    "cycling",
+    "elliptique",
+    "elliptical",
+    "escaliers",
+    "stair",
+    "versaclimber",
+    "arc trainer",
+    "montees de genoux",
+    "genou poitrine en marchant",
+    "battements de jambes",
+    "traineau",
+    "sled",
+    "farmer",
+    "marche avec une charge"
+   ]
+  },
+  "cardio-bras": {
+   "nom": "Cardio : bras en alternance (crawl, boxe, cordes)",
+   "actions": [
+    "epaule-flexion",
+    "epaule-extension",
+    "epaule-abduction",
+    "epaule-adduction",
+    "coude-flexion",
+    "coude-extension"
+   ],
+   "alterne": [
+    "coude",
+    "epaule"
+   ],
+   "mots": [
+    "crawl",
+    "freestyle",
+    "backstroke",
+    "shadow boxing",
+    "ondulations aux cordes",
+    "battle rope"
+   ]
+  },
+  "cardio-nage": {
+   "nom": "Cardio : les deux bras ensemble (brasse, papillon, ski-ergomètre)",
+   "actions": [
+    "epaule-flexion",
+    "epaule-extension",
+    "epaule-adduction",
+    "epaule-adduction-horizontale"
+   ],
+   "mots": [
+    "brasse",
+    "breaststroke",
+    "papillon",
+    "butterfly",
+    "ski erg"
+   ]
+  },
+  "cardio-rameur": {
+   "nom": "Cardio : rameur (poussée des jambes)",
+   "actions": [
+    "genou-extension",
+    "hanche-extension"
+   ],
+   "mots": [
+    "rameur",
+    "rowing machine",
+    "rowing intervals",
+    "rowing sprint"
+   ]
+  },
+  "saut": {
+   "nom": "Sauter",
+   "actions": [
+    "genou-extension",
+    "hanche-extension",
+    "cheville-extension"
+   ],
+   "mots": [
+    "saut",
+    "bond",
+    "box jump",
+    "jumping jack",
+    "corde a sauter",
+    "jump rope",
+    "reception sur une jambe",
+    "burpee sur une jambe"
+   ]
+  },
+  "maintien": {
+   "nom": "Tenir sans bouger",
+   "actions": [],
+   "maintien": true,
+   "mots": [
+    "maintien bras tendus",
+    "maintien en appui",
+    "maintien de disques",
+    "suspension passive",
+    "suspension a la barre avec serviettes",
+    "dead hang",
+    "towel hang",
+    "equilibre sur une jambe"
+   ]
+  },
+  "flexion-cheville": {
+   "nom": "Relever la pointe du pied",
+   "actions": [
+    "cheville-flexion"
+   ],
+   "mots": [
+    "cheville en flexion dorsale"
+   ]
+  },
+  "mobilite-dos": {
+   "nom": "Arrondir et creuser le dos",
+   "actions": [
+    "buste-flexion",
+    "buste-extension"
+   ],
+   "mots": [
+    "dos rond",
+    "bascule du bassin",
+    "extension thoracique",
+    "extension du rachis"
+   ]
+  },
+  "retraction-omoplates": {
+   "nom": "Serrer les omoplates",
+   "actions": [
+    "omoplate-retraction"
+   ],
+   "mots": [
+    "retraction scapulaire"
+   ]
+  },
+  "non-mesure": {
+   "nom": "Mouvement non mesuré",
+   "actions": [],
+   "raison": "le moteur ne mesure pas l’articulation qui fait ce mouvement, ou il enchaîne plusieurs gestes",
+   "mots": [
+    "turkish get up",
+    "extension du cou",
+    "retraction du menton",
+    "transition 90 90",
+    "cercles de hanches",
+    "pronation supination",
+    "halo",
+    "deplacements du pied libre",
+    "rotation de cheville"
    ]
   }
  },
