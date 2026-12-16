@@ -4,6 +4,10 @@ Boîte à outils pour créer des exercices de musculation animés en 3D. On choi
 
 Un humain s'en sert dans le studio. Un modèle de langage s'en sert par MCP. Les deux passent par les mêmes fiches et les mêmes contrôles.
 
+## Pilotage et critères de qualité
+
+La qualification du moteur et les critères de recette sont suivis dans [XAI-48](https://linear.app/xairon-org/issue/XAI-48), [XAI-49](https://linear.app/xairon-org/issue/XAI-49) et [XAI-75](https://linear.app/xairon-org/issue/XAI-75). Le lot de production du catalogue est [XAI-51](https://linear.app/xairon-org/issue/XAI-51) : ne pas confondre passage des contrôles numériques, qualité anatomique et validation visuelle humaine. Les commandes et preuves reproductibles restent dans GitHub ; les décisions produit et les admissions restent dans Linear.
+
 ## Démarrer
 
 ```sh
