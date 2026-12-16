@@ -32,7 +32,8 @@ const rarete = (catalogue) => { if (!rares.has(catalogue)) { const n = {}; for (
 const semblables = (a, b, poids) => { const A = nomDe(a), B = nomDe(b); let n = 0, t = 0; for (const x of new Set([...A, ...B])) { const p = poids(x); t += p; if (A.has(x) && B.has(x)) n += p; } return n / (t || 1); };
 /** Fiche terminée la plus proche d'un exercice du catalogue : elle sert de point de départ. */
 export function proche(ex, fiches, catalogue) {
-  const ge = gesteDe(ex.nom_fr, ex.nom_en); let bon; for (const f of fiches) {
+  // Un geste jugé sur son trajet a son propre modèle, debout : il ne sert pas de départ à un autre geste (une planche partirait debout et passerait).
+  const ge = gesteDe(ex.nom_fr, ex.nom_en); let bon; for (const f of fiches.filter((x) => x.geste === ge || !CARTE.gestes[x.geste]?.trajet)) {
     const r = catalogue.find((e) => e.id === f.catalogue); if (!r) continue;
     const s = (ge && ge === f.geste ? 6 : 0) + 3 * communs(liste(ex.muscles_principaux), liste(r.muscles_principaux)) + (ex.mouvement === r.mouvement ? 2.5 : 0) + 2 * communs(liste(ex.materiel), liste(r.materiel)) + 4 * semblables(ex, r, rarete(catalogue));
     if (!bon || s > bon.s) bon = { s, f };
