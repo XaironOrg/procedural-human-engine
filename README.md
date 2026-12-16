@@ -32,7 +32,7 @@ Serveur MCP local, sans dépendance ni réseau :
 | `ajuster` | réparation automatique des contacts, sans IA |
 | `machine` | dessiner ou lire une machine |
 | `voir` | petit croquis de contrôle |
-| `valider` | marque la fiche terminée, refusé s'il reste une erreur |
+| `valider` | marque la fiche terminée, refusé s'il reste une erreur, si le numéro du catalogue a disparu ou changé, ou si le geste contredit le nom de l'exercice |
 
 Le modèle ne donne que des choix. Les calculs, les contrôles et les réparations se font sans IA.
 
