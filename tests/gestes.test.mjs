@@ -119,3 +119,72 @@ test('mouvement non vérifié : le nombre d’entrées est figé, un nouveau nom
   for (const e of CATALOGUE) { const k = geste(e), g = CARTE.gestes[k]; if (!g.maintien && !g.trajet && (k === 'gainage' || !g.actions.some((a) => MESUREES.has(a)))) n[k] = (n[k] || 0) + 1; }
   assert.deepEqual(n, { etirement: 14, 'rotation-buste': 15, gainage: 17, 'non-mesure': 14, haussement: 9, 'abduction-hanche': 8, poignets: 6, 'inclinaison-buste': 5, 'rotation-epaule': 5, 'adduction-hanche': 2 }); // 95 entrées
 });
+
+/* ---------- Contrôle du geste : fiches fausses acceptées, fiches justes refusées (XAI-81) ---------- */
+const copie = (cle, catalogue, modele, changements) => creer({ catalogue, modele, cle, changements });
+const refuseCopie = (cle, catalogue, modele, ch) => assert.match(erreurs(copie(cle, catalogue, modele, ch)), MOUVEMENT, cle);
+const NOM = /ERREUR Le nom est respecté/;
+
+test('maintien à une main : tenir des deux mains est refusé', () => {
+  assert.match(erreurs(debout('disques-deux', 330)), NOM);
+  valide('disques-une', 330, { 'droite.mainLibre': true });
+});
+test('maintien sur une jambe : rester sur les deux est refusé', () => {
+  assert.match(erreurs(debout('deux-jambes', 533)), NOM);
+  assert.match(erreurs(debout('deux-jambes-une-main', 533, { 'droite.mainLibre': true })), NOM);
+  valide('jambe-pliee', 533, { 'droite.jambes.genou': 90 });
+  valide('jambe-devant', 533, { 'droite.jambes.hanche': 35 });
+});
+test('pike : squat, genoux à la poitrine et crunch sont refusés, jambes à peine fléchies acceptées', () => {
+  refuseCopie('pike-squat', 656, 'squat-barre');
+  refuse('pike-squat-debout', 656, { 'jambes.hanche': [0, 90], 'jambes.genou': [0, 90] });
+  refuse('pike-genoux', 656, { 'jambes.hanche': [0, 100], 'jambes.genou': [0, 110] });
+  refuse('pike-crunch', 656, { 'dos.flexion': [0, 40] });
+  valide('pike-souple', 656, { 'jambes.hanche': [0, 90], 'jambes.genou': 15 });
+});
+test('jumping jack : un développé ou un squat bras devant sont refusés', () => {
+  refuse('jack-developpe', 297, { 'jambes.ecart': [4, 25], 'mains.elevation': [40, 170], 'mains.coude': [120, 10], 'mains.plan': 90 });
+  refuse('jack-squat-devant', 297, { 'jambes.ecart': [4, 25], 'jambes.hanche': [80, 0], 'jambes.genou': [90, 0], 'mains.elevation': [10, 100] });
+  refuse('jack-bras-devant', 297, { 'jambes.ecart': [4, 25], 'mains.elevation': [10, 160] });
+  valide('jack-souple', 297, { 'jambes.ecart': [4, 25], 'jambes.genou': [25, 5], 'mains.elevation': [10, 160], 'mains.plan': 90, 'mains.coude': 25 });
+});
+test('moulinets et passages d’épaules : un développé épaules copié est refusé', () => {
+  for (const id of [417, 443, 423]) refuseCopie(`developpe-${id}`, id, 'developpe-epaules-barre');
+  valide('grands-moulinets', 417, { 'mains.elevation': [10, 180, 10], 'mains.coude': 20 });
+});
+test('moulinets en petits cercles, bras à l’horizontale : acceptés ; immobiles ou passages réduits, refusés', () => {
+  const petits = { 'mains.elevation': [82, 98, 82], 'mains.plan': [80, 90, 100] };
+  valide('petits-cercles', 417, petits);
+  refuse('horizontale-immobile', 417, { 'mains.elevation': 90, 'mains.plan': 90 });
+  refuse('petits-bras-bas', 417, { 'mains.elevation': [10, 26, 10], 'mains.plan': 90 });
+  refuse('petits-passages', 443, petits);
+});
+test('ski-ergomètre : un rowing et une élévation frontale inversée sont refusés', () => {
+  refuseCopie('ski-rowing', 365, 'rowing-barre');
+  refuse('ski-frontale', 365, { 'mains.elevation': [90, 10] });
+  valide('ski-hanches', 365, { 'mains.elevation': [130, 10], 'mains.coude': [20, 40] });
+});
+test('saut : un squat est refusé, pointes de pieds ou pieds qui quittent le sol sont acceptés', () => {
+  refuseCopie('saut-squat', 57, 'squat-barre');
+  valide('saut-pointes', 57, { 'jambes.hanche': [60, 0], 'jambes.genou': [80, 0], 'jambes.cheville': [-15, 35] });
+  valide('saut-box', 57, { 'jambes.hanche': [60, 0], 'jambes.genou': [80, 10], 'bassin.y': [0.9, 1.4] });
+});
+test('maintien : un balancement des jambes de 5° n’est pas un mouvement, 20 cm de corps si', () => {
+  for (const id of [256, 619]) valide(`balance-${id}`, id, { 'jambes.hanche': [0, 5, 0] });
+  refuse('monte', 618, { 'mains.elevation': 170, 'bassin.y': [1.1, 1.3] });
+});
+
+/* ---------- Relecture de la PR 8 : branches sans test, tolérance en hauteur, réglages près des seuils ---------- */
+test('ski-ergomètre : des bras qui ne finissent pas en bas sont refusés', () => {
+  refuse('ski-reste-haut', 365, { 'mains.elevation': [170, 90] });
+});
+test('saut : la seule pointe de pied suffit, sans que les pieds montent', () => {
+  valide('saut-pointe-seule', 57, { 'jambes.hanche': [30, 0], 'jambes.genou': [40, 0], 'jambes.cheville': [0, 35] });
+});
+test('maintien : un corps qui monte de 11 cm est refusé, la tolérance ne vaut qu’à l’horizontale', () => {
+  for (const id of [618, 619]) refuse(`monte-11-${id}`, id, { 'mains.elevation': 170, 'bassin.y': [1.1, 1.21] });
+});
+test('réglages justes près des seuils : pike genou à 28°, jumping jack coude à 40°', () => {
+  valide('pike-28', 656, { 'jambes.hanche': [0, 90], 'jambes.genou': 28 });
+  valide('jack-40', 297, { 'jambes.ecart': [4, 25], 'mains.elevation': [10, 160], 'mains.plan': 90, 'mains.coude': 40 });
+});

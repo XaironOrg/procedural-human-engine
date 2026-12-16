@@ -1023,6 +1023,11 @@
     "hanche-extension",
     "cheville-extension"
    ],
+   "envol": {
+    "pointe": 10,
+    "pied": 0.1,
+    "sauf": "reception"
+   },
    "mots": [
     "saut",
     "bond",
@@ -1104,7 +1109,12 @@
    ],
    "trajet": {
     "bras": 60,
-    "pieds": 0.2
+    "pieds": 0.2,
+    "cote": 45
+   },
+   "tendu": {
+    "coude": 45,
+    "genou": 45
    },
    "mots": [
     "jumping jack"
@@ -1117,7 +1127,14 @@
     "epaule-abduction"
    ],
    "trajet": {
-    "bras": 120
+    "bras": 120,
+    "petits": {
+     "mots": "moulinets",
+     "bras": 10
+    }
+   },
+   "tendu": {
+    "coude": 45
    },
    "mots": [
     "moulinets de bras",
@@ -1130,6 +1147,12 @@
     "hanche-flexion",
     "buste-flexion"
    ],
+   "dont": [
+    "hanche-flexion"
+   ],
+   "tendu": {
+    "genou": 30
+   },
    "mots": [
     "pike aux sangles"
    ]
@@ -1139,6 +1162,10 @@
    "actions": [
     "epaule-extension"
    ],
+   "hauteur": {
+    "haut": 110,
+    "bas": 45
+   },
    "mots": [
     "ski erg"
    ]
