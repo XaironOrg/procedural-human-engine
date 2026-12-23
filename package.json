@@ -10,6 +10,7 @@
     "start": "node outils/build.mjs && node ia/serveur.mjs",
     "mcp": "node ia/mcp.mjs",
     "controle": "node outils/controle.mjs",
+    "recette": "node outils/recette.mjs",
     "build": "node outils/build.mjs",
     "test": "node --test --test-timeout=120000 tests/*.test.mjs"
   },
