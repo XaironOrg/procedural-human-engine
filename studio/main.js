@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import octets from '../moteur/corps.bin.gz';
 import { FICHES, LES_MACHINES, CSV } from 'donnees';
-import { lire } from '../moteur/corps.js'; import { Rendu } from '../moteur/rendu.js'; import { exporte } from '../moteur/video.js'; import { controle } from '../moteur/biomeca.js';
+import { lire } from '../moteur/corps.js'; import { Rendu } from '../moteur/rendu.js'; import { exporte, exporteImages } from '../moteur/video.js'; import { controle } from '../moteur/biomeca.js';
 import { duree, val } from '../moteur/mouvement.js'; import { MATERIEL, MACHINES } from '../moteur/materiel.js'; import { CARTE, GROUPES, ZONES, ACTIONS, nomMuscle, attendus, connu } from '../moteur/muscles.js';
 import { metEnPosition, deplacable, POSABLES } from '../moteur/position.js'; import { GESTE, CHARGE, DROITE } from './reglages.js'; import { copie, litCatalogue, sansAccent, lit, ecrit, regle, anime, brouillon, manque, vueDroite } from './atelier.js';
 
@@ -152,7 +152,9 @@ $('#efface').onclick = () => { ferme(); const c = E.f.cle, av = copie(E.f); dele
 const dlg = $('#export'); let stop = false; const format = () => dlg.querySelector('[name=format]:checked').value.split('x').map(Number);
 $('#exporte').onclick = () => { $('#avance').hidden = true; dlg.showModal(); }; const occupe = (o) => { E.export = o; for (const b of ['#xVideo', '#xImage']) $(b).disabled = o; $('#xFerme').textContent = o ? 'Arrêter' : 'Fermer'; if (!o) { taille = ''; rendu.f && montre(); if (!E.libre) vue('fiche'); else { rendu.cam.position.copy(camAvant.p); orbite.target.copy(camAvant.t); orbite.update(); } } };
 let camAvant; const retient = () => { camAvant = { p: rendu.cam.position.clone(), t: orbite.target.clone() }; stop = false; }; dlg.oncancel = (e) => { if (E.export) { e.preventDefault(); stop = true; } }; $('#xFerme').onclick = (e) => { if (E.export) { e.preventDefault(); stop = true; } };
-async function video(o = {}) { const [w, h] = format(); return exporte(rendu, { w, h, ips: +$('#xIps').value, boucles: +$('#xBoucles').value, arret: () => stop, camera: () => rendu.cadre(E.f.camera, 1.1), avance: (v) => { $('#avance progress').value = v; $('#xTexte').textContent = `${Math.round(v * 100)} %`; }, ...o }); }
+const reglages = () => { const [w, h] = format(); return { w, h, ips: +$('#xIps').value, boucles: +$('#xBoucles').value, arret: () => stop, camera: () => rendu.cadre(E.f.camera, 1.1), avance: (v) => { $('#avance progress').value = v; $('#xTexte').textContent = `${Math.round(v * 100)} %`; } }; }, video = (o = {}) => exporte(rendu, { ...reglages(), ...o });
+/** Images PNG numérotées, rangées dans un dossier choisi avec showDirectoryPicker, pour outils/exporte-video.mjs. */
+async function sequence(dossier, o = {}) { retient(); occupe(true); try { return await exporteImages(rendu, { ...reglages(), ecrit: async (nom, blob) => { const f = await (await dossier.getFileHandle(nom, { create: true })).createWritable(); await f.write(blob); await f.close(); }, ...o }); } finally { occupe(false); } }
 $('#xVideo').onclick = async () => { retient(); occupe(true); $('#avance').hidden = false; $('#avance progress').value = 0; $('#xTexte').textContent = 'Préparation…'; try { const r = await video(); telecharge(r.fichier, `${E.f.cle}.mp4`); $('#xTexte').textContent = `Vidéo prête : ${r.images} images, ${(r.fichier.size / 1e6).toFixed(1).replace('.', ',')} Mo.`; } catch (e) { $('#xTexte').textContent = e.message; } finally { occupe(false); } };
 const photo = (w, h, p) => { rendu.taille(w, h, 1); rendu.cadre(E.f.camera, 1.1); if (p !== undefined) rendu.pose(p, 0.9); rendu.dessine(2); return new Promise((r) => $('#toile').toBlob(r, 'image/png')); };
 $('#xImage').onclick = async () => { retient(); occupe(true); try { telecharge(await photo(...format()), `${E.f.cle}.png`); } finally { occupe(false); } };
@@ -175,5 +177,5 @@ if (['127.0.0.1', 'localhost'].includes(location.hostname)) try {
 } catch { direct.la = false; }
 
 // Utilisé par la recette visuelle automatique
-window.studio = { direct, E, rendu, FICHES, CATALOGUE, va, vue, ouvre, choisit, video, photo, retient, occupe };
+window.studio = { direct, E, rendu, FICHES, CATALOGUE, va, vue, ouvre, choisit, video, sequence, photo, retient, occupe };
 const debut = decodeURIComponent(location.hash.slice(1)), ex0 = CATALOGUE.find((e) => cleDe(e) === debut); if (ex0) choisit(ex0); else ouvre(garde[debut] || PRETES.get(debut) || PRETES.get('squat-barre')); requestAnimationFrame(image);

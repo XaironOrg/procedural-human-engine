@@ -49,7 +49,7 @@ Le modèle ne donne que des choix. Les calculs, les contrôles et les réparatio
 | `moteur/` | corps, mouvement, matériel, contrôle biomécanique |
 | `studio/` | l'interface, l'export image et vidéo |
 | `ia/` | les outils pour LLM : MCP et serveur local |
-| `outils/` | contrôle en ligne de commande, fabrication de la page et du corps |
+| `outils/` | contrôle en ligne de commande, vérification et assemblage des vidéos, fabrication de la page et du corps |
 
 ## Ce qui est contrôlé
 
@@ -72,6 +72,28 @@ Par défaut, les deux côtés font la même chose. Le bloc `droite` d'une fiche 
 | `droite.muscles` | muscles colorés du côté droit |
 
 Exemples : `exercices/barbell-split-squat.json` (fente), `alternating-hammer-curl.json` (alterné), `dumbbell-standing-single-arm-curl.json` (un bras). Une fiche sans bloc `droite` donne exactement le même résultat qu'avant : `tests/symetrie.test.mjs` le vérifie sur les 22 premières fiches.
+
+## Export vidéo reproductible
+
+Le studio exporte en 1080p (1920 × 1080, 1080 × 1920 ou 1080 × 1080), à 30 ou 60 images par seconde. Chaque image est calculée depuis son numéro, jamais depuis l'horloge : un ordinateur lent donne les mêmes instants. Le fichier MP4 est contrôlé avant d'être proposé : nombre d'images, durée, pas fixe, dimensions. Un export incomplet est refusé.
+
+Pour contrôler aussi la boucle, ou encoder avec `ffmpeg` (à installer à part), on passe par des images PNG. Dans la console du navigateur (Chrome ou Edge), studio ouvert :
+
+```js
+await studio.sequence(await showDirectoryPicker({ mode: 'readwrite' })) // dossier vide ; renvoie duree, ips, boucles et format
+```
+
+Puis :
+
+```sh
+node outils/exporte-video.mjs verifier images --duree 4 --ips 30
+node outils/exporte-video.mjs assembler images --sortie film.mp4 --duree 4 --ips 30
+```
+
+- `verifier` accepte un dossier d'images ou un `.mp4`. Il refuse une image manquante, hors séquence, abîmée ou de mauvaise taille, une durée fausse et une boucle qui saute. Sur un `.mp4`, il lit la structure sans décoder les images : la boucle n'est pas contrôlée.
+- La boucle est jugée fermée si le passage de la dernière image à la première change l'image d'au plus 10 % de l'écart du geste entier. C'est un réglage de départ, dans `outils/verifie-export.mjs`.
+- `assembler` vérifie les images, encode, vérifie le film, puis le dépose. La sortie reste dans le dossier courant, n'écrase rien et ne suit aucun lien symbolique.
+- Les mêmes images et la même version de `ffmpeg` redonnent le même fichier. D'une carte graphique ou d'un navigateur à l'autre, les pixels peuvent différer un peu.
 
 ## Limites
 
