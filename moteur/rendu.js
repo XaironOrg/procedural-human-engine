@@ -3,11 +3,10 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { HorizontalBlurShader } from 'three/addons/shaders/HorizontalBlurShader.js';
 import { VerticalBlurShader } from 'three/addons/shaders/VerticalBlurShader.js';
-import { Corps, V } from './corps.js'; import { Mouvement, phase, cote } from './mouvement.js'; import { Materiel, materiaux } from './materiel.js'; import { activation } from './muscles.js';
+import { occlusion } from './occlusion.js'; import { Corps, V } from './corps.js'; import { Mouvement, phase, cote } from './mouvement.js'; import { Materiel, materiaux } from './materiel.js'; import { activation } from './muscles.js';
 
 export const FOND = '#e9e9e7';
 // Ombres plus douces : 16 échantillons au lieu de 5
@@ -54,10 +53,7 @@ export class Rendu {
     this.sol = new THREE.Mesh(new THREE.CircleGeometry(12, 48), new THREE.ShadowMaterial({ opacity: 0.1 })); this.sol.rotation.x = -Math.PI / 2; this.sol.receiveShadow = true; sc.add(this.sol);
     this.prepareContact();
     this.composer = new EffectComposer(r, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 })); this.composer.addPass(new RenderPass(sc, this.cam));
-    const ao = new GTAOPass(sc, this.cam, 4, 4); ao.updateGtaoMaterial({ radius: 0.16, distanceExponent: 1.4, thickness: 1.2, scale: 1.25, samples: 12, screenSpaceRadius: false }); ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, samples: 12 }); ao.blendIntensity = 0.9;
-    ao.blendMaterial.fragmentShader = `uniform float intensity; uniform sampler2D tDiffuse; varying vec2 vUv;
-      void main(){ vec2 p=1.0/vec2(textureSize(tDiffuse,0)); vec3 s=vec3(0.0); for(int i=-1;i<=1;i++) for(int j=-1;j<=1;j++) s+=texture2D(tDiffuse,vUv+p*vec2(i,j)).rgb; gl_FragColor=vec4(mix(vec3(1.0),s/9.0,intensity),1.0); }`;
-    this.composer.addPass(ao); this.composer.addPass(new OutputPass());
+    this.composer.addPass(occlusion(sc, this.cam)); this.composer.addPass(new OutputPass());
     this.uni = { uEffort: { value: 0.5 } }; this.corps = new Corps(donnees, peau(this.uni)); const m = this.corps.mesh; m.geometry.computeVertexNormals(); m.castShadow = m.receiveShadow = true; sc.add(m);
     this.mouvement = new Mouvement(this.corps); this.mats = materiaux();
   }
