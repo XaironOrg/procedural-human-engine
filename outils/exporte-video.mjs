@@ -1,5 +1,5 @@
 // Vérifie un export, ou assemble une séquence d'images en MP4 avec ffmpeg. Mode d'emploi : USAGE, plus bas.
-import { spawn } from 'node:child_process'; import { openSync, writeFileSync, closeSync, lstatSync, realpathSync, mkdtempSync, rmSync, unlinkSync, constants } from 'node:fs';
+import { spawn } from 'node:child_process'; import { openSync, writeFileSync, closeSync, fstatSync, existsSync, lstatSync, realpathSync, mkdtempSync, rmSync, unlinkSync, constants } from 'node:fs';
 import { tmpdir } from 'node:os'; import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from 'node:path'; import { pathToFileURL } from 'node:url'; import { parseArgs } from 'node:util';
 import { plan } from '../moteur/sequence.js'; import { verifieMp4 } from '../moteur/video.js'; import { verifieSequence, verifieFilm, lisFichier, secondes } from './verifie-export.mjs';
 
@@ -24,26 +24,29 @@ function sortieSure(sortie, racine) {
   let parent; try { parent = realpathSync(dirname(cible)); } catch { throw new Error('Le dossier de sortie n’existe pas'); } if (parent !== dirname(cible)) throw new Error('Sortie refusée : le chemin passe par un lien symbolique');
   const s = lstatSync(cible, { throwIfNoEntry: false }); if (s?.isSymbolicLink()) throw new Error('Sortie refusée : lien symbolique'); if (s) throw new Error(`La sortie existe déjà : ${basename(cible)}`); return cible;
 }
-/** O_EXCL et O_NOFOLLOW : un fichier ou un lien apparu entre-temps n'est ni écrasé ni suivi. */
-function depose(octets, cible) {
-  let fd; try { fd = openSync(cible, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | constants.O_NOFOLLOW, 0o644); } catch (e) { throw e.code === 'EEXIST' || e.code === 'ELOOP' ? new Error(`La sortie existe déjà : ${basename(cible)}`) : e; }
-  try { writeFileSync(fd, octets); } catch (e) { unlinkSync(cible); throw e; } finally { closeSync(fd); }
+/** Dépose le film dans le dossier ouvert avant l'encodage (`fd`). Un dossier remplacé entre-temps est refusé ; sous Linux, l'écriture passe par ce dossier ouvert et non par son chemin.
+ *  O_EXCL et O_NOFOLLOW : un fichier ou un lien apparu entre-temps n'est ni écrasé ni suivi. */
+function depose(octets, cible, racine, fd) {
+  sortieSure(cible, racine); const ouvert = fstatSync(fd, { bigint: true }), la = lstatSync(dirname(cible), { bigint: true }); if (la.dev !== ouvert.dev || la.ino !== ouvert.ino) throw new Error('Sortie refusée : le dossier a été remplacé pendant l’encodage');
+  const tenu = `/proc/self/fd/${fd}`, chemin = join(existsSync(tenu) ? tenu : dirname(cible), basename(cible));
+  let f; try { f = openSync(chemin, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | constants.O_NOFOLLOW, 0o644); } catch (e) { throw e.code === 'EEXIST' || e.code === 'ELOOP' ? new Error(`La sortie existe déjà : ${basename(cible)}`) : e; }
+  try { writeFileSync(f, octets); } catch (e) { unlinkSync(chemin); throw e; } finally { closeSync(f); }
 }
 
 /** Vérifie la séquence, l'encode dans un dossier temporaire privé, vérifie le film, puis seulement le dépose. */
 export async function assemble({ dossier, sortie, racine = process.cwd(), ffmpeg = 'ffmpeg', ...reglages }) {
-  const p = plan(reglages), cible = sortieSure(sortie, racine), { fautes } = verifieSequence(dossier, reglages); if (fautes.length) throw new Error(`Séquence refusée :\n${fautes.join('\n')}`);
-  const prive = mkdtempSync(join(tmpdir(), 'phe-film-'));
+  const p = plan(reglages), base = realpathSync(racine), cible = sortieSure(sortie, base), fd = openSync(dirname(cible), constants.O_RDONLY | constants.O_DIRECTORY | constants.O_NOFOLLOW); let prive;
   try {
-    const film = join(prive, 'film.mp4'); await encode(ffmpeg, argumentsFfmpeg(p, film), dossier); const octets = lisFichier(film), f = verifieMp4(octets, p); if (f.length) throw new Error(`Film refusé :\n${f.join('\n')}`); depose(octets, cible);
-  } finally { rmSync(prive, { recursive: true, force: true }); }
+    const { fautes } = verifieSequence(dossier, reglages); if (fautes.length) throw new Error(`Séquence refusée :\n${fautes.join('\n')}`);
+    prive = mkdtempSync(join(tmpdir(), 'phe-film-')); const film = join(prive, 'film.mp4'); await encode(ffmpeg, argumentsFfmpeg(p, film), dossier); const octets = lisFichier(film), f = verifieMp4(octets, p); if (f.length) throw new Error(`Film refusé :\n${f.join('\n')}`); depose(octets, cible, base, fd);
+  } finally { closeSync(fd); if (prive) rmSync(prive, { recursive: true, force: true }); }
   return { sortie: cible, images: p.images, duree: p.duree };
 }
 
 function demande(argv) {
   const { values: v, positionals: [action, source, ...reste] } = parseArgs({ args: argv, allowPositionals: true, options: { duree: { type: 'string' }, ips: { type: 'string', default: '30' }, boucles: { type: 'string', default: '1' }, format: { type: 'string', default: '1920x1080' }, sortie: { type: 'string' }, ffmpeg: { type: 'string' } } });
   if (!['verifier', 'assembler'].includes(action) || !source || reste.length || v.duree === undefined || (action === 'assembler') !== (v.sortie !== undefined) || (action === 'verifier' && v.ffmpeg !== undefined)) throw new Error('Demande incomplète ou inconnue.');
-  const [w, h] = v.format.split('x').map(Number), reglages = { w, h, ips: Number(v.ips), duree: Number(v.duree), boucles: Number(v.boucles) }; plan(reglages); return { action, source, reglages, sortie: v.sortie, ffmpeg: v.ffmpeg };
+  if (!/^\d+x\d+$/.test(v.format)) throw new Error('Format refusé : largeur x hauteur attendues, par exemple 1920x1080.'); const [w, h] = v.format.split('x').map(Number), reglages = { w, h, ips: Number(v.ips), duree: Number(v.duree), boucles: Number(v.boucles) }; plan(reglages); return { action, source, reglages, sortie: v.sortie, ffmpeg: v.ffmpeg };
 }
 async function commande(argv) {
   let d; try { d = demande(argv); } catch (e) { console.error(`${e.message}\n\n${USAGE}`); return 2; }

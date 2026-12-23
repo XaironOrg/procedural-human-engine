@@ -65,6 +65,11 @@ test('assemblage : sortie en lien symbolique refusée, cible intacte', async () 
 test('assemblage : lien posé pendant l’encodage, jamais suivi', async () => {
   const c = cas(), cible = join(c.racine, 'cible'); writeFileSync(c.ffmpeg, readFileSync(c.ffmpeg, 'utf8') + `import { symlinkSync } from 'node:fs'; symlinkSync(${JSON.stringify(cible)}, ${JSON.stringify(c.sortie)});\n`); await assert.rejects(assemble(c), /existe déjà|lien symbolique/); assert.ok(c.appel()); assert.ok(!existsSync(cible));
 });
+for (const [par, suite] of [['un lien symbolique', 'symlinkSync(dehors, parent)'], ['un autre dossier', 'mkdirSync(parent)'], ['un lien vers le même dossier déplacé', 'symlinkSync(parent + "-parti", parent)']]) test(`assemblage : dossier de sortie remplacé par ${par} pendant l’encodage, rien n’est déposé`, async () => {
+  const c = cas(), parent = join(c.racine, 'films'), dehors = neuf(); mkdirSync(parent); c.sortie = join(parent, 'film.mp4');
+  writeFileSync(c.ffmpeg, readFileSync(c.ffmpeg, 'utf8') + `import { symlinkSync, mkdirSync, renameSync } from 'node:fs'; const parent = ${JSON.stringify(parent)}, dehors = ${JSON.stringify(dehors)}; renameSync(parent, parent + '-parti'); ${suite};\n`);
+  await assert.rejects(assemble(c), /lien symbolique|remplacé/); assert.ok(c.appel()); for (const d of [dehors, parent, parent + '-parti']) assert.deepEqual(readdirSync(d), []);
+});
 test('assemblage : sortie hors du dossier autorisé refusée', async () => {
   const c = cas(), dehors = neuf(); for (const sortie of [join(dehors, 'film.mp4'), '../film.mp4', join(c.racine, '..', 'film.mp4')]) await assert.rejects(assemble({ ...c, sortie }), /hors du dossier/);
   symlinkSync(dehors, join(c.racine, 'pont')); await assert.rejects(assemble({ ...c, sortie: join(c.racine, 'pont', 'film.mp4') }), /hors du dossier|lien symbolique/); assert.equal(c.appel(), null); assert.deepEqual(readdirSync(dehors), []);
@@ -85,4 +90,7 @@ test('commande : assembler puis vérifier le film et la séquence', () => {
 test('commande : code 1 si l’export est faux, code 2 si la demande est mal écrite', () => {
   const c = cas(); assert.equal(lance(c.racine, 'verifier', 'images', '--duree', '1').status, 1);
   for (const a of [[], ['oups', 'images', '--duree', '1'], ['verifier', 'images'], ['verifier', '--duree', '1'], ['verifier', 'images', '--duree', '1', '--ips', '25'], ['verifier', 'images', '--duree', '1', '--format', '1921x1080'], ['verifier', 'images', '--duree', '1', '--inconnu'], ['assembler', 'images', '--duree', '0.2']]) { const r = lance(c.racine, ...a); assert.equal(r.status, 2, a.join(' ')); assert.doesNotMatch(r.stderr, /at .*\.mjs/); }
+});
+test('commande : format à deux dimensions exactement', () => {
+  const c = cas(); for (const f of ['1920x1080x999', '1920x1080x', 'x1920x1080', '1920x1080.0', ' 1920x1080', '1920', '']) { const r = lance(c.racine, 'verifier', 'images', '--duree', '0.2', `--format=${f}`); assert.equal(r.status, 2, f); assert.match(r.stderr, /[Ff]ormat/); }
 });
