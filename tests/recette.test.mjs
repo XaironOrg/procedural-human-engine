@@ -1,6 +1,6 @@
 // Recette visuelle : les croquis de contrôle sont comparés, pixel par pixel, aux références de tests/temoins/croquis/.
 // Elle attrape un changement d'image ; elle ne dit pas que le geste est juste et ne remplace pas la revue humaine.
-import test, { after } from 'node:test'; import assert from 'node:assert/strict'; import { spawnSync } from 'node:child_process'; import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'; import { join } from 'node:path';
+import test, { after } from 'node:test'; import assert from 'node:assert/strict'; import { spawnSync } from 'node:child_process'; import { existsSync, mkdirSync, readFileSync, readdirSync, symlinkSync, writeFileSync } from 'node:fs'; import { join } from 'node:path';
 import { png } from '../ia/croquis.mjs'; import { fiches } from '../outils/node.mjs'; import { copieAtelier } from './atelier.mjs';
 import { compare, lisPng, rapport, SEUIL, TOLERANCE } from '../outils/compare-images.mjs'; import { dessine, ECHANTILLON, REFERENCES, verifieCroquis } from '../outils/recette.mjs';
 
@@ -51,3 +51,16 @@ test('commande : référence absente refusée sans rien écrire, puis écrite su
   writeFileSync(ref, 'abîmé'); r = cli('curl-barre'); assert.equal(r.code, 1); assert.match(r.t, /NON curl-barre : référence .*PNG illisible/);
 });
 test('commande : fiche hors échantillon ou option inconnue refusée', () => { for (const a of ['inconnu', '../../etc/passwd', '--ecrir']) { const r = cli(a); assert.equal(r.code, 2, r.t); assert.ok(r.t.includes(a), r.t); } });
+/** Essai dans une copie jetable : la commande d'écriture doit refuser, sans trace d'erreur interne. */
+function refuseEcriture(prepare, motif) {
+  const B = copieAtelier(); try {
+    const verifie = prepare(B.d), r = spawnSync(process.execPath, ['outils/recette.mjs', '--ecrire', 'pompe'], { cwd: B.d, encoding: 'utf8', timeout: 60000 }), t = r.stdout + r.stderr; verifie(); assert.equal(r.status, 1, t); assert.match(t, motif); assert.doesNotMatch(t, /Référence écrite|\n\s+at /);
+  } finally { B.fin(); }
+}
+test('écriture : une référence qui est un lien symbolique est refusée, la cible externe reste vide', () => refuseEcriture((d) => {
+  const cible = join(d, 'cible_externe'), refs = join(d, 'tests/temoins/croquis'); mkdirSync(refs, { recursive: true }); writeFileSync(cible, ''); symlinkSync(cible, join(refs, 'pompe.png')); return () => assert.equal(readFileSync(cible).length, 0);
+}, /NON pompe : écriture refusée, tests\/temoins\/croquis\/pompe\.png est un lien symbolique/));
+test('écriture : un dossier de références, ou un dossier parent, qui est un lien symbolique est refusé', () => { for (const lien of ['tests/temoins/croquis', 'tests/temoins', 'tests']) refuseEcriture((d) => {
+  const cible = join(d, 'dossier_externe'); mkdirSync(cible); mkdirSync(join(d, lien, '..'), { recursive: true }); symlinkSync(cible, join(d, lien)); return () => assert.deepEqual(readdirSync(cible), []);
+}, new RegExp(`écriture refusée, ${lien} est un lien symbolique`)); });
+test('écriture : une référence qui n’est pas un fichier ordinaire est refusée', () => refuseEcriture((d) => { const p = join(d, 'tests/temoins/croquis/pompe.png'); mkdirSync(p, { recursive: true }); return () => assert.deepEqual(readdirSync(p), []); }, /n'est pas un fichier ordinaire/));
