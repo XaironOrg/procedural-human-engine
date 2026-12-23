@@ -188,3 +188,20 @@ test('réglages justes près des seuils : pike genou à 28°, jumping jack coude
   valide('pike-28', 656, { 'jambes.hanche': [0, 90], 'jambes.genou': 28 });
   valide('jack-40', 297, { 'jambes.ecart': [4, 25], 'mains.elevation': [10, 160], 'mains.plan': 90, 'mains.coude': 40 });
 });
+
+/* ---------- Seuil de 12 cm à plat sur les maintiens (XAI-82) ---------- */
+// Le bassin glisse avec tout le corps : aucun angle ne change et rien ne monte. Seul le seuil à plat peut donc refuser ces fiches,
+// aucun autre contrôle ne les attrape : le message, comparé en entier, et l’absence d’autre erreur le prouvent.
+test('maintien : un pied qui glisse de 20 cm à plat est refusé par le seul seuil horizontal', () => {
+  for (const id of [618, 619]) for (const [sens, z] of [['aller', [0, 0.2]], ['aller-retour', [0, 0.2, 0]]]) {
+    const l = erreurs(debout(`glisse-${sens}-${id}`, id, { 'mains.elevation': 170, 'bassin.z': z }));
+    assert.match(l, MOUVEMENT, `${id} ${sens}`); assert.match(l, /jusqu’à 0° et un pied déplacé de 20,0 cm à plat, 0,0 cm en hauteur/); assert.equal(l.split('\n').length, 1, l);
+  }
+});
+test('maintien : le seuil à plat est entre 11 et 13 cm, un balancement de 5° reste accepté', () => {
+  for (const id of [618, 619]) {
+    valide(`glisse-11-${id}`, id, { 'mains.elevation': 170, 'bassin.z': [0, 0.11] });
+    refuse(`glisse-13-${id}`, id, { 'mains.elevation': 170, 'bassin.z': [0, 0.13] });
+    valide(`balance-5-${id}`, id, { 'mains.elevation': 170, 'jambes.hanche': [0, 5, 0] });
+  }
+});
