@@ -73,6 +73,23 @@ Par défaut, les deux côtés font la même chose. Le bloc `droite` d'une fiche 
 
 Exemples : `exercices/barbell-split-squat.json` (fente), `alternating-hammer-curl.json` (alterné), `dumbbell-standing-single-arm-curl.json` (un bras). Une fiche sans bloc `droite` donne exactement le même résultat qu'avant : `tests/symetrie.test.mjs` le vérifie sur les 22 premières fiches.
 
+## Recette visuelle automatique
+
+`npm test` redessine 12 fiches et compare chaque croquis à une image de référence enregistrée dans `tests/temoins/croquis/`. Tout se calcule sur le processeur, sans navigateur, carte graphique ni réseau.
+
+```sh
+npm run recette                          # compare les 12 fiches et affiche les écarts
+npm run recette -- pompe traction        # seulement ces fiches
+npm run recette -- --ecrire pompe        # refait une référence après un changement voulu
+```
+
+- Rouge si, dans une vignette, plus de 0,5 % de la figure (corps et matériel) diffère. Un écart de 8 sur 255 ou moins par couleur est ignoré. Ces deux seuils sont des réglages de départ, dans `outils/compare-images.mjs`.
+- Le rapport donne la vignette, le nombre de pixels, ce qui relève de la silhouette ou de la couleur, et la zone touchée.
+- Une référence absente ou illisible est refusée. Rien n'est réécrit sans `--ecrire` ; il faut regarder les nouvelles images avant de les enregistrer.
+- Pour suivre une fiche de plus : l'ajouter à `ECHANTILLON` dans `outils/recette.mjs`, puis écrire sa référence.
+
+**Ce contrôle ne remplace pas la revue humaine.** Il compare le moteur à lui-même : vert veut dire « l'image n'a pas changé », pas « le geste est juste ». Les références sont dessinées par ce moteur ; elles ne viennent pas de MoveKit et ne prouvent aucune équivalence avec ses images. Seuls trois instants, un seul angle de vue et le croquis sont couverts, pas le rendu 3D du studio.
+
 ## Limites
 
 - Calcul d'effort simplifié : corps immobile à chaque instant, un seul sujet de 80 kg et 1,80 m. Les forces de référence sont des réglages de départ, sans source publiée. Ce n'est pas un avis médical.

@@ -10,6 +10,7 @@ npm test                       # suite du projet (node --test tests/*.test.mjs)
 node --test 'ci/tests/*.test.mjs'   # tests de la garde de la CI
 npm run build                  # fabrique dist/index.html
 npm run controle               # contrôle des fiches d'exercices
+npm run recette                # croquis comparés à leurs références (-- --ecrire <fiche> pour les refaire)
 ```
 
 ## Définition de fini
