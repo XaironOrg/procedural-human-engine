@@ -233,7 +233,7 @@ export class Materiel {
       for (const { c } of brins) mid.add(attacheMains ? e.cotes[c].prise : e.cotes[c].cheville);
       mid.divideScalar(brins.length);
       const vers = mid.clone().sub(p0), dist = vers.length();
-      const l = Math.min(longueur, Math.max(0.05, dist * 0.45));
+      const l = dist > longueur + 0.05 ? longueur : Math.max(0.05, dist * 0.45);
       const pSplit = dist > 1e-4 ? p0.clone().addScaledVector(vers.divideScalar(dist), l) : p0.clone().add(V(0, -l, 0));
       boucle.position.copy(pSplit);
       tend(brinHaut, p0, pSplit);
@@ -247,6 +247,7 @@ export class Materiel {
   }
   'barre-guidee'({ z, hauteur, angle }) {
     const a = THREE.MathUtils.degToRad(angle), dy = Math.sin(a) * hauteur, dz = Math.cos(a) * hauteur;
+    const pRail = V(0, 0.08, z), dirRail = V(0, Math.cos(a), Math.sin(a)).normalize();
     const kg = this.f.charge?.kg || BARRE.kg, { liste, reste } = disquesPour(kg);
     if (kg >= BARRE.kg && reste) this.alertes.push(`${kg} kg : impossible à charger avec des disques standard (reste ${reste} kg par côté)`);
     for (const s of [-1, 1]) {
@@ -269,16 +270,21 @@ export class Materiel {
       let x = 0.76; for (const [, R, e] of liste) { const d = this.piece(disque(R, e), 'fonte', V(s * (x + e / 2), 0, 0), g); this.solides.push({ o: d, forme: 'cylindre', r: R, l: e / 2, nom: 'un disque', tol: 0.005 }); x += e + 0.001; }
       if (liste.length) this.rond(0.036, 0.026, 'cadre', V(s * (x + 0.014), 0, 0), { parent: g, b: 0.004 });
     }
-    this.mobiles.push((e) => g.position.copy(e.charge));
+    this.mobiles.push((e) => {
+      const s = THREE.MathUtils.clamp(e.charge.clone().sub(pRail).dot(dirRail), 0, hauteur);
+      g.position.copy(pRail).addScaledVector(dirRail, s);
+    });
   }
   landmine({ x, z }) {
-    const p0 = V(x, 0.06, z), kg = this.f.charge?.kg || BARRE.kg, { liste, reste } = disquesPour(kg);
-    if (kg >= BARRE.kg && reste) this.alertes.push(`${kg} kg : impossible à charger avec des disques standard (reste ${reste} kg par côté)`);
+    const p0 = V(x, 0.06, z), kg = this.f.charge?.kg || BARRE.kg;
+    // Un seul côté est chargé sur un landmine : l'excédent au-dessus de la barre (20 kg) va entièrement côté poignée.
+    const { liste, reste } = disquesPour(BARRE.kg + 2 * Math.max(0, kg - BARRE.kg));
+    if (kg >= BARRE.kg && reste) this.alertes.push(`${kg} kg : impossible à charger sur un landmine avec des disques standard (reste ${reste} kg)`);
     this.boite([0.36, 0.04, 0.36], 'cadre', V(x, 0.02, z));
     this.rond(0.038, 0.09, 'acier', V(x, 0.06, z), { b: 0.005 });
     const g = new THREE.Group(); this.groupe.add(g);
     const L = BARRE.longueur;
-    const tige = this.rond(BARRE.tige, L - 0.38, 'acier', V((L - 0.38) / 2, 0, 0), { parent: g });
+    const tige = this.piece(cylindre(BARRE.tige, 1), 'acier', V(0, 0, 0), g);
     const manchon = this.rond(BARRE.manchon, 0.38, 'acier', V(L - 0.19, 0, 0), { parent: g });
     const uneMain = ['.L', '.R'].filter((c) => cote(this.f, c).tient).length === 1;
     const largPoignee = uneMain ? 0.16 : Math.max(0.56, Math.abs(val(this.f.mains.largeur, 0, 0.22)) * 2 + 0.16);
@@ -296,8 +302,8 @@ export class Materiel {
       g.position.copy(p0);
       g.quaternion.setFromUnitVectors(X, v.divideScalar(dist));
       const long = Math.max(0.6, dist);
-      const lTige = Math.max(0.25, long - 0.38);
-      tige.position.set(lTige / 2, 0, 0);
+      const lTige = Math.max(0.22, long - 0.38);
+      tend(tige, V(0, 0, 0), V(lTige, 0, 0));
       manchon.position.set(long - 0.19, 0, 0);
       poignee.position.copy(cible);
       if (e.tient.length === 1) poignee.quaternion.setFromUnitVectors(X, e.cotes[e.tient[0]].axePrise.clone().normalize());
@@ -318,7 +324,7 @@ export class Materiel {
     const uneMain = ['.L', '.R'].filter((c) => cote(this.f, c).tient).length === 1;
     const largPoignee = uneMain ? 0.14 : Math.max(0.56, Math.abs(val(this.f.mains.largeur, 0, 0.22)) * 2 + 0.16);
     const poignee = this.rond(0.014, largPoignee, 'caoutchouc', V(0, 0, 0), { nom: 'la poignée', tenu: true, tol: 0.02 });
-    this.mobiles.push((e) => {
+    this.mobiles.unshift((e) => {
       const cible = e.tient.length === 1 ? e.cotes[e.tient[0]].prise : e.charge;
       poignee.position.copy(cible);
       if (e.tient.length === 1) poignee.quaternion.setFromUnitVectors(X, e.cotes[e.tient[0]].axePrise.clone().normalize());
@@ -441,7 +447,10 @@ export class Materiel {
     this.boite([0.6, 0.04, 0.72], 'cadre', V(0, 0.05, 0), { parent: g });
     this.tube(V(0, 0.07, 0.12), V(0, 0.55, 0.12), 0.024, 'acier', { parent: g });
     const d = this.piece(disque(0.225, 0.042), 'fonte', V(0, 0.095, 0.12), g); d.rotation.z = Math.PI / 2;
-    this.mobiles.push((e) => { g.position.z = e.charge.z; });
+    this.mobiles.push((e) => {
+      this.depart.traineauZ ??= e.charge.z;
+      g.position.z = z + (e.charge.z - this.depart.traineauZ);
+    });
   }
   'bobine-andrieu'() {
     const barre = this.rond(0.018, 0.34, 'cadre', V(0, 1.2, 0.3), { nom: 'la bobine Andrieu', tenu: true });
