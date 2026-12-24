@@ -107,8 +107,8 @@ export class Materiel {
     for (const s of [-1, 1]) { const x = s * 0.53; this.boite([0.06, y + 0.12, 0.06], 'cadre', V(x, (y + 0.12) / 2 + 0.02, z), { nom: 'les supports' }); this.boite([0.06, 0.05, 0.52], 'cadre', V(x, 0.037, z + 0.08)); for (const q of [-0.16, 0.32]) this.pied(x, z + q); this.boite([0.03, 0.02, 0.1], 'cadre', V(x, y, z + 0.075)); this.boite([0.03, 0.065, 0.016], 'cadre', V(x, y + 0.025, z + 0.122)); }
   }
   'barre-traction'({ y, z }) {
-    const zz = z - 0.75; this.tube(V(-0.62, y, z), V(0.62, y, z), 0.014, 'acier', { nom: 'la barre de traction', tenu: true });
-    for (const s of [-1, 1]) { const x = s * 0.62; this.boite([0.07, y + 0.1, 0.07], 'cadre', V(x, (y + 0.1) / 2 + 0.02, zz), { nom: 'un montant' }); this.boite([0.05, 0.05, 0.8], 'cadre', V(x, y, z - 0.38)); this.boite([0.07, 0.05, 1.1], 'cadre', V(x, 0.037, zz + 0.2)); this.pied(x, zz - 0.3); this.pied(x, zz + 0.7); }
+    const zz = z + 0.75; this.tube(V(-0.62, y, z), V(0.62, y, z), 0.014, 'acier', { nom: 'la barre de traction', tenu: true });
+    for (const s of [-1, 1]) { const x = s * 0.62; this.boite([0.07, y + 0.1, 0.07], 'cadre', V(x, (y + 0.1) / 2 + 0.02, zz), { nom: 'un montant' }); this.boite([0.05, 0.05, 0.8], 'cadre', V(x, y, z + 0.38)); this.boite([0.07, 0.05, 1.1], 'cadre', V(x, 0.037, zz - 0.2)); this.pied(x, zz + 0.3); this.pied(x, zz - 0.7); }
     this.boite([1.24, 0.07, 0.07], 'cadre', V(0, y + 0.06, zz));
   }
   pile(x, z, h, n, pris) { // pile de poids guidée : les plaques choisies montent avec le câble

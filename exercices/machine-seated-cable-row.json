@@ -61,7 +61,7 @@
     "secondaires": ["biceps", "epaules-arriere", "trapezes", "lombaires"]
   },
   "camera": {
-    "azimut": 55,
-    "hauteur": 14
+    "azimut": 135,
+    "hauteur": 16
   }
 }

@@ -65,9 +65,9 @@
     "croquis": "b4a412c8781f86f30f6310ced88639ad48ead704e3d47cb7153bd6a05009b07a"
   },
   "machine-seated-cable-row": {
-    "bilan": "696f677dd1cb3551dc78057e18145cd97b69d67ef15dc4d93fc346b6fd555260",
+    "bilan": "0271bf930b0ea9eb8b91914a21067ecabf2431b3f00fa2681fccb44b4e10729f",
     "squelette": "bf6280ed593b69b6f814fae3bfab60ccaa8f60496d9b0397e9c6fecc672b8903",
-    "croquis": "784e62b543efc859a046d447a250a4972774e49c77bb773b34249f080eaa7906"
+    "croquis": "9126251543565fff77dcce91c149454edbb98e50805313f952d76e5bfdbaf683"
   },
   "pompe": {
     "bilan": "218adf30bfc510cf57921ad7c42e918de6e45250f16d2f2fb67d9a9929a85be8",
@@ -102,7 +102,7 @@
   "traction": {
     "bilan": "a61939f656bbb18dfce57335b22088e913ad9e78ba20e73bfa8ea840c02960df",
     "squelette": "62e7fdc84c6a29be072b59ac9ee08bde04d8fffc6fd419f4b033e654d09469ef",
-    "croquis": "9784522b160c862fc0bc12b8b3b49efa71d0cad5103a7ca18383ac3729889df1"
+    "croquis": "a89da066636017b4c17f911e48fa5874c5c198d5de0d19c216c994041c1070e5"
   },
   "wide-grip-barbell-curl": {
     "bilan": "a80f3acf9cb598813d88ac7c14203581528180daf05a20fbf4796374f53724b4",
