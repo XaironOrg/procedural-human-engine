@@ -31,8 +31,9 @@ const ICD_NVIDIA = '/usr/share/vulkan/icd.d/nvidia_icd.json';
 const DOSSIERS_ICD_AUTORISES = ['/usr/share/vulkan/icd.d', '/etc/vulkan/icd.d'];
 const NAVIGATEURS = ['/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome'];
 const REGEX_IMAGE = /^image-\d{6}\.png$/;
-const REGEX_LOGICIEL = /swiftshader|llvmpipe|softpipe/i;
-const REGEX_MATERIEL = /\b(nvidia|amd|radeon|intel|vulkan|geforce|gtx|rtx|quadro|arc|adreno|mali|apple)\b/i;
+const REGEX_BASE64 = /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/;
+const REGEX_LOGICIEL = /swiftshader|llvmpipe|softpipe|lavapipe|virtio|subzero|reference/i;
+const REGEX_MATERIEL = /\b(nvidia|geforce|gtx|rtx|quadro|amd|radeon|intel|uhd|iris|arc|apple|adreno|mali)\b/i;
 const RACINE_PROJET = fileURLToPath(new URL('..', import.meta.url));
 
 /** Charge les clés et tempos des fiches d'exercices sans démarrer le moteur 3D. */
@@ -112,11 +113,15 @@ function verifieDossierSortie(sortie, racine) {
   return cible;
 }
 
-/** Vérifie un fichier existant (ni lien symbolique terminal ni intermédiaire) confiné dans une des racines autorisées. */
+/** Vérifie un fichier existant (ni lien symbolique sur la racine, les parents ou le fichier final) confiné dans une des racines autorisées. */
 function verifieFichierConfine(chemin, racines, etiquette) {
   const brut = resolve(chemin);
   for (const r of racines) {
-    if (!existsSync(r)) continue;
+    const stRacine = lstatSync(r, { throwIfNoEntry: false });
+    if (!stRacine) continue;
+    if (stRacine.isSymbolicLink() || !stRacine.isDirectory()) {
+      throw new Error(`${etiquette} refusé : racine invalide ou lien symbolique (${r})`);
+    }
     const base = realpathSync(r);
     if (!estDansRacine(base, brut)) continue;
     const rel = relative(base, brut);
@@ -162,8 +167,13 @@ function prepareDossierSortie(sortie, racine) {
   return reel;
 }
 
-/** Gère le binding CDP __pheSave : valide la charge utile, écrit le PNG et propage immédiatement toute erreur à la page. */
-export function creerGestionnaireSauvegarde({ obtenirDossier, envoyerAck, envoyerRejet, ecrire = writeFileSync, onErreur = () => {} }) {
+/** Gère le binding CDP __pheSave : valide strictement la charge utile, écrit le PNG et propage immédiatement toute erreur. */
+export function creerGestionnaireSauvegarde({ obtenirDossier, envoyerAck, envoyerRejet, ecrire = writeFileSync, onErreur = () => {}, abandonner = () => {} }) {
+  const notifieAbandon = (e) => {
+    const err = e instanceof Error ? e : new Error(String(e));
+    onErreur(err);
+    abandonner(err);
+  };
   return (payloadBrut) => {
     let reqId = null;
     try {
@@ -172,7 +182,7 @@ export function creerGestionnaireSauvegarde({ obtenirDossier, envoyerAck, envoye
       if (!Number.isInteger(reqId) || reqId <= 0) {
         throw new Error(`Identifiant de requête CDP invalide : ${String(reqId)}`);
       }
-      if (typeof data.b64 !== 'string' || !data.b64.length) {
+      if (typeof data.b64 !== 'string' || !data.b64.length || data.b64.length % 4 !== 0 || !REGEX_BASE64.test(data.b64)) {
         throw new Error('Contenu base64 d’image vide ou invalide.');
       }
       const dossier = obtenirDossier();
@@ -181,11 +191,19 @@ export function creerGestionnaireSauvegarde({ obtenirDossier, envoyerAck, envoye
       const buf = Buffer.from(data.b64, 'base64');
       if (!buf.length) throw new Error(`Image PNG vide : ${data.name}`);
       ecrire(join(dossier, data.name), buf);
-      envoyerAck(reqId, buf.length);
+      Promise.resolve(envoyerAck(reqId, buf.length)).catch(notifieAbandon);
     } catch (e) {
       const err = e instanceof Error ? e : new Error(String(e));
       onErreur(err);
-      if (Number.isInteger(reqId) && reqId > 0) envoyerRejet(reqId, err.message);
+      if (Number.isInteger(reqId) && reqId > 0) {
+        try {
+          Promise.resolve(envoyerRejet(reqId, err.message)).catch(() => abandonner(err));
+        } catch {
+          abandonner(err);
+        }
+      } else {
+        abandonner(err);
+      }
     }
   };
 }
@@ -215,6 +233,9 @@ export function demande(argv, { racine = process.cwd(), fichesDisponibles = char
   if (!['vulkan', 'cpu'].includes(v.gpu)) {
     throw new Error(`Mode --gpu inconnu : ${v.gpu} (attendu : vulkan ou cpu).`);
   }
+  if (v.navigateur !== undefined && !v.navigateur.trim()) {
+    throw new Error('Option --navigateur vide.');
+  }
   const [w, h] = v.format.split('x').map(Number);
   const ips = Number(v.ips);
   const boucles = Number(v.boucles);
@@ -237,6 +258,8 @@ export function demande(argv, { racine = process.cwd(), fichesDisponibles = char
   let dist = join(RACINE_PROJET, 'dist', 'index.html');
   if (v.dist) {
     dist = verifieFichierConfine(resolve(racine, v.dist), [racine, join(RACINE_PROJET, 'dist')], 'Page --dist');
+  } else if (lstatSync(dist, { throwIfNoEntry: false })) {
+    dist = verifieFichierConfine(dist, [join(RACINE_PROJET, 'dist')], 'Page dist');
   }
 
   return {
@@ -334,10 +357,11 @@ class ClientCdp {
 }
 
 /** Ouvre une seule session Chromium headless sur dist/index.html et vérifie le GPU réel. */
-export async function ouvreSession({ gpu, icd, navigateur, dist, log = console.log, tmpBase = tmpdir() }) {
+export async function ouvreSession({ gpu, icd, navigateur, dist, racine = process.cwd(), log = console.log, tmpBase = tmpdir() }) {
   if (!existsSync(dist)) {
     throw new Error(`Page construite introuvable : ${dist}. Lance d’abord « npm run build ».`);
   }
+  dist = verifieFichierConfine(dist, [racine, join(RACINE_PROJET, 'dist')], 'Page dist');
   const binaire = trouveNavigateur(navigateur);
   const profilDir = mkdtempSync(join(tmpBase, 'phe-lot-nav-'));
   let proc = null;
@@ -384,15 +408,16 @@ export async function ouvreSession({ gpu, icd, navigateur, dist, log = console.l
     const page = cibles.find((t) => t.type === 'page' && t.url === 'about:blank') || cibles.find((t) => t.type === 'page');
     if (!page) throw new Error('Onglet Chromium introuvable.');
 
+    const abandonner = (err) => {
+      erreurEcriture ??= err;
+      cdp?.rejetteTout(err.message);
+    };
     const gereSauvegarde = creerGestionnaireSauvegarde({
       obtenirDossier: () => cibleDir,
-      envoyerAck: (reqId, octets) => {
-        cdp?.envoie('Runtime.evaluate', { expression: `window.__pheAck(${JSON.stringify(reqId)}, ${octets})` }).catch(() => {});
-      },
-      envoyerRejet: (reqId, message) => {
-        cdp?.envoie('Runtime.evaluate', { expression: `window.__pheReject(${JSON.stringify(reqId)}, ${JSON.stringify(message)})` }).catch(() => {});
-      },
+      envoyerAck: (reqId, octets) => cdp.envoie('Runtime.evaluate', { expression: `window.__pheAck(${JSON.stringify(reqId)}, ${octets})` }),
+      envoyerRejet: (reqId, message) => cdp.envoie('Runtime.evaluate', { expression: `window.__pheReject(${JSON.stringify(reqId)}, ${JSON.stringify(message)})` }),
       onErreur: (err) => { erreurEcriture ??= err; },
+      abandonner,
     });
 
     cdp = new ClientCdp(page.webSocketDebuggerUrl, (params) => {
@@ -493,7 +518,7 @@ export async function exporteLot({
 
   try {
     if (!renderer) {
-      session = await ouvreSession({ gpu, icd, navigateur, dist, log, tmpBase });
+      session = await ouvreSession({ gpu, icd, navigateur, dist, racine, log, tmpBase });
       renderer = session.rendreSequence;
     }
     for (const cle of aFaire) {

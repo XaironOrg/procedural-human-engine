@@ -110,6 +110,8 @@ test('demande : refuse --icd et --dist hors racine ou traversant un lien symboli
   assert.throws(() => demande(['--sortie', 'clips', '--dist', '../hors.html'], { racine, fichesDisponibles: FICHES_TEST }), /hors des dossiers autorisés/i);
   assert.throws(() => demande(['--sortie', 'clips', '--dist', 'lien-dist/index.html'], { racine, fichesDisponibles: FICHES_TEST }), /lien symbolique/i);
   assert.throws(() => demande(['--sortie', 'clips', '--dist', 'sous'], { racine, fichesDisponibles: FICHES_TEST }), /fichier ordinaire/i);
+  assert.throws(() => demande(['--sortie', 'clips', '--navigateur='], { racine, fichesDisponibles: FICHES_TEST }), /navigateur.*vide/i);
+  assert.throws(() => demande(['--sortie', 'clips', '--icd', join(icdDir, 'lien-parent', 'gpu.json')], { racine, fichesDisponibles: FICHES_TEST, dossiersIcd: [join(icdDir, 'lien-parent')] }), /racine invalide|lien symbolique/i);
 });
 
 test('argumentsNavigateur et envNavigateur : Vulkan NVIDIA vs repli CPU', () => {
@@ -135,6 +137,9 @@ test('verifieMoteur : refuse tout repli logiciel et tout moteur générique en m
   assert.doesNotThrow(() => verifieMoteur('ANGLE (NVIDIA, Vulkan 1.3.277 (NVIDIA NVIDIA GeForce GTX 1050 (0x00001C8D)), NVIDIA)', 'vulkan'));
   for (const faux of [
     'ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)))',
+    'ANGLE (Mesa, Vulkan 1.3 (lavapipe))',
+    'ANGLE (Unknown, Vulkan 1.3, Unknown)',
+    'Vulkan',
     'llvmpipe (LLVM 19.1.0, 256 bits)',
     'softpipe',
     'WebKit WebGL',
@@ -155,14 +160,15 @@ test('valideNomImage : accepte uniquement image-000000.png..image-999999.png', (
   }
 });
 
-test('creerGestionnaireSauvegarde : propage immédiatement les erreurs CDP sans blocage', () => {
-  const acks = [], rejets = [], erreurs = [];
+test('creerGestionnaireSauvegarde : base64 strict, propagation immédiate et abandon si rejet CDP impossible', async () => {
+  const acks = [], rejets = [], erreurs = [], abandons = [];
   const dir = neuf();
   const gere = creerGestionnaireSauvegarde({
     obtenirDossier: () => dir,
     envoyerAck: (id, n) => acks.push([id, n]),
     envoyerRejet: (id, msg) => rejets.push([id, msg]),
     onErreur: (e) => erreurs.push(e.message),
+    abandonner: (e) => abandons.push(e.message),
   });
 
   // Cas nominal
@@ -177,10 +183,16 @@ test('creerGestionnaireSauvegarde : propage immédiatement les erreurs CDP sans 
   assert.equal(rejets[0][0], 2);
   assert.match(rejets[0][1], /refusé/i);
 
-  // b64 invalide -> rejet immédiat
+  // base64 invalide (cG5n!) ou vide -> rejet immédiat sans écriture ni ack
   gere(JSON.stringify({ reqId: 3, name: 'image-000001.png', b64: '' }));
-  assert.equal(rejets.length, 2);
-  assert.equal(rejets[1][0], 3);
+  gere(JSON.stringify({ reqId: 4, name: 'image-000001.png', b64: 'cG5n!' }));
+  assert.equal(rejets.length, 3);
+  assert.equal(acks.length, 1);
+
+  // JSON malformé et reqId invalide -> abandon immédiat côté hôte
+  gere('{json casse');
+  gere(JSON.stringify({ reqId: 0, name: 'image-000001.png', b64 }));
+  assert.equal(abandons.length, 2);
 
   // Échec d'écriture -> rejet immédiat
   const gereFail = creerGestionnaireSauvegarde({
@@ -188,23 +200,42 @@ test('creerGestionnaireSauvegarde : propage immédiatement les erreurs CDP sans 
     envoyerAck: () => assert.fail('ne doit pas acquitter'),
     envoyerRejet: (id, msg) => rejets.push([id, msg]),
     ecrire: () => { throw new Error('disque plein'); },
+    abandonner: (e) => abandons.push(e.message),
   });
-  gereFail(JSON.stringify({ reqId: 4, name: 'image-000002.png', b64 }));
-  assert.equal(rejets.length, 3);
-  assert.deepEqual(rejets[2], [4, 'disque plein']);
-  assert.ok(erreurs.length >= 2);
+  gereFail(JSON.stringify({ reqId: 5, name: 'image-000002.png', b64 }));
+  assert.equal(rejets.length, 4);
+  assert.deepEqual(rejets[3], [5, 'disque plein']);
+
+  // Échec de l'envoi de __pheRejet ou __pheAck -> abandon immédiat
+  const gereCdpKo = creerGestionnaireSauvegarde({
+    obtenirDossier: () => dir,
+    envoyerAck: () => Promise.reject(new Error('ack ko')),
+    envoyerRejet: () => Promise.reject(new Error('rejet ko')),
+    abandonner: (e) => abandons.push(e.message),
+  });
+  gereCdpKo(JSON.stringify({ reqId: 6, name: 'image-000003.png', b64 }));
+  gereCdpKo(JSON.stringify({ reqId: 7, name: '../ko.png', b64 }));
+  await new Promise((r) => setImmediate(r));
+  assert.equal(abandons.length, 4);
+  assert.ok(erreurs.length >= 4);
 });
 
-test('ouvreSession : nettoie le profil temporaire si le binaire navigateur ne peut pas être exécuté', async () => {
+test('ouvreSession : refuse un dist symbolique et nettoie le profil si le binaire navigateur ne peut pas être exécuté', async () => {
   const racine = neuf(), tmpBase = join(racine, 'tmp');
   mkdirSync(tmpBase);
   const dist = join(racine, 'index.html');
   writeFileSync(dist, '<html></html>');
+  const distLien = join(racine, 'lien.html');
+  symlinkSync(dist, distLien);
   const fauxNav = join(racine, 'nav-non-exec');
   writeFileSync(fauxNav, '#!/bin/sh\nexit 0\n', { mode: 0o644 });
 
   await assert.rejects(
-    () => ouvreSession({ gpu: 'cpu', navigateur: fauxNav, dist, tmpBase }),
+    () => ouvreSession({ gpu: 'cpu', navigateur: fauxNav, dist: distLien, racine, tmpBase }),
+    /lien symbolique/i
+  );
+  await assert.rejects(
+    () => ouvreSession({ gpu: 'cpu', navigateur: fauxNav, dist, racine, tmpBase }),
     /Impossible de lancer Chromium/i
   );
   assert.deepEqual(readdirSync(tmpBase), [], 'Le profil Chromium temporaire doit être supprimé');
@@ -279,11 +310,15 @@ test('exporteLot : ignorerExistants saute uniquement un fichier ordinaire, jamai
   mkdirSync(tmpBase);
   writeFileSync(join(sortie, 'exo-a.mp4'), Buffer.from('existant'));
   mkdirSync(join(sortie, 'exo-b.mp4')); // dossier piège, ne doit PAS être ignoré
+  const cibleLien = join(racine, 'vrai.mp4');
+  writeFileSync(cibleLien, Buffer.from('cible-intacte'));
+  const fiches3 = { ...FICHES_TEST, 'exo-c': { cle: 'exo-c', tempo: { depart: 0, aller: 0.1, arrivee: 0, retour: 0.1 } } };
+  symlinkSync(cibleLien, join(sortie, 'exo-c.mp4')); // lien symbolique piège, ne doit PAS être ignoré
   const ffmpeg = fauxFfmpeg(racine, { w: 1080, h: 1080, ips: 30, images: 6 });
   const appeles = [];
   const res = await exporteLot({
-    cles: ['exo-a', 'exo-b'],
-    fiches: FICHES_TEST,
+    cles: ['exo-a', 'exo-b', 'exo-c'],
+    fiches: fiches3,
     sortie,
     racine,
     w: 1080,
@@ -300,11 +335,12 @@ test('exporteLot : ignorerExistants saute uniquement un fichier ordinaire, jamai
       return { images: CYCLE.length, duree: 0.2 };
     },
   });
-  assert.deepEqual(appeles, ['exo-b']);
+  assert.deepEqual(appeles, ['exo-b', 'exo-c']);
   assert.equal(res.ok, 0);
   assert.equal(res.ignores, 1);
-  assert.equal(res.echecs, 1);
+  assert.equal(res.echecs, 2);
   assert.equal(readFileSync(join(sortie, 'exo-a.mp4'), 'utf8'), 'existant');
+  assert.equal(readFileSync(cibleLien, 'utf8'), 'cible-intacte');
   assert.deepEqual(readdirSync(tmpBase), []);
 });
 
