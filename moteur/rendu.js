@@ -45,10 +45,10 @@ export class Rendu {
   constructor(donnees, canvas) {
     const r = (this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' }));
     r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1;
-    const sc = (this.scene = new THREE.Scene()); sc.background = new THREE.Color(FOND); sc.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.06).texture; sc.environmentIntensity = 0.42;
+    const sc = (this.scene = new THREE.Scene()); sc.background = new THREE.Color(FOND); sc.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.06).texture; sc.environmentIntensity = 0.48;
     this.cam = new THREE.PerspectiveCamera(26, 1, 0.3, 30); this.centre = V(0, 0.9, 0); this.rayon = 1.2; this.qualite = 2;
     const lampe = (c, i, x, y, z) => { const l = new THREE.DirectionalLight(c, i); l.decalage = V(x, y, z); sc.add(l, l.target); return l; };
-    this.lampes = [lampe('#fffaf3', 1.9, 2.2, 3.9, 2.15), lampe('#dfe9ff', 1.5, -2.6, 1.7, -2.95), lampe('#ffffff', 0.45, -3.2, 1.1, 3.05)];
+    this.lampes = [lampe('#fffaf3', 1.75, 2.2, 3.9, 2.15), lampe('#dfe9ff', 1.45, -2.6, 1.7, -2.95), lampe('#ffffff', 0.45, -3.2, 1.1, 3.05)];
     const cle = this.lampes[0]; cle.castShadow = true; cle.shadow.mapSize.set(2048, 2048); cle.shadow.radius = 11; cle.shadow.bias = -0.0005; cle.shadow.normalBias = 0.014; cle.shadow.intensity = 0.85;
     this.sol = new THREE.Mesh(new THREE.CircleGeometry(12, 48), new THREE.ShadowMaterial({ opacity: 0.1 })); this.sol.rotation.x = -Math.PI / 2; this.sol.receiveShadow = true; sc.add(this.sol);
     this.prepareContact();
@@ -60,9 +60,9 @@ export class Rendu {
 
   /** Ombre de contact : la scène vue du sol, floutée. */
   prepareContact() {
-    const r = this.renderer, scene = this.scene, T = (this.T = 4.4), cible = [0, 1].map(() => new THREE.WebGLRenderTarget(512, 512)), c = (this.camSol = new THREE.OrthographicCamera(-T / 2, T / 2, T / 2, -T / 2, 0, 0.75)); c.rotation.x = Math.PI / 2;
-    const plan = (this.planSol = new THREE.Mesh(new THREE.PlaneGeometry(T, T), new THREE.MeshBasicMaterial({ map: cible[0].texture, transparent: true, opacity: 0.6, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }))); plan.rotation.x = -Math.PI / 2; plan.position.y = 0.002; plan.scale.y = -1; plan.renderOrder = -1; scene.add(plan);
-    const prof = new THREE.MeshDepthMaterial({ depthTest: false, depthWrite: false, side: THREE.DoubleSide, transparent: true }); prof.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('gl_FragColor = vec4( vec3( 1.0 - fragCoordZ ), opacity );', 'gl_FragColor = vec4( vec3( 0.0 ), pow( 1.0 - fragCoordZ, 1.6 ) );'); };
+    const r = this.renderer, scene = this.scene, T = (this.T = 4.4), cible = [0, 1].map(() => new THREE.WebGLRenderTarget(512, 512)), c = (this.camSol = new THREE.OrthographicCamera(-T / 2, T / 2, T / 2, -T / 2, 0, 0.38)); c.rotation.x = Math.PI / 2;
+    const plan = (this.planSol = new THREE.Mesh(new THREE.PlaneGeometry(T, T), new THREE.MeshBasicMaterial({ map: cible[0].texture, transparent: true, opacity: 0.48, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }))); plan.rotation.x = -Math.PI / 2; plan.position.y = 0.002; plan.scale.y = -1; plan.renderOrder = -1; scene.add(plan);
+    const prof = new THREE.MeshDepthMaterial({ depthTest: false, depthWrite: false, side: THREE.DoubleSide, transparent: true }); prof.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('gl_FragColor = vec4( vec3( 1.0 - fragCoordZ ), opacity );', 'gl_FragColor = vec4( vec3( 0.0 ), pow( 1.0 - fragCoordZ, 2.6 ) );'); };
     prof.blending = THREE.CustomBlending; prof.blendEquation = THREE.MaxEquation; prof.blendSrc = prof.blendDst = THREE.OneFactor;
     const flou = [HorizontalBlurShader, VerticalBlurShader].map((s) => new THREE.ShaderMaterial({ uniforms: THREE.UniformsUtils.clone(s.uniforms), vertexShader: s.vertexShader, fragmentShader: s.fragmentShader, depthTest: false })), sc = new THREE.Scene(), q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), flou[0]), co = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); sc.add(q);
     const passe = (m, de, vers, k) => { q.material = m; m.uniforms.tDiffuse.value = de.texture; (m.uniforms.h || m.uniforms.v).value = k / 256; r.setRenderTarget(vers); r.clear(); r.render(sc, co); };
@@ -84,7 +84,11 @@ export class Rendu {
     const b = new THREE.Box3(), coins = (this.points = []); this.materiel.prepare(this.mouvement);
     for (const p of [0, 0.5, 1]) {
       const e = this.mouvement.pose(p); this.materiel.maj(e); const t = this.corps.pos('head'), haut = t.clone().sub(this.corps.pos('neck01')).normalize(), l = [t.clone().addScaledVector(haut, 0.21).add(V(0, 0.06, 0.06)), t.clone().addScaledVector(haut, 0.21).add(V(0, -0.06, -0.06)), t.clone().addScaledVector(haut, 0.1).add(V(0, 0, 0.13)), t.clone().addScaledVector(haut, 0.1).add(V(0, 0, -0.1)), e.charge || V(0, 1, 0)];
-      for (const k of Object.values(e.cotes)) l.push(k.hanche, k.genou, k.cheville, k.avantPied, k.epaule, k.coude, k.poignet, k.prise); for (const q of l) { b.expandByPoint(q); coins.push(q.clone()); }
+      for (const k of Object.values(e.cotes)) {
+        const dir = k.avantPied.clone().sub(k.cheville).setY(0), lat = (dir.lengthSq() > 1e-6 ? dir.normalize() : dir.set(0, 0, 1)) && V(-dir.z, 0, dir.x), bout = k.avantPied.clone().addScaledVector(dir, 0.1);
+        l.push(k.hanche, k.genou, k.cheville, k.avantPied, bout, bout.clone().addScaledVector(lat, 0.055), bout.clone().addScaledVector(lat, -0.055), k.epaule, k.coude, k.poignet, k.prise);
+      }
+      for (const q of l) { b.expandByPoint(q); coins.push(q.clone()); }
       this.materiel.groupe.traverse((o) => { if (!o.isMesh) return; o.geometry.boundingBox || o.geometry.computeBoundingBox(); const g = o.geometry.boundingBox; for (let i = 0; i < 8; i++) { const q = V(i & 1 ? g.max.x : g.min.x, i & 2 ? g.max.y : g.min.y, i & 4 ? g.max.z : g.min.z).applyMatrix4(o.matrixWorld); b.expandByPoint(q); coins.push(q); } });
     }
     b.expandByPoint(V(0, 0, b.getCenter(V(0, 0, 0)).z)); b.getCenter(this.centre); this.rayon = b.getSize(V(0, 0, 0)).length() / 2; this.boite = b;
@@ -93,7 +97,7 @@ export class Rendu {
     for (const o of [this.planSol, this.camSol]) { o.position.x = 0; o.position.z = this.centre.z; }
   }
   /** Place la caméra : azimut 0 = de face, 90 = de côté. Tout le geste tient dans l'image. */
-  cadre({ azimut = 40, hauteur = 10 } = this.f.camera || {}, marge = 1.08) {
+  cadre({ azimut = 40, hauteur = 10 } = this.f.camera || {}, marge = 1.06) {
     const a = THREE.MathUtils.degToRad(azimut), h = THREE.MathUtils.degToRad(hauteur), d = V(Math.sin(a) * Math.cos(h), Math.sin(h), Math.cos(a) * Math.cos(h)), dr = V(Math.cos(a), 0, -Math.sin(a)), ht = new THREE.Vector3().crossVectors(d, dr);
     const ty = Math.tan(THREE.MathUtils.degToRad(this.cam.fov / 2)) / marge, tx = ty * this.cam.aspect; let c = this.centre.clone(), D = 1;
     for (let k = 0; k < 6; k++) { // on recentre l'image puis on recule juste ce qu'il faut
