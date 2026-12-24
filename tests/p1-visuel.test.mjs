@@ -81,6 +81,15 @@ test('machine-seated-cable-row : les pieds reposent à plat sur les repose-pieds
         d >= -0.005 && d <= 0.015,
         `p=${p} ${c} : distance pied/repose-pied hors plage [-0.005, 0.015] m (vu ${d.toFixed(4)} m)`
       );
+      const talon = pts.reduce((a, b) => (b.y < a.y ? b : a));
+      const orteils = pts.reduce((a, b) => (b.z > a.z ? b : a));
+      for (const [nomPt, pt] of [['talon', talon], ['orteils', orteils]]) {
+        const dp = distances(rep, [pt]).min;
+        assert.ok(
+          dp >= -0.005 && dp <= 0.035,
+          `p=${p} ${c} (${nomPt}) : appui insuffisant sur le repose-pied (vu ${dp.toFixed(4)} m)`
+        );
+      }
       const soleNormal = new THREE.Vector3(0, -1, 0).applyQuaternion(k.quatPied).normalize();
       const faceAvant = new THREE.Vector3(0, 0, -1).applyQuaternion(rep.o.quaternion).normalize();
       const align = soleNormal.dot(faceAvant);
@@ -89,6 +98,29 @@ test('machine-seated-cable-row : les pieds reposent à plat sur les repose-pieds
         `p=${p} ${c} : plante non parallèle au repose-pied (dot=${align.toFixed(3)})`
       );
     }
+  }
+});
+
+test('machine-seated-cable-row : le support de poulie contourne la pile de poids mobile', () => {
+  const f = fiches['machine-seated-cable-row'];
+  const machine = f.materiel.find((m) => m.type === 'machine');
+  assert.ok(machine, 'Machine attendue');
+  mouvement.charge(f);
+  const mat = new Materiel(f);
+  mat.prepare(mouvement);
+  // La pile (largeur 0,19 m, profondeur 0,10 m centrée à z=1,25) occupe x ∈ [-0.095, 0.095], z ∈ [1.20, 1.30]
+  const demiX = 0.095, zMin = 1.20, zMax = 1.30, marge = 0.014;
+  for (const child of mat.groupe.children) {
+    if (!child.isMesh || !child.position) continue;
+    // Seuls les tubes de fixation de la poulie autour de y = 0,72 sont vérifiés
+    if (Math.abs(child.position.y - 0.72) > 0.02) continue;
+    const g = child.geometry;
+    g.computeBoundingBox();
+    const box = g.boundingBox.clone().applyMatrix4(child.matrixWorld);
+    if (box.max.z < zMin) continue; // barre transversale entièrement devant la pile
+    if (box.min.x > demiX + marge || box.max.x < -demiX - marge) continue; // bras latéral hors de la pile
+    if (box.min.z > zMax) continue;
+    assert.fail(`Support de poulie interfère avec la pile : x=[${box.min.x.toFixed(3)},${box.max.x.toFixed(3)}] z=[${box.min.z.toFixed(3)},${box.max.z.toFixed(3)}]`);
   }
 });
 

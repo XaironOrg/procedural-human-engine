@@ -31,7 +31,7 @@ env:
   ZIZMOR_VERSION: "1.33.1"
   ZIZMOR_SHA256: "3e6a301c7a820a2501915f5a9de8c0486da82bdec7965f068477538a98743d43"
   # Plancher de la garde des tests : à relever quand des tests s'ajoutent, jamais à baisser sans raison écrite.
-  TESTS_MINIMUM: "229"
+  TESTS_MINIMUM: "230"
   NPM_CONFIG_AUDIT: "false"
   NPM_CONFIG_FUND: "false"
 
