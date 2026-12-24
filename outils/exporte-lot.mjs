@@ -94,9 +94,18 @@ const estDansRacine = (base, cible) => {
   return !(rel === '..' || rel.startsWith('..' + sep) || isAbsolute(rel));
 };
 
+/** Vérifie qu'une racine autorisée existe, est un dossier ordinaire et n'est pas un lien symbolique. */
+function verifieRacine(racine, etiquette) {
+  const st = lstatSync(racine, { throwIfNoEntry: false });
+  if (!st || st.isSymbolicLink() || !st.isDirectory()) {
+    throw new Error(`${etiquette} refusé : racine invalide ou lien symbolique (${racine})`);
+  }
+  return realpathSync(racine);
+}
+
 /** Vérifie qu'un chemin de dossier reste dans `racine` et ne traverse aucun lien symbolique existant. */
 function verifieDossierSortie(sortie, racine) {
-  const base = realpathSync(racine);
+  const base = verifieRacine(racine, 'Dossier de sortie');
   const cible = resolve(base, sortie);
   if (!estDansRacine(base, cible)) {
     throw new Error(`Dossier de sortie hors du dossier autorisé (${base})`);
@@ -149,7 +158,7 @@ function verifieFichierConfine(chemin, racines, etiquette) {
 
 /** Crée le dossier de sortie segment par segment en refusant tout lien symbolique et revérifie le confinement final. */
 function prepareDossierSortie(sortie, racine) {
-  const base = realpathSync(racine);
+  const base = verifieRacine(racine, 'Dossier de sortie');
   const cible = verifieDossierSortie(sortie, base);
   const rel = relative(base, cible);
   let courant = base;
@@ -191,13 +200,21 @@ export function creerGestionnaireSauvegarde({ obtenirDossier, envoyerAck, envoye
       const buf = Buffer.from(data.b64, 'base64');
       if (!buf.length) throw new Error(`Image PNG vide : ${data.name}`);
       ecrire(join(dossier, data.name), buf);
-      Promise.resolve(envoyerAck(reqId, buf.length)).catch(notifieAbandon);
+      Promise.resolve(envoyerAck(reqId, buf.length))
+        .then((res) => {
+          if (res?.exceptionDetails) {
+            notifieAbandon(new Error(`Erreur JS __pheAck : ${res.exceptionDetails.text || 'exception'}`));
+          }
+        })
+        .catch(notifieAbandon);
     } catch (e) {
       const err = e instanceof Error ? e : new Error(String(e));
       onErreur(err);
       if (Number.isInteger(reqId) && reqId > 0) {
         try {
-          Promise.resolve(envoyerRejet(reqId, err.message)).catch(() => abandonner(err));
+          Promise.resolve(envoyerRejet(reqId, err.message))
+            .then((res) => { if (res?.exceptionDetails) abandonner(err); })
+            .catch(() => abandonner(err));
         } catch {
           abandonner(err);
         }
@@ -414,8 +431,8 @@ export async function ouvreSession({ gpu, icd, navigateur, dist, racine = proces
     };
     const gereSauvegarde = creerGestionnaireSauvegarde({
       obtenirDossier: () => cibleDir,
-      envoyerAck: (reqId, octets) => cdp.envoie('Runtime.evaluate', { expression: `window.__pheAck(${JSON.stringify(reqId)}, ${octets})` }),
-      envoyerRejet: (reqId, message) => cdp.envoie('Runtime.evaluate', { expression: `window.__pheReject(${JSON.stringify(reqId)}, ${JSON.stringify(message)})` }),
+      envoyerAck: (reqId, octets) => cdp.evalue(`window.__pheAck(${JSON.stringify(reqId)}, ${octets})`, 15000),
+      envoyerRejet: (reqId, message) => cdp.evalue(`window.__pheReject(${JSON.stringify(reqId)}, ${JSON.stringify(message)})`, 15000),
       onErreur: (err) => { erreurEcriture ??= err; },
       abandonner,
     });

@@ -88,6 +88,7 @@ test('demande : valide options, sélection de fiches et refuse les entrées dang
   const cible = neuf(), lien = join(racine, 'lien');
   symlinkSync(cible, lien);
   assert.throws(() => demande(['--sortie', 'lien'], { racine, fichesDisponibles: FICHES_TEST }), /lien symbolique/i);
+  assert.throws(() => demande(['--sortie', 'clips'], { racine: lien, fichesDisponibles: FICHES_TEST }), /racine invalide|lien symbolique/i);
 });
 
 test('demande : refuse --icd et --dist hors racine ou traversant un lien symbolique', () => {
@@ -215,8 +216,18 @@ test('creerGestionnaireSauvegarde : base64 strict, propagation immédiate et aba
   });
   gereCdpKo(JSON.stringify({ reqId: 6, name: 'image-000003.png', b64 }));
   gereCdpKo(JSON.stringify({ reqId: 7, name: '../ko.png', b64 }));
+
+  // exceptionDetails retournée sur __pheAck / __pheReject -> abandon immédiat
+  const gereExc = creerGestionnaireSauvegarde({
+    obtenirDossier: () => dir,
+    envoyerAck: () => Promise.resolve({ exceptionDetails: { text: 'Uncaught' } }),
+    envoyerRejet: () => Promise.resolve({ exceptionDetails: { text: 'Uncaught' } }),
+    abandonner: (e) => abandons.push(e.message),
+  });
+  gereExc(JSON.stringify({ reqId: 8, name: 'image-000004.png', b64 }));
+  gereExc(JSON.stringify({ reqId: 9, name: '../exc.png', b64 }));
   await new Promise((r) => setImmediate(r));
-  assert.equal(abandons.length, 4);
+  assert.equal(abandons.length, 6);
   assert.ok(erreurs.length >= 4);
 });
 
