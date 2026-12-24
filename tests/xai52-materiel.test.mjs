@@ -268,6 +268,22 @@ test('XAI-52 : comportements dynamiques clés (elastique, sangles, barre-guidee,
     assert.ok(fL.y < 0, `${type} unilatéral : la force doit tirer vers le bas depuis prise.y=${e1.cotes['.L'].prise.y}, vu F.y=${fL.y}`);
     assert.equal(fR.lengthSq(), 0, `${type} unilatéral : la main droite libre ne reçoit aucune force`);
   }
+
+  // Prise bilatérale (sur: 'mains') : poulie et landmine suivent le milieu des deux prises (pas l'origine)
+  for (const type of ['poulie', 'landmine']) {
+    const fBi = copie(fiches['curl-halteres']);
+    fBi.materiel = [{ type, x: 0, z: 1.4, ...(type === 'poulie' ? { y: 0.2 } : {}) }];
+    fBi.charge = { ...fBi.charge, kg: 30, ...(type === 'poulie' ? { resistance: 'cable' } : {}) };
+    mouvement.charge(fBi);
+    const mBi = new Materiel(fBi);
+    mBi.prepare(mouvement);
+    const e1 = mouvement.pose(1);
+    mBi.maj(e1);
+    const attendu = e1.cotes['.L'].prise.clone().lerp(e1.cotes['.R'].prise, 0.5);
+    const poignee = mBi.solides.find((s) => s.tenu);
+    assert.ok(poignee, `${type} bilatéral : poignée tenue introuvable`);
+    assert.ok(poignee.o.position.distanceTo(attendu) < 1e-6, `${type} bilatéral : poignée écartée du milieu des prises`);
+  }
 });
 
 test('XAI-52 : exercices contrôlés par biomeca sans erreur (ok === true)', () => {

@@ -97,6 +97,7 @@ export const materiaux = () => {
 };
 
 const milieu = (k) => (e) => e.cotes['.L'][k].clone().lerp(e.cotes['.R'][k], 0.5);
+const ciblePrise = (e, f) => (e.tient.length === 1 ? e.cotes[e.tient[0]].prise : f.charge?.sur === 'mains' && e.tient.length >= 2 ? milieu('prise')(e) : e.charge);
 /** Ce qu'une pièce de machine peut suivre. */
 export const CIBLES = { charge: (e) => e.charge.clone(), mains: milieu('prise'), coudes: milieu('coude'), pieds: milieu('avantPied'), chevilles: milieu('cheville'), genoux: milieu('genou') };
 export const FORMES = { boite: ['p', 'd'], coussin: ['p', 'd'], tube: ['a', 'b'], rouleau: ['p'], disque: ['p'], poulie: ['p'], pile: ['p'], cable: ['a'] };
@@ -296,7 +297,7 @@ export class Materiel {
       disques.push({ d, e });
     }
     this.mobiles.push((e) => {
-      const cible = e.tient.length === 1 ? e.cotes[e.tient[0]].prise : e.charge;
+      const cible = ciblePrise(e, this.f);
       const v = cible.clone().sub(p0), dist = v.length();
       if (dist < 1e-4) return;
       g.position.copy(p0);
@@ -325,7 +326,7 @@ export class Materiel {
     const largPoignee = uneMain ? 0.14 : Math.max(0.56, Math.abs(val(this.f.mains.largeur, 0, 0.22)) * 2 + 0.16);
     const poignee = this.rond(0.014, largPoignee, 'caoutchouc', V(0, 0, 0), { nom: 'la poignée', tenu: true, tol: 0.02 });
     this.mobiles.unshift((e) => {
-      const cible = e.tient.length === 1 ? e.cotes[e.tient[0]].prise : e.charge;
+      const cible = ciblePrise(e, this.f);
       poignee.position.copy(cible);
       if (e.tient.length === 1) poignee.quaternion.setFromUnitVectors(X, e.cotes[e.tient[0]].axePrise.clone().normalize());
       else poignee.quaternion.identity();
