@@ -6,7 +6,7 @@ import {
   readdirSync, realpathSync, rmSync, statSync, writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { duree } from '../moteur/mouvement.js';
@@ -20,17 +20,19 @@ Réglages :
   --ips 30|60 (30)
   --boucles <n> (1)
   --gpu vulkan|cpu (vulkan)
-  --icd <fichier.json> (détection auto NVIDIA si présent)
+  --icd <fichier.json> (détection auto NVIDIA si présent, dossier ICD système uniquement)
   --navigateur <binaire> (auto : CHROME_BIN, chromium, google-chrome)
   --ffmpeg <programme> (ffmpeg)
-  --dist <index.html> (dist/index.html)
-  --ignorer-existants (saute les .mp4 déjà présents)
+  --dist <index.html> (dist/index.html, confiné à la racine projet ou courante)
+  --ignorer-existants (saute les fichiers .mp4 ordinaires déjà présents)
 Sans nom de fiche, exporte toutes les fiches du dossier exercices/.`;
 
 const ICD_NVIDIA = '/usr/share/vulkan/icd.d/nvidia_icd.json';
+const DOSSIERS_ICD_AUTORISES = ['/usr/share/vulkan/icd.d', '/etc/vulkan/icd.d'];
 const NAVIGATEURS = ['/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome'];
 const REGEX_IMAGE = /^image-\d{6}\.png$/;
 const REGEX_LOGICIEL = /swiftshader|llvmpipe|softpipe/i;
+const REGEX_MATERIEL = /\b(nvidia|amd|radeon|intel|vulkan|geforce|gtx|rtx|quadro|arc|adreno|mali|apple)\b/i;
 const RACINE_PROJET = fileURLToPath(new URL('..', import.meta.url));
 
 /** Charge les clés et tempos des fiches d'exercices sans démarrer le moteur 3D. */
@@ -47,7 +49,7 @@ function chargeFiches(dossier = join(RACINE_PROJET, 'exercices')) {
 /** Valide strictement le nom d'une image PNG transmise par le navigateur. */
 export const valideNomImage = (nom) => typeof nom === 'string' && REGEX_IMAGE.test(nom);
 
-/** Refuse tout repli logiciel silencieux lorsque le mode GPU Vulkan est demandé. */
+/** Refuse tout repli logiciel ou moteur générique/indéterminé lorsque le mode GPU Vulkan est demandé. */
 export function verifieMoteur(renderer, gpu = 'vulkan') {
   if (gpu === 'cpu') return;
   if (typeof renderer !== 'string' || !renderer.trim()) {
@@ -55,6 +57,9 @@ export function verifieMoteur(renderer, gpu = 'vulkan') {
   }
   if (REGEX_LOGICIEL.test(renderer)) {
     throw new Error(`Repli logiciel détecté en mode vulkan : ${renderer}`);
+  }
+  if (!REGEX_MATERIEL.test(renderer)) {
+    throw new Error(`Moteur WebGL indéterminé ou générique en mode vulkan : ${renderer}`);
   }
 }
 
@@ -83,14 +88,19 @@ export function envNavigateur(gpu, envBase = process.env, icd) {
   return env;
 }
 
+const estDansRacine = (base, cible) => {
+  const rel = relative(base, cible);
+  return !(rel === '..' || rel.startsWith('..' + sep) || isAbsolute(rel));
+};
+
 /** Vérifie qu'un chemin de dossier reste dans `racine` et ne traverse aucun lien symbolique existant. */
 function verifieDossierSortie(sortie, racine) {
   const base = realpathSync(racine);
   const cible = resolve(base, sortie);
-  const rel = relative(base, cible);
-  if (rel === '..' || rel.startsWith('..' + sep) || isAbsolute(rel)) {
+  if (!estDansRacine(base, cible)) {
     throw new Error(`Dossier de sortie hors du dossier autorisé (${base})`);
   }
+  const rel = relative(base, cible);
   let courant = base;
   for (const part of rel ? rel.split(sep) : []) {
     courant = join(courant, part);
@@ -102,10 +112,40 @@ function verifieDossierSortie(sortie, racine) {
   return cible;
 }
 
-/** Crée le dossier de sortie segment par segment en refusant tout lien symbolique. */
+/** Vérifie un fichier existant (ni lien symbolique terminal ni intermédiaire) confiné dans une des racines autorisées. */
+function verifieFichierConfine(chemin, racines, etiquette) {
+  const brut = resolve(chemin);
+  for (const r of racines) {
+    if (!existsSync(r)) continue;
+    const base = realpathSync(r);
+    if (!estDansRacine(base, brut)) continue;
+    const rel = relative(base, brut);
+    if (!rel) continue;
+    let courant = base;
+    const parts = rel.split(sep);
+    for (let i = 0; i < parts.length; i++) {
+      courant = join(courant, parts[i]);
+      const st = lstatSync(courant, { throwIfNoEntry: false });
+      if (!st) throw new Error(`${etiquette} introuvable : ${chemin}`);
+      if (st.isSymbolicLink()) throw new Error(`${etiquette} refusé : lien symbolique (${courant})`);
+      if (i < parts.length - 1 && !st.isDirectory()) {
+        throw new Error(`${etiquette} refusé : parent invalide (${courant})`);
+      }
+      if (i === parts.length - 1 && !st.isFile()) {
+        throw new Error(`${etiquette} refusé : doit être un fichier ordinaire (${courant})`);
+      }
+    }
+    const reel = realpathSync(courant);
+    if (!estDansRacine(base, reel)) throw new Error(`${etiquette} hors du dossier autorisé (${base})`);
+    return reel;
+  }
+  throw new Error(`${etiquette} hors des dossiers autorisés : ${chemin}`);
+}
+
+/** Crée le dossier de sortie segment par segment en refusant tout lien symbolique et revérifie le confinement final. */
 function prepareDossierSortie(sortie, racine) {
-  const cible = verifieDossierSortie(sortie, racine);
   const base = realpathSync(racine);
+  const cible = verifieDossierSortie(sortie, base);
   const rel = relative(base, cible);
   let courant = base;
   for (const part of rel ? rel.split(sep) : []) {
@@ -115,11 +155,43 @@ function prepareDossierSortie(sortie, racine) {
     else if (st.isSymbolicLink()) throw new Error(`Dossier de sortie refusé : lien symbolique (${courant})`);
     else if (!st.isDirectory()) throw new Error(`Dossier de sortie refusé : n’est pas un dossier (${courant})`);
   }
-  return realpathSync(cible);
+  const reel = realpathSync(cible);
+  if (!estDansRacine(base, reel)) {
+    throw new Error(`Dossier de sortie hors du dossier autorisé après résolution (${base})`);
+  }
+  return reel;
+}
+
+/** Gère le binding CDP __pheSave : valide la charge utile, écrit le PNG et propage immédiatement toute erreur à la page. */
+export function creerGestionnaireSauvegarde({ obtenirDossier, envoyerAck, envoyerRejet, ecrire = writeFileSync, onErreur = () => {} }) {
+  return (payloadBrut) => {
+    let reqId = null;
+    try {
+      const data = JSON.parse(payloadBrut);
+      reqId = data?.reqId;
+      if (!Number.isInteger(reqId) || reqId <= 0) {
+        throw new Error(`Identifiant de requête CDP invalide : ${String(reqId)}`);
+      }
+      if (typeof data.b64 !== 'string' || !data.b64.length) {
+        throw new Error('Contenu base64 d’image vide ou invalide.');
+      }
+      const dossier = obtenirDossier();
+      if (!dossier) throw new Error('Aucun dossier de destination actif.');
+      if (!valideNomImage(data.name)) throw new Error(`Nom d’image refusé : ${String(data.name)}`);
+      const buf = Buffer.from(data.b64, 'base64');
+      if (!buf.length) throw new Error(`Image PNG vide : ${data.name}`);
+      ecrire(join(dossier, data.name), buf);
+      envoyerAck(reqId, buf.length);
+    } catch (e) {
+      const err = e instanceof Error ? e : new Error(String(e));
+      onErreur(err);
+      if (Number.isInteger(reqId) && reqId > 0) envoyerRejet(reqId, err.message);
+    }
+  };
 }
 
 /** Valide les arguments de la ligne de commande. */
-export function demande(argv, { racine = process.cwd(), fichesDisponibles = chargeFiches() } = {}) {
+export function demande(argv, { racine = process.cwd(), fichesDisponibles = chargeFiches(), dossiersIcd = DOSSIERS_ICD_AUTORISES } = {}) {
   const { values: v, positionals } = parseArgs({
     args: argv,
     allowPositionals: true,
@@ -157,13 +229,14 @@ export function demande(argv, { racine = process.cwd(), fichesDisponibles = char
 
   let icd = v.icd;
   if (icd) {
-    const st = lstatSync(icd, { throwIfNoEntry: false });
-    if (!st || st.isSymbolicLink() || !st.isFile()) {
-      throw new Error(`Fichier --icd refusé ou introuvable : ${icd}`);
-    }
-    icd = realpathSync(icd);
-  } else if (v.gpu === 'vulkan' && existsSync(ICD_NVIDIA) && !lstatSync(ICD_NVIDIA).isSymbolicLink()) {
-    icd = ICD_NVIDIA;
+    icd = verifieFichierConfine(resolve(racine, icd), dossiersIcd, 'Fichier --icd');
+  } else if (v.gpu === 'vulkan' && existsSync(ICD_NVIDIA)) {
+    icd = verifieFichierConfine(ICD_NVIDIA, dossiersIcd, 'Fichier ICD NVIDIA');
+  }
+
+  let dist = join(RACINE_PROJET, 'dist', 'index.html');
+  if (v.dist) {
+    dist = verifieFichierConfine(resolve(racine, v.dist), [racine, join(RACINE_PROJET, 'dist')], 'Page --dist');
   }
 
   return {
@@ -177,16 +250,20 @@ export function demande(argv, { racine = process.cwd(), fichesDisponibles = char
     icd,
     navigateur: v.navigateur,
     ffmpeg: v.ffmpeg,
-    dist: v.dist ? resolve(racine, v.dist) : join(RACINE_PROJET, 'dist', 'index.html'),
+    dist,
     ignorerExistants: Boolean(v['ignorer-existants']),
     cles,
     fiches: fichesDisponibles,
   };
 }
 
-/** Détecte le binaire Chromium/Chrome local. */
+/** Détecte le binaire Chromium/Chrome local. Refuse un repli silencieux si --navigateur est explicitement fourni. */
 function trouveNavigateur(explicit) {
-  const candidats = [explicit, process.env.CHROME_BIN, ...NAVIGATEURS].filter(Boolean);
+  if (explicit) {
+    if (existsSync(explicit)) return explicit;
+    throw new Error(`Navigateur --navigateur introuvable : ${explicit}`);
+  }
+  const candidats = [process.env.CHROME_BIN, ...NAVIGATEURS].filter(Boolean);
   for (const c of candidats) {
     if (existsSync(c)) return c;
   }
@@ -200,6 +277,14 @@ class ClientCdp {
     this.enAttente = new Map();
     this.surBinding = surBinding;
   }
+  rejetteTout(raison) {
+    const err = new Error(raison);
+    for (const { non, t } of this.enAttente.values()) {
+      clearTimeout(t);
+      non(err);
+    }
+    this.enAttente.clear();
+  }
   async ouvrir() {
     await Promise.race([
       new Promise((ok, non) => {
@@ -208,10 +293,12 @@ class ClientCdp {
       }),
       new Promise((_, non) => setTimeout(() => non(new Error('Délai WebSocket dépassé')), 10000)),
     ]);
+    this.ws.addEventListener('close', () => this.rejetteTout('Connexion CDP fermée'));
     this.ws.addEventListener('message', (ev) => {
       const msg = JSON.parse(String(ev.data));
       if (msg.id && this.enAttente.has(msg.id)) {
-        const { ok, non } = this.enAttente.get(msg.id);
+        const { ok, non, t } = this.enAttente.get(msg.id);
+        clearTimeout(t);
         this.enAttente.delete(msg.id);
         if (msg.error) non(new Error(JSON.stringify(msg.error)));
         else ok(msg.result);
@@ -229,10 +316,7 @@ class ClientCdp {
           non(new Error(`Délai CDP dépassé sur ${method} (${timeoutMs} ms)`));
         }
       }, timeoutMs);
-      this.enAttente.set(id, {
-        ok: (v) => { clearTimeout(t); ok(v); },
-        non: (e) => { clearTimeout(t); non(e); },
-      });
+      this.enAttente.set(id, { ok, non, t });
       this.ws.send(JSON.stringify({ id, method, params }));
     });
   }
@@ -243,41 +327,51 @@ class ClientCdp {
     }
     return res.result?.value;
   }
-  fermer() { try { this.ws.close(); } catch { /* déjà fermé */ } }
+  fermer() {
+    this.rejetteTout('Connexion CDP fermée');
+    try { this.ws.close(); } catch { /* déjà fermé */ }
+  }
 }
 
 /** Ouvre une seule session Chromium headless sur dist/index.html et vérifie le GPU réel. */
-async function ouvreSession({ gpu, icd, navigateur, dist, log }) {
+export async function ouvreSession({ gpu, icd, navigateur, dist, log = console.log, tmpBase = tmpdir() }) {
   if (!existsSync(dist)) {
     throw new Error(`Page construite introuvable : ${dist}. Lance d’abord « npm run build ».`);
   }
   const binaire = trouveNavigateur(navigateur);
-  const profilDir = mkdtempSync(join(tmpdir(), 'phe-lot-nav-'));
-  const proc = spawn(binaire, argumentsNavigateur(gpu, profilDir), {
-    shell: false,
-    stdio: ['ignore', 'ignore', 'pipe'],
-    env: envNavigateur(gpu, process.env, icd),
-  });
-  let cdp;
+  const profilDir = mkdtempSync(join(tmpBase, 'phe-lot-nav-'));
+  let proc = null;
+  let cdp = null;
   let cibleDir = null;
   let erreurEcriture = null;
 
   const fermer = async () => {
     cdp?.fermer();
-    if (proc.exitCode === null) {
+    if (proc && proc.exitCode === null && proc.pid) {
       proc.kill('SIGTERM');
       await new Promise((ok) => {
         const t = setTimeout(() => { try { proc.kill('SIGKILL'); } catch { /* fini */ } ok(); }, 3000);
         proc.once('exit', () => { clearTimeout(t); ok(); });
+        proc.once('error', () => { clearTimeout(t); ok(); });
       });
     }
     rmSync(profilDir, { recursive: true, force: true });
   };
 
   try {
+    proc = spawn(binaire, argumentsNavigateur(gpu, profilDir), {
+      shell: false,
+      stdio: ['ignore', 'ignore', 'pipe'],
+      env: envNavigateur(gpu, process.env, icd),
+    });
+
     let stderr = '';
     const wsUrl = await new Promise((ok, non) => {
       const t = setTimeout(() => non(new Error(`Délai DevTools dépassé\n${stderr.slice(-800)}`)), 20000);
+      proc.once('error', (err) => {
+        clearTimeout(t);
+        non(new Error(`Impossible de lancer Chromium (${binaire}) : ${err.message}`));
+      });
       proc.stderr.on('data', (chunk) => {
         stderr += chunk.toString();
         const m = stderr.match(/DevTools listening on (ws:\/\/[^\s]+)/);
@@ -290,18 +384,19 @@ async function ouvreSession({ gpu, icd, navigateur, dist, log }) {
     const page = cibles.find((t) => t.type === 'page' && t.url === 'about:blank') || cibles.find((t) => t.type === 'page');
     if (!page) throw new Error('Onglet Chromium introuvable.');
 
+    const gereSauvegarde = creerGestionnaireSauvegarde({
+      obtenirDossier: () => cibleDir,
+      envoyerAck: (reqId, octets) => {
+        cdp?.envoie('Runtime.evaluate', { expression: `window.__pheAck(${JSON.stringify(reqId)}, ${octets})` }).catch(() => {});
+      },
+      envoyerRejet: (reqId, message) => {
+        cdp?.envoie('Runtime.evaluate', { expression: `window.__pheReject(${JSON.stringify(reqId)}, ${JSON.stringify(message)})` }).catch(() => {});
+      },
+      onErreur: (err) => { erreurEcriture ??= err; },
+    });
+
     cdp = new ClientCdp(page.webSocketDebuggerUrl, (params) => {
-      if (params.name !== '__pheSave') return;
-      try {
-        const { name, b64, reqId } = JSON.parse(params.payload);
-        if (!cibleDir) throw new Error('Aucun dossier de destination actif.');
-        if (!valideNomImage(name)) throw new Error(`Nom d’image refusé : ${name}`);
-        const buf = Buffer.from(b64, 'base64');
-        writeFileSync(join(cibleDir, name), buf);
-        cdp.envoie('Runtime.evaluate', { expression: `window.__pheAck(${JSON.stringify(reqId)}, ${buf.length})` }).catch(() => {});
-      } catch (e) {
-        erreurEcriture = e;
-      }
+      if (params.name === '__pheSave') gereSauvegarde(params.payload);
     });
     await cdp.ouvrir();
     await cdp.envoie('Page.enable');
@@ -311,12 +406,16 @@ async function ouvreSession({ gpu, icd, navigateur, dist, log }) {
 
     const pret = await cdp.evalue(`(async () => {
       window.__phePending = new Map(); window.__pheSeq = 0;
-      window.__pheAck = (id, b) => { const r = window.__phePending.get(id); if (r) { window.__phePending.delete(id); r(b); } };
+      window.__pheAck = (id, b) => { const r = window.__phePending.get(id); if (r) { window.__phePending.delete(id); r.resolve(b); } };
+      window.__pheReject = (id, m) => { const r = window.__phePending.get(id); if (r) { window.__phePending.delete(id); r.reject(new Error(m)); } };
       window.__pheWriteBlob = async (name, blob) => {
         const bytes = new Uint8Array(await blob.arrayBuffer());
         let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
         const reqId = ++window.__pheSeq;
-        return await new Promise((resolve) => { window.__phePending.set(reqId, resolve); window.__pheSave(JSON.stringify({ name, b64: btoa(bin), reqId })); });
+        return await new Promise((resolve, reject) => {
+          window.__phePending.set(reqId, { resolve, reject });
+          window.__pheSave(JSON.stringify({ name, b64: btoa(bin), reqId }));
+        });
       };
       const t0 = Date.now();
       while (Date.now() - t0 < 30000) {
@@ -377,7 +476,8 @@ export async function exporteLot({
 
   for (const cle of cles) {
     const mp4Cible = join(dossierSortie, `${cle}.mp4`);
-    if (ignorerExistants && existsSync(mp4Cible)) {
+    const st = lstatSync(mp4Cible, { throwIfNoEntry: false });
+    if (ignorerExistants && st?.isFile() && !st.isSymbolicLink()) {
       log(`SKIP ${cle} (déjà présent : ${mp4Cible})`);
       ignores++;
       continue;
@@ -393,7 +493,7 @@ export async function exporteLot({
 
   try {
     if (!renderer) {
-      session = await ouvreSession({ gpu, icd, navigateur, dist, log });
+      session = await ouvreSession({ gpu, icd, navigateur, dist, log, tmpBase });
       renderer = session.rendreSequence;
     }
     for (const cle of aFaire) {
