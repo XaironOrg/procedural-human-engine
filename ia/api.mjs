@@ -2,7 +2,7 @@
 // Le LLM choisit (geste, position, machine, petits changements) ; le moteur calcule, contrôle et répare sans IA.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, renameSync, existsSync } from 'node:fs';
 import { mouvement, dossier } from '../outils/node.mjs';
-import { Materiel, MACHINES, MATERIEL, FORMES, CIBLES, fautePieces } from '../moteur/materiel.js';
+import { Materiel, MACHINES, MATERIEL, FORMES, CIBLES, MATIERES, fautePieces } from '../moteur/materiel.js';
 import { controle } from '../moteur/biomeca.js';
 import { CARTE, GROUPES, ACTIONS, gesteDe, attendus, connu } from '../moteur/muscles.js';
 import { copie, litCatalogue, sansAccent, lit, ecrit, brouillon, fautes, litMateriel, sansEffet, modeles, regleDe, REGLES } from '../studio/atelier.js';
@@ -47,7 +47,7 @@ export function guide({ sujet = 'exercice' } = {}) {
   const la = fiches();
   if (sujet === 'machine') return `Une machine = { cle, nom, pieces }. Mètres, x côté, y haut, z devant ; pièces données à leur place AU DÉPART du geste. Le corps fait 1,80 m.
 formes : ${Object.entries(FORMES).map(([k, v]) => `${k}(${v.join(', ')})`).join(', ')}. p = centre [x,y,z], d = dimensions [x,y,z], a/b = extrémités, r rayon, l longueur (le long de x), h hauteur, angle = bascule avant/arrière en degrés.
-matiere : mousse, cadre, caoutchouc, acier, fonte. miroir:true copie la pièce de l'autre côté. appui:true = le corps doit la toucher. tenu:true = poignée (les mains peuvent la toucher). decor:true = ignorée par le contrôle.
+matiere : ${MATIERES.join(', ')}. miroir:true copie la pièce de l'autre côté. appui:true = le corps doit la toucher. tenu:true = poignée (les mains peuvent la toucher). decor:true = ignorée par le contrôle.
 Pièce mobile : suit = ${Object.keys(CIBLES).join(', ')} ; avec pivot:[y,z] elle tourne autour de ce point. Câble : a = poulie, cible = ce qu'il tire. pile : p, h, cible.
 Machines enregistrées : ${Object.values(MACHINES).map((m) => `${m.cle} (${m.nom})`).join(', ') || 'aucune'}. Dans une fiche : materiel:[{type:'machine', cle}].
 Lis d'abord les repères d'un exercice (modifier ou lire) : ils donnent la place des mains, pieds et bassin où poser les pièces.`;
