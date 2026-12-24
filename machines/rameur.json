@@ -1,0 +1,84 @@
+{
+  "cle": "rameur",
+  "nom": "Rameur ergomètre",
+  "pieces": [
+    {
+      "forme": "boite",
+      "p": [0, 0.24, -0.15],
+      "d": [0.1, 0.06, 1.5],
+      "matiere": "acier",
+      "nom": "le rail du rameur"
+    },
+    {
+      "forme": "boite",
+      "p": [0, 0.035, -0.85],
+      "d": [0.56, 0.05, 0.07],
+      "decor": true
+    },
+    {
+      "forme": "boite",
+      "p": [0, 0.12, -0.85],
+      "d": [0.08, 0.18, 0.08],
+      "decor": true
+    },
+    {
+      "forme": "boite",
+      "p": [0, 0.035, 0.65],
+      "d": [0.56, 0.05, 0.07],
+      "decor": true
+    },
+    {
+      "forme": "coussin",
+      "nom": "le siège",
+      "p": [0, 0.395, -0.05],
+      "d": [0.34, 0.07, 0.5],
+      "appui": true
+    },
+    {
+      "forme": "boite",
+      "nom": "le repose-pied",
+      "p": [0.17, 0.275, 0.772],
+      "d": [0.14, 0.32, 0.03],
+      "angle": 30,
+      "miroir": true,
+      "appui": true
+    },
+    {
+      "forme": "disque",
+      "nom": "le volant d’air",
+      "p": [0, 0.58, 1.05],
+      "r": 0.24,
+      "l": 0.14,
+      "decor": true
+    },
+    {
+      "forme": "boite",
+      "p": [0, 0.3, 0.96],
+      "d": [0.08, 0.5, 0.08],
+      "angle": 20,
+      "decor": true
+    },
+    {
+      "forme": "boite",
+      "p": [0, 0.95, 0.92],
+      "d": [0.18, 0.12, 0.03],
+      "angle": -20,
+      "matiere": "caoutchouc",
+      "decor": true
+    },
+    {
+      "forme": "cable",
+      "a": [0, 0.72, 0.98]
+    },
+    {
+      "forme": "tube",
+      "a": [-0.22, 0.84, 0.68],
+      "b": [0.22, 0.84, 0.68],
+      "r": 0.015,
+      "matiere": "caoutchouc",
+      "suit": "charge",
+      "tenu": true,
+      "nom": "la poignée du rameur"
+    }
+  ]
+}

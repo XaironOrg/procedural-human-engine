@@ -19,6 +19,61 @@ export const MATERIEL = {
   'barre-traction': { nom: 'Barre de traction', champs: { y: ['Hauteur', 2.25, 1.8, 2.6, 0.01], z: ['Position', 0, -1, 1, 0.01] } },
   'poulie-haute': { nom: 'Poulie haute assise', champs: { poulieY: ['Hauteur de la poulie', 2.25, 1.6, 2.5, 0.01], poulieZ: ['Position de la poulie', 0.3, -0.5, 1, 0.01], siegeY: ['Hauteur du siège', 0.5, 0.35, 0.65, 0.01], calesY: ['Hauteur des boudins', 0.7, 0.5, 0.9, 0.01], calesZ: ['Position des boudins', 0.3, 0, 0.7, 0.01] } },
   'leg-extension': { nom: 'Machine leg extension', champs: { siegeY: ['Hauteur du siège', 0.55, 0.45, 0.75, 0.01], dossierZ: ['Position du dossier', -0.1, -0.6, 0.3, 0.01], bord: ['Bord avant du siège', 0.35, 0, 0.8, 0.01], boudin: ['Hauteur du boudin au-dessus de la cheville', 0.06, 0, 0.2, 0.01] } },
+  elastique: { nom: 'Élastique de résistance', champs: { x: ['Décalage latéral de l’ancre', 0, -1.5, 1.5, 0.01], y: ['Hauteur de l’ancre', 0.1, 0, 2.5, 0.01], z: ['Position de l’ancre', 0.5, -1.5, 1.5, 0.01] } },
+  sangles: { nom: 'Sangles de suspension', champs: { y: ['Hauteur d’ancrage', 2.35, 1.6, 3, 0.01], z: ['Position d’ancrage', 0.4, -1.5, 1.5, 0.01], longueur: ['Longueur du brin haut', 0.55, 0.1, 1.5, 0.01] } },
+  'barre-guidee': { nom: 'Barre guidée (Smith)', champs: { z: ['Position du cadre', 0.15, -1.5, 1.5, 0.01], hauteur: ['Hauteur du cadre', 2.15, 1.7, 2.5, 0.01], angle: ['Inclinaison des rails (°)', 0, -12, 12, 1] } },
+  landmine: { nom: 'Support landmine et barre', champs: { x: ['Décalage latéral du pivot', 0, -1, 1, 0.01], z: ['Position du pivot au sol', -1.2, -2.5, 2.5, 0.01] } },
+  poulie: { nom: 'Poulie réglable', champs: { x: ['Décalage latéral', 0, -1.5, 1.5, 0.01], y: ['Hauteur de la poulie', 1.2, 0.15, 2.4, 0.01], z: ['Position de la poulie', 1.1, -2, 2, 0.01] } },
+  kettlebell: { nom: 'Kettlebell', champs: {} },
+  caisson: { nom: 'Caisson', champs: { y: ['Hauteur', 0.4, 0.05, 1, 0.01], z: ['Position', 0.4, -1.5, 1.5, 0.01], largeur: ['Largeur', 0.6, 0.25, 1.2, 0.01], profondeur: ['Profondeur', 0.5, 0.25, 1.2, 0.01] } },
+  disque: { nom: 'Disque de musculation', champs: {} },
+  chaise: { nom: 'Chaise', champs: { y: ['Hauteur d’assise', 0.46, 0.3, 0.65, 0.01], z: ['Position', -0.05, -1.5, 1.5, 0.01] } },
+  mur: { nom: 'Mur d’appui', champs: { z: ['Position du mur', -0.35, -2.5, 2.5, 0.01], largeur: ['Largeur', 2, 0.8, 4, 0.05], hauteur: ['Hauteur', 2.4, 1.2, 3, 0.05] } },
+  'rack-squat': { nom: 'Rack à squat', champs: { z: ['Position des montants', 0.25, -1.5, 1.5, 0.01], y: ['Hauteur des sécurités', 0.75, 0.3, 1.6, 0.01], hauteur: ['Hauteur de la cage', 2.15, 1.7, 2.5, 0.05] } },
+  'barres-paralleles': { nom: 'Barres parallèles', champs: { y: ['Hauteur des barres', 1.25, 0.8, 1.7, 0.01], ecart: ['Écartement des barres', 0.56, 0.38, 0.75, 0.01], z: ['Position', 0, -1.5, 1.5, 0.01] } },
+  'swiss-ball': { nom: 'Swiss ball', champs: { r: ['Rayon du ballon', 0.32, 0.2, 0.45, 0.01], y: ['Hauteur du centre', 0.32, 0.2, 1.2, 0.01], z: ['Position', 0.3, -1.5, 1.5, 0.01] } },
+  'medecine-ball': { nom: 'Médecine-ball', champs: { r: ['Rayon', 0.13, 0.08, 0.22, 0.01] } },
+  baton: { nom: 'Bâton de mobilité', champs: { l: ['Longueur', 1.4, 0.6, 2, 0.05] } },
+  poteau: { nom: 'Poteau d’appui', champs: { x: ['Position latérale', 0.45, -1.5, 1.5, 0.01], z: ['Position avant/arrière', 0.2, -1.5, 1.5, 0.01], hauteur: ['Hauteur', 2.2, 1.2, 2.8, 0.05] } },
+  serviette: { nom: 'Serviette', champs: { y: ['Hauteur d’ancrage', 1.2, 0, 2.4, 0.01], z: ['Position', 0.6, -1.5, 1.5, 0.01] } },
+  'disques-glissants': { nom: 'Disques glissants', champs: {} },
+  'rouleau-massage': { nom: 'Rouleau de massage', champs: { y: ['Hauteur', 0.075, 0.04, 0.6, 0.005], z: ['Position', -0.1, -1.5, 1.5, 0.01], r: ['Rayon', 0.075, 0.04, 0.12, 0.005] } },
+  'sac-a-dos': { nom: 'Sac à dos lesté', champs: {} },
+  traineau: { nom: 'Traîneau de poussée / tirage', champs: { z: ['Position', 0.9, -2, 2, 0.01] } },
+  'bobine-andrieu': { nom: 'Bobine Andrieu', champs: {} },
+  'cordes-ondulatoires': { nom: 'Cordes ondulatoires', champs: { z: ['Position de l’ancre', 2, 0.5, 3.5, 0.05] } },
+};
+
+/** Correspondance entre les libellés du catalogue (hors « Poids du corps ») et les clés du moteur (MATERIEL, MACHINES ou 'machine'). */
+export const CATALOGUE_MATERIEL = {
+  Banc: 'banc',
+  Barre: 'barre',
+  'Barre de traction': 'barre-traction',
+  'Barres parallèles': 'barres-paralleles',
+  'Bobine Andrieu': 'bobine-andrieu',
+  Bâton: 'baton',
+  Caisson: 'caisson',
+  Chaise: 'chaise',
+  'Cordes ondulatoires': 'cordes-ondulatoires',
+  'Disque de musculation': 'disque',
+  'Disques glissants': 'disques-glissants',
+  Haltères: 'halteres',
+  Kettlebell: 'kettlebell',
+  Machine: 'machine',
+  Mur: 'mur',
+  'Médecine-ball': 'medecine-ball',
+  Poteau: 'poteau',
+  Poulie: 'poulie',
+  'Rack à squat': 'rack-squat',
+  'Rouleau de massage': 'rouleau-massage',
+  'Sac à dos': 'sac-a-dos',
+  'Sangles de suspension': 'sangles',
+  Serviette: 'serviette',
+  'Support landmine': 'landmine',
+  'Swiss ball': 'swiss-ball',
+  Traîneau: 'traineau',
+  Vélo: 'velo',
+  Élastique: 'elastique',
 };
 
 /** Machines décrites par leurs pièces (dossier machines/), remplies au chargement : clé -> { cle, nom, pieces }. */
@@ -33,17 +88,21 @@ function lisse(g) { // normales lissées sauf aux arêtes vives
 const tourne = (profil, seg) => { const g = new THREE.LatheGeometry(profil.map(([a, b]) => new THREE.Vector2(a, b)), seg).toNonIndexed(); g.computeVertexNormals(); return lisse(g).rotateZ(Math.PI / 2); }; // axe du cylindre = x
 const cylindre = (r, l, b = 0.0015, seg = 40) => tourne([[0, -l / 2], [r - b, -l / 2], [r, -l / 2 + b], [r, l / 2 - b], [r - b, l / 2], [0, l / 2]], seg);
 const disque = (R, e) => { e /= 2; return tourne([[0.0255, -e], [0.04, -e], [0.044, -e + 0.003], [R * 0.4, -e * 0.62], [R * 0.8, -e * 0.62], [R * 0.86, -e], [R - 0.005, -e], [R, -e + 0.005], [R, e - 0.005], [R - 0.005, e], [R * 0.86, e], [R * 0.8, e * 0.62], [R * 0.4, e * 0.62], [0.044, e - 0.003], [0.04, e], [0.0255, e]], 80); };
+/** Tend un cylindre unitaire (non solide) entre a et b en évitant toute division par zéro. */
+const tend = (o, a, b) => { const d = a.distanceTo(b); if (d > 1e-4) { o.visible = true; o.position.copy(a).lerp(b, 0.5); o.scale.x = d; o.quaternion.setFromUnitVectors(X, b.clone().sub(a).divideScalar(d)); } else o.visible = false; };
 
 export const materiaux = () => {
   const m = (color, roughness, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
-  return { mousse: m('#3c4046', 0.78), cadre: m('#727880', 0.46, 0.35), caoutchouc: m('#26292d', 0.85), acier: m('#c8ccd0', 0.26, 0.88), fonte: m('#32363b', 0.68, 0.22), cable: m('#1f2328', 0.55, 0.15) };
+  return { mousse: m('#3c4046', 0.78), cadre: m('#727880', 0.46, 0.35), caoutchouc: m('#26292d', 0.85), acier: m('#c8ccd0', 0.26, 0.88), fonte: m('#32363b', 0.68, 0.22), cable: m('#1f2328', 0.55, 0.15), elastique: m('#2c6b9e', 0.78), sangle: m('#c9971e', 0.82), ballon: m('#3a6e7c', 0.65) };
 };
 
 const milieu = (k) => (e) => e.cotes['.L'][k].clone().lerp(e.cotes['.R'][k], 0.5);
+export const ciblePrise = (e, f) => (e.tient.length === 1 ? e.cotes[e.tient[0]].prise : f.charge?.sur === 'mains' && e.tient.length >= 2 ? milieu('prise')(e) : e.charge);
 /** Ce qu'une pièce de machine peut suivre. */
 export const CIBLES = { charge: (e) => e.charge.clone(), mains: milieu('prise'), coudes: milieu('coude'), pieds: milieu('avantPied'), chevilles: milieu('cheville'), genoux: milieu('genou') };
 export const FORMES = { boite: ['p', 'd'], coussin: ['p', 'd'], tube: ['a', 'b'], rouleau: ['p'], disque: ['p'], poulie: ['p'], pile: ['p'], cable: ['a'] };
-const MATIERES = ['mousse', 'cadre', 'caoutchouc', 'acier', 'fonte', 'cable'], CHAMPS = ['forme', 'nom', 'matiere', 'p', 'd', 'a', 'b', 'r', 'l', 'h', 'angle', 'miroir', 'appui', 'tenu', 'decor', 'suit', 'pivot', 'cible'];
+export const MATIERES = ['mousse', 'cadre', 'caoutchouc', 'acier', 'fonte', 'cable', 'elastique', 'sangle', 'ballon'];
+const CHAMPS = ['forme', 'nom', 'matiere', 'p', 'd', 'a', 'b', 'r', 'l', 'h', 'angle', 'miroir', 'appui', 'tenu', 'decor', 'suit', 'pivot', 'cible'];
 /** Première faute trouvée dans une liste de pièces, ou '' si tout est lisible. */
 export function fautePieces(pieces) {
   if (!Array.isArray(pieces) || !pieces.length) return 'aucune pièce'; if (pieces.length > 80) return '80 pièces au maximum';
@@ -70,6 +129,9 @@ export class Materiel {
   }
   rond(r, l, mat, pos, { parent, nom, appui, tol = mat === 'mousse' ? 0.035 : 0.015, b, tenu } = {}) {
     const o = this.piece(cylindre(r, l, b), mat, pos, parent); if (nom) this.solides.push({ o, forme: 'cylindre', r, l: l / 2, nom, appui, tol, tenu }); return o;
+  }
+  boule(r, mat, pos, { parent, nom, appui, tol = 0.025, tenu } = {}) {
+    const o = this.piece(new THREE.SphereGeometry(r, 24, 18), mat, pos, parent); if (nom) this.solides.push({ o, forme: 'sphere', r, nom, appui, tol, tenu }); return o;
   }
   tube(a, b, r, mat, opt) { const o = this.rond(r, a.distanceTo(b), mat, a.clone().lerp(b, 0.5), opt); o.quaternion.setFromUnitVectors(X, b.clone().sub(a).normalize()); return o; }
   pied(x, z) { this.boite([0.066, 0.022, 0.05], 'caoutchouc', V(x, 0.011, z), { r: 0.004 }); }
@@ -127,7 +189,6 @@ export class Materiel {
     const g = new THREE.Group(); this.groupe.add(g); this.tube(V(-0.3, 0, 0), V(0.3, 0, 0), 0.014, 'acier', { parent: g, nom: 'la barre', tenu: true }); for (const s of [-1, 1]) this.tube(V(s * 0.3, 0, 0), V(s * 0.6, -0.0, 0), 0.0145, 'caoutchouc', { parent: g, nom: 'la barre', tenu: true });
     this.tube(V(0, 0, 0), V(0, 0.07, 0), 0.008, 'acier', { parent: g });
     const cable = this.piece(cylindre(0.003, 1), 'cable', V(0, 0, 0)), p0 = V(0, poulieY, poulieZ - 0.1), cpile = this.piece(cylindre(0.003, 1), 'cable', V(0, 0, 0));
-    const tend = (o, a, b) => { o.position.copy(a).lerp(b, 0.5); o.scale.x = a.distanceTo(b); o.quaternion.setFromUnitVectors(X, b.clone().sub(a).normalize()); };
     this.cablePoint = p0; this.mobiles.unshift((e) => { const a = e.charge.clone(), dir = p0.clone().sub(a).normalize(); g.position.copy(a); g.quaternion.setFromUnitVectors(Y, V(0, dir.y, dir.z).normalize()); a.addScaledVector(dir, 0.07); this.depart.cable ??= a.distanceTo(p0); e.course = Math.max(0, a.distanceTo(p0) - this.depart.cable); tend(cable, a, p0); tend(cpile, V(0, 0.12 + 16 * 0.028 + e.course, zt), V(0, poulieY, zt)); });
   }
   'leg-extension'({ siegeY, dossierZ, bord, boudin }) {
@@ -142,6 +203,281 @@ export class Materiel {
     this.mobiles.push((e) => { const k = e.cotes['.L'], g = k.genou, t = k.cheville.clone().sub(g).setX(0), lg = t.length(); t.normalize(); const n = V(0, t.z, -t.y).multiplyScalar(-1); if (n.z < 0 && t.y < -0.2) n.negate(); if (t.y >= -0.2 && n.y < 0) n.negate();
       const d = lg - boudin, m = V(0, g.y, g.z), c = m.clone().addScaledVector(t, d).addScaledVector(n, R + 0.045); roul.position.copy(c); barreau.position.set(-0.06, c.y, c.z); axe.position.set(-0.35, m.y, m.z); moyeu.position.set(-0.32, m.y, m.z);
       const v = c.clone().sub(m); levier.position.set(-0.35, (c.y + m.y) / 2, (c.z + m.z) / 2); levier.scale.y = v.length() + 0.04; levier.rotation.x = Math.atan2(v.z, v.y); const an = Math.atan2(t.z, -t.y); this.depart.tibia ??= an; e.course = Math.max(0, an - this.depart.tibia) * 0.2; });
+  }
+  elastique({ x, y, z }) {
+    const p0 = V(x, y, z); this.cablePoint ??= p0;
+    this.rond(0.035, 0.025, 'acier', p0, { b: 0.005 });
+    const mains = ['.L', '.R'].filter((c) => cote(this.f, c).tient);
+    const attacheMains = this.f.mains.mode !== 'paume' && mains.length > 0;
+    const cibles = attacheMains ? mains : ['.L', '.R'];
+    const brins = cibles.map((c) => ({ c, brin: this.piece(cylindre(0.008, 1), 'elastique', V(0, 0, 0)), poignee: this.rond(0.014, 0.12, 'caoutchouc', V(0, 0, 0), { nom: attacheMains ? 'la poignée de l’élastique' : 'la sangle de cheville de l’élastique', tenu: attacheMains, tol: 0.025 }) }));
+    this.mobiles.push((e) => {
+      for (const { c, brin, poignee } of brins) {
+        const k = e.cotes[c], pt = attacheMains ? k.prise : k.cheville;
+        poignee.position.copy(pt);
+        if (attacheMains) poignee.quaternion.setFromUnitVectors(X, k.axePrise.clone().normalize());
+        tend(brin, p0, pt);
+      }
+    });
+  }
+  sangles({ y, z, longueur }) {
+    const p0 = V(0, y, z); this.cablePoint ??= p0;
+    this.rond(0.04, 0.03, 'acier', p0, { b: 0.005 });
+    const brinHaut = this.piece(cylindre(0.014, 1), 'sangle', V(0, 0, 0));
+    const boucle = this.rond(0.026, 0.02, 'acier', p0, { b: 0.004 });
+    const mains = ['.L', '.R'].filter((c) => cote(this.f, c).tient);
+    const attacheMains = this.f.mains.mode !== 'paume' && mains.length > 0;
+    const cibles = attacheMains ? mains : ['.L', '.R'];
+    const brins = cibles.map((c) => ({ c, brin: this.piece(cylindre(0.011, 1), 'sangle', V(0, 0, 0)), poignee: this.rond(0.015, 0.13, 'caoutchouc', V(0, 0, 0), { nom: attacheMains ? 'une poignée de sangle' : 'un étrier de pied', tenu: attacheMains, tol: 0.025 }) }));
+    this.mobiles.push((e) => {
+      const mid = V(0, 0, 0);
+      for (const { c } of brins) mid.add(attacheMains ? e.cotes[c].prise : e.cotes[c].cheville);
+      mid.divideScalar(brins.length);
+      const vers = mid.clone().sub(p0), dist = vers.length();
+      const l = dist > longueur + 0.05 ? longueur : Math.max(0.05, dist * 0.45);
+      const pSplit = dist > 1e-4 ? p0.clone().addScaledVector(vers.divideScalar(dist), l) : p0.clone().add(V(0, -l, 0));
+      boucle.position.copy(pSplit);
+      tend(brinHaut, p0, pSplit);
+      for (const { c, brin, poignee } of brins) {
+        const k = e.cotes[c], pt = attacheMains ? k.prise : k.cheville;
+        poignee.position.copy(pt);
+        if (attacheMains) poignee.quaternion.setFromUnitVectors(X, k.axePrise.clone().normalize());
+        tend(brin, pSplit, pt);
+      }
+    });
+  }
+  'barre-guidee'({ z, hauteur, angle }) {
+    const a = THREE.MathUtils.degToRad(angle), dy = Math.sin(a) * hauteur, dz = Math.cos(a) * hauteur;
+    const pRail = V(0, 0.08, z), dirRail = V(0, Math.cos(a), Math.sin(a)).normalize();
+    const kg = this.f.charge?.kg || BARRE.kg, { liste, reste } = disquesPour(kg);
+    if (kg >= BARRE.kg && reste) this.alertes.push(`${kg} kg : impossible à charger avec des disques standard (reste ${reste} kg par côté)`);
+    for (const s of [-1, 1]) {
+      const x = s * 0.72, xr = s * 0.64;
+      this.boite([0.07, 0.05, 1.15], 'cadre', V(x, 0.037, z));
+      this.pied(x, z - 0.5); this.pied(x, z + 0.5);
+      this.boite([0.06, hauteur, 0.06], 'cadre', V(x, hauteur / 2 + 0.03, z - 0.35));
+      this.boite([0.06, 0.06, 0.65], 'cadre', V(x, hauteur + 0.03, z - 0.05));
+      this.tube(V(xr, 0.08, z), V(xr, 0.08 + dz, z + dy), 0.015, 'acier');
+    }
+    this.boite([1.51, 0.06, 0.07], 'cadre', V(0, hauteur + 0.03, z - 0.35));
+    this.boite([1.51, 0.06, 0.07], 'cadre', V(0, hauteur + 0.03, z + 0.25));
+    const g = new THREE.Group(); this.groupe.add(g);
+    const dos = this.f.charge?.sur === 'dos';
+    this.rond(BARRE.tige, 1.48, 'acier', V(0, 0, 0), { parent: g, nom: 'la barre', tenu: true, tol: dos ? 0.03 : 0.015 });
+    for (const s of [-1, 1]) {
+      this.boite([0.07, 0.14, 0.07], 'cadre', V(s * 0.64, 0, 0), { parent: g, r: 0.008 });
+      this.rond(0.032, 0.02, 'acier', V(s * 0.74, 0, 0), { parent: g, b: 0.004 });
+      this.rond(BARRE.manchon, 0.38, 'acier', V(s * 0.94, 0, 0), { parent: g });
+      let x = 0.76; for (const [, R, e] of liste) { const d = this.piece(disque(R, e), 'fonte', V(s * (x + e / 2), 0, 0), g); this.solides.push({ o: d, forme: 'cylindre', r: R, l: e / 2, nom: 'un disque', tol: 0.005 }); x += e + 0.001; }
+      if (liste.length) this.rond(0.036, 0.026, 'cadre', V(s * (x + 0.014), 0, 0), { parent: g, b: 0.004 });
+    }
+    this.mobiles.push((e) => {
+      const s = THREE.MathUtils.clamp(e.charge.clone().sub(pRail).dot(dirRail), 0, hauteur);
+      g.position.copy(pRail).addScaledVector(dirRail, s);
+    });
+  }
+  landmine({ x, z }) {
+    const p0 = V(x, 0.06, z), kg = this.f.charge?.kg || BARRE.kg;
+    // Un seul côté est chargé sur un landmine : l'excédent au-dessus de la barre (20 kg) va entièrement côté poignée.
+    const { liste, reste } = disquesPour(BARRE.kg + 2 * Math.max(0, kg - BARRE.kg));
+    if (kg >= BARRE.kg && reste) this.alertes.push(`${kg} kg : impossible à charger sur un landmine avec des disques standard (reste ${reste} kg)`);
+    this.boite([0.36, 0.04, 0.36], 'cadre', V(x, 0.02, z));
+    this.rond(0.038, 0.09, 'acier', V(x, 0.06, z), { b: 0.005 });
+    const g = new THREE.Group(); this.groupe.add(g);
+    const L = BARRE.longueur;
+    const tige = this.piece(cylindre(BARRE.tige, 1), 'acier', V(0, 0, 0), g);
+    const manchon = this.rond(BARRE.manchon, 0.38, 'acier', V(L - 0.19, 0, 0), { parent: g });
+    const uneMain = ['.L', '.R'].filter((c) => cote(this.f, c).tient).length === 1;
+    const largPoignee = uneMain ? 0.16 : Math.max(0.56, Math.abs(val(this.f.mains.largeur, 0, 0.22)) * 2 + 0.16);
+    const poignee = this.rond(0.018, largPoignee, 'caoutchouc', V(0, 0, 0), { nom: 'la barre', tenu: true, tol: 0.02 });
+    const disques = [];
+    for (const [, R, e] of liste) {
+      const d = this.piece(disque(R, e), 'fonte', V(L - 0.25, 0, 0), g);
+      this.solides.push({ o: d, forme: 'cylindre', r: R, l: e / 2, nom: 'un disque', tol: 0.01 });
+      disques.push({ d, e });
+    }
+    this.mobiles.push((e) => {
+      const cible = ciblePrise(e, this.f);
+      const v = cible.clone().sub(p0), dist = v.length();
+      if (dist < 1e-4) return;
+      g.position.copy(p0);
+      g.quaternion.setFromUnitVectors(X, v.divideScalar(dist));
+      const long = Math.max(0.6, dist);
+      const lTige = Math.max(0.22, long - 0.38);
+      tend(tige, V(0, 0, 0), V(lTige, 0, 0));
+      manchon.position.set(long - 0.19, 0, 0);
+      poignee.position.copy(cible);
+      if (e.tient.length === 1) poignee.quaternion.setFromUnitVectors(X, e.cotes[e.tient[0]].axePrise.clone().normalize());
+      else poignee.quaternion.identity();
+      let xd = long - 0.14;
+      for (const { d, e: ep } of disques) { d.position.set(xd - ep / 2, 0, 0); xd -= ep + 0.001; }
+    });
+  }
+  poulie({ x, y, z }) {
+    const p0 = V(x, y, z), kg = this.f.charge?.kg || 30, haut = Math.max(y + 0.15, 2.15), zt = z + (z >= 0 ? 0.22 : -0.22);
+    this.cablePoint = p0; this.cableCommun = true;
+    this.boite([0.45, 0.05, 0.55], 'cadre', V(x, 0.037, (z + zt) / 2));
+    this.boite([0.06, haut, 0.06], 'cadre', V(x, haut / 2 + 0.03, zt));
+    this.boite([0.06, 0.06, Math.abs(zt - z) + 0.08], 'cadre', V(x, y, (z + zt) / 2));
+    this.rond(0.05, 0.022, 'caoutchouc', p0);
+    this.pile(x, zt, haut, 16, Math.max(1, Math.min(16, Math.round(kg / 5))));
+    const cable = this.piece(cylindre(0.003, 1), 'cable', V(0, 0, 0));
+    const uneMain = ['.L', '.R'].filter((c) => cote(this.f, c).tient).length === 1;
+    const largPoignee = uneMain ? 0.14 : Math.max(0.56, Math.abs(val(this.f.mains.largeur, 0, 0.22)) * 2 + 0.16);
+    const poignee = this.rond(0.014, largPoignee, 'caoutchouc', V(0, 0, 0), { nom: 'la poignée', tenu: true, tol: 0.02 });
+    this.mobiles.unshift((e) => {
+      const cible = ciblePrise(e, this.f);
+      poignee.position.copy(cible);
+      if (e.tient.length === 1) poignee.quaternion.setFromUnitVectors(X, e.cotes[e.tient[0]].axePrise.clone().normalize());
+      else poignee.quaternion.identity();
+      this.depart.cable ??= cible.distanceTo(p0);
+      e.course = Math.max(0, cible.distanceTo(p0) - this.depart.cable);
+      tend(cable, p0, cible);
+    });
+  }
+  kettlebell() {
+    const surMains = this.f.charge?.sur === 'mains';
+    const cibles = surMains ? ['.L', '.R'].filter((c) => cote(this.f, c).tient) : [null];
+    const kg = (this.f.charge?.kg || 16) / Math.max(1, cibles.length);
+    const r = THREE.MathUtils.clamp(Math.cbrt(Math.max(1, kg) / 7200 / (4 / 3 * Math.PI)), 0.065, 0.13);
+    for (const c of cibles) {
+      const g = new THREE.Group(); this.groupe.add(g);
+      this.rond(0.015, 0.14, 'acier', V(0, 0, 0), { parent: g, nom: 'une kettlebell', tenu: true, tol: 0.02 });
+      for (const s of [-1, 1]) this.tube(V(s * 0.065, 0, 0), V(s * 0.055, -r * 0.65, 0), 0.014, 'fonte', { parent: g });
+      this.boule(r, 'fonte', V(0, -r * 1.15, 0), { parent: g, nom: 'une kettlebell', tol: 0.025, tenu: true });
+      this.mobiles.push((e) => {
+        if (c) {
+          const k = e.cotes[c], ax = k.axePrise.clone().multiplyScalar(c === '.L' ? 1 : -1);
+          const horiz = V(ax.x, 0, ax.z);
+          g.position.copy(k.prise);
+          g.quaternion.setFromUnitVectors(X, horiz.lengthSq() > 1e-4 ? horiz.normalize() : X);
+        } else g.position.copy(e.charge);
+      });
+    }
+  }
+  caisson({ y, z, largeur, profondeur }) {
+    this.boite([largeur, Math.max(0.03, y - 0.02), profondeur], 'cadre', V(0, (y - 0.02) / 2, z), { nom: 'le caisson', tol: 0.025, appui: false });
+    this.boite([largeur + 0.01, 0.02, profondeur + 0.01], 'caoutchouc', V(0, y - 0.01, z), { r: 0.004 });
+  }
+  disque() {
+    const kg = this.f.charge?.kg || 10;
+    const [, R, e] = DISQUES.reduce((m, d) => (Math.abs(d[0] - kg) < Math.abs(m[0] - kg) ? d : m), DISQUES[0]);
+    const g = new THREE.Group(); this.groupe.add(g);
+    const o = this.piece(disque(R, e), 'fonte', V(0, 0, 0), g);
+    o.rotation.y = Math.PI / 2;
+    this.solides.push({ o, forme: 'cylindre', r: R, l: e / 2, nom: 'le disque', tol: 0.025, tenu: true });
+    this.mobiles.push((et) => g.position.copy(et.charge));
+  }
+  chaise({ y, z }) {
+    this.boite([0.42, 0.04, 0.42], 'cadre', V(0, y - 0.02, z), { nom: 'l’assise de la chaise' });
+    this.boite([0.42, 0.46, 0.035], 'cadre', V(0, y + 0.25, z - 0.19));
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) this.boite([0.035, y - 0.04, 0.035], 'cadre', V(sx * 0.18, (y - 0.04) / 2, z + sz * 0.18));
+  }
+  mur({ z, largeur, hauteur }) {
+    const e = 0.08, s = z <= 0 ? -1 : 1;
+    this.boite([largeur, hauteur, e], 'cadre', V(0, hauteur / 2, z + s * (e / 2)), { nom: 'le mur', tol: 0.025 });
+  }
+  'rack-squat'({ z, y, hauteur }) {
+    const x = 0.6, z0 = z - 0.45, z1 = z + 0.45;
+    for (const sx of [-1, 1]) {
+      this.boite([0.06, 0.05, 1.1], 'cadre', V(sx * x, 0.037, z));
+      for (const q of [z0, z1]) { this.boite([0.06, hauteur, 0.06], 'cadre', V(sx * x, hauteur / 2 + 0.03, q)); this.pied(sx * x, q); }
+      this.boite([0.06, 0.06, 0.96], 'cadre', V(sx * x, hauteur + 0.03, z));
+      this.boite([0.04, 0.04, 0.92], 'acier', V(sx * x, y, z));
+    }
+    this.boite([1.26, 0.06, 0.06], 'cadre', V(0, hauteur + 0.03, z0));
+    this.boite([1.26, 0.06, 0.06], 'cadre', V(0, hauteur + 0.03, z1));
+  }
+  'barres-paralleles'({ y, ecart, z }) {
+    for (const s of [-1, 1]) {
+      const x = s * (ecart / 2);
+      this.tube(V(x, y, z - 0.45), V(x, y, z + 0.45), 0.018, 'acier', { nom: 'les barres parallèles', tenu: true });
+      this.boite([0.06, 0.05, 1.05], 'cadre', V(x, 0.037, z));
+      for (const dz of [-0.38, 0.38]) { this.boite([0.05, y - 0.04, 0.05], 'cadre', V(x, y / 2 + 0.01, z + dz)); this.pied(x, z + dz); }
+    }
+    this.boite([ecart + 0.06, 0.05, 0.06], 'cadre', V(0, 0.037, z - 0.45));
+  }
+  'swiss-ball'({ r, y, z }) {
+    this.boule(r, 'ballon', V(0, y, z), { nom: 'le swiss ball', tol: 0.04 });
+  }
+  'medecine-ball'({ r }) {
+    const o = this.boule(r, 'caoutchouc', V(0, r, 0), { nom: 'le médecine-ball', tenu: true, tol: 0.03 });
+    this.mobiles.push((e) => o.position.copy(e.charge));
+  }
+  baton({ l }) {
+    const o = this.rond(0.014, l, 'cadre', V(0, 1, 0), { nom: 'le bâton', tenu: true });
+    this.mobiles.push((e) => {
+      const L = e.cotes['.L'].prise, R = e.cotes['.R'].prise, v = L.clone().sub(R), d = v.length();
+      if (d > 1e-4) { o.position.copy(L).lerp(R, 0.5); o.quaternion.setFromUnitVectors(X, v.divideScalar(d)); }
+      else { o.position.copy(e.charge); o.quaternion.identity(); }
+    });
+  }
+  poteau({ x, z, hauteur }) {
+    this.boite([0.28, 0.04, 0.28], 'cadre', V(x, 0.02, z));
+    this.boite([0.08, hauteur, 0.08], 'acier', V(x, hauteur / 2 + 0.02, z), { nom: 'le poteau' });
+  }
+  serviette({ y, z }) {
+    if (y <= 0.05) { this.boite([0.36, 0.02, 0.6], 'mousse', V(0, 0.01, z), { r: 0.008 }); return; }
+    const p0 = V(0, y, z); this.cablePoint ??= p0;
+    this.rond(0.025, 0.08, 'acier', p0, { b: 0.004 });
+    const bande = this.piece(cylindre(0.018, 1), 'mousse', V(0, 0, 0));
+    this.mobiles.push((e) => tend(bande, p0, e.charge));
+  }
+  'disques-glissants'() {
+    for (const c of ['.L', '.R']) {
+      const p = this.rond(0.09, 0.01, 'caoutchouc', V(0, 0.005, 0), { b: 0.002 });
+      p.rotation.z = Math.PI / 2;
+      this.mobiles.push((e) => { const a = e.cotes[c].avantPied; p.position.set(a.x, 0.005, a.z); });
+    }
+  }
+  'rouleau-massage'({ y, z, r }) {
+    this.rond(r, 0.45, 'mousse', V(0, y, z), { nom: 'le rouleau de massage', tol: 0.035, b: 0.01 });
+  }
+  'sac-a-dos'() {
+    const g = new THREE.Group(); this.groupe.add(g);
+    this.boite([0.3, 0.42, 0.16], 'caoutchouc', V(0, -0.18, 0), { parent: g, nom: 'le sac à dos', tenu: true, tol: 0.03, r: 0.04 });
+    this.tube(V(-0.08, 0, 0), V(0.08, 0, 0), 0.016, 'sangle', { parent: g, nom: 'le sac à dos', tenu: true });
+    this.mobiles.push((e) => g.position.copy(e.charge));
+  }
+  traineau({ z }) {
+    const g = new THREE.Group(); this.groupe.add(g); g.position.set(0, 0, z);
+    for (const s of [-1, 1]) {
+      this.boite([0.09, 0.03, 0.95], 'acier', V(s * 0.25, 0.015, 0), { parent: g });
+      this.tube(V(s * 0.2, 0.06, -0.25), V(s * 0.2, 0.98, -0.25), 0.022, 'cadre', { parent: g, nom: 'le traîneau', tenu: true });
+    }
+    this.boite([0.6, 0.04, 0.72], 'cadre', V(0, 0.05, 0), { parent: g });
+    this.tube(V(0, 0.07, 0.12), V(0, 0.55, 0.12), 0.024, 'acier', { parent: g });
+    const d = this.piece(disque(0.225, 0.042), 'fonte', V(0, 0.095, 0.12), g); d.rotation.z = Math.PI / 2;
+    this.mobiles.push((e) => {
+      this.depart.traineauZ ??= e.charge.z;
+      g.position.z = z + (e.charge.z - this.depart.traineauZ);
+    });
+  }
+  'bobine-andrieu'() {
+    const barre = this.rond(0.018, 0.34, 'cadre', V(0, 1.2, 0.3), { nom: 'la bobine Andrieu', tenu: true });
+    const corde = this.piece(cylindre(0.004, 1), 'cable', V(0, 0, 0));
+    const poids = this.piece(disque(0.114, 0.026), 'fonte', V(0, 0.4, 0.3));
+    poids.rotation.z = Math.PI / 2;
+    this.mobiles.push((e) => {
+      barre.position.copy(e.charge);
+      const bas = V(e.charge.x, Math.max(0.12, e.charge.y - 0.65), e.charge.z);
+      poids.position.copy(bas);
+      tend(corde, e.charge, bas);
+    });
+  }
+  'cordes-ondulatoires'({ z }) {
+    const p0 = V(0, 0.04, z);
+    this.boite([0.22, 0.04, 0.16], 'cadre', V(0, 0.02, z));
+    this.rond(0.03, 0.04, 'acier', p0, { b: 0.005 });
+    const brins = ['.L', '.R'].map((c) => ({ c, corde: this.piece(cylindre(0.02, 1), 'cable', V(0, 0, 0)), poignee: this.rond(0.022, 0.14, 'caoutchouc', V(0, 0, 0), { nom: 'la poignée de corde', tenu: true, tol: 0.025 }) }));
+    this.mobiles.push((e) => {
+      for (const { c, corde, poignee } of brins) {
+        const k = e.cotes[c];
+        poignee.position.copy(k.prise);
+        poignee.quaternion.setFromUnitVectors(X, k.axePrise.clone().normalize());
+        tend(corde, p0, k.prise);
+      }
+    });
   }
   /** Machine décrite par ses pièces, toutes données à leur place au départ du geste (mètres, x côté, y haut, z devant).
    *  `suit` déplace une pièce avec une partie du corps ou la charge ; avec `pivot`, elle tourne autour de ce point au lieu de glisser. */
@@ -162,7 +498,7 @@ export class Materiel {
         else if (q.forme === 'poulie') this.rond(q.r || 0.05, 0.022, 'caoutchouc', en(q.p), { parent: g });
       }
       if (q.forme === 'pile') { const c = CIBLES[q.cible || 'charge'], k = 'pile' + i, h = q.h || 1.5; this.mobiles.push((e) => { const x = c(e); e.course = Math.min(h - 0.65, x.distanceTo((this.depart[k] ??= x.clone()))); }); this.pile(pos.x, pos.z, h, 16, Math.max(1, Math.min(16, Math.round((this.f.charge?.kg || 40) / 5)))); }
-      if (q.forme === 'cable') { const o = this.piece(cylindre(0.003, 1), 'cable', V(0, 0, 0)), a = V(...q.a); this.cablePoint ??= a; this.mobiles.push((e) => { const b = CIBLES[q.cible || 'charge'](e); o.position.copy(a).lerp(b, 0.5); o.scale.x = a.distanceTo(b); o.quaternion.setFromUnitVectors(X, b.clone().sub(a).normalize()); }); }
+      if (q.forme === 'cable') { const o = this.piece(cylindre(0.003, 1), 'cable', V(0, 0, 0)), a = V(...q.a); this.cablePoint ??= a; this.mobiles.push((e) => tend(o, a, CIBLES[q.cible || 'charge'](e))); }
     });
   }
   /** À appeler quand la fiche change : retient la position de départ des pièces mobiles. */
@@ -173,6 +509,6 @@ export class Materiel {
 const inv = new THREE.Matrix4(), q = V(0, 0, 0);
 export function distances(solide, points) {
   inv.copy(solide.o.matrixWorld).invert(); let min = 9, ou = null;
-  for (const p of points) { q.copy(p).applyMatrix4(inv); let d; if (solide.forme === 'boite') { const a = Math.abs(q.x) - solide.d[0], b = Math.abs(q.y) - solide.d[1], c = Math.abs(q.z) - solide.d[2]; d = Math.hypot(Math.max(a, 0), Math.max(b, 0), Math.max(c, 0)) + Math.min(0, Math.max(a, b, c)); } else { const a = Math.abs(q.x) - solide.l, b = Math.hypot(q.y, q.z) - solide.r; d = Math.hypot(Math.max(a, 0), Math.max(b, 0)) + Math.min(0, Math.max(a, b)); } if (d < min) { min = d; ou = p; } }
+  for (const p of points) { q.copy(p).applyMatrix4(inv); let d; if (solide.forme === 'sphere') d = q.length() - solide.r; else if (solide.forme === 'boite') { const a = Math.abs(q.x) - solide.d[0], b = Math.abs(q.y) - solide.d[1], c = Math.abs(q.z) - solide.d[2]; d = Math.hypot(Math.max(a, 0), Math.max(b, 0), Math.max(c, 0)) + Math.min(0, Math.max(a, b, c)); } else { const a = Math.abs(q.x) - solide.l, b = Math.hypot(q.y, q.z) - solide.r; d = Math.hypot(Math.max(a, 0), Math.max(b, 0)) + Math.min(0, Math.max(a, b)); } if (d < min) { min = d; ou = p; } }
   return { min, ou };
 }

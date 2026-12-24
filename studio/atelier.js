@@ -86,7 +86,7 @@ export function fautes(f) {
 export const litMateriel = (m) => [].concat(m).map((x) => (typeof x !== 'string' ? x : Object.hasOwn(MACHINES, x) ? { type: 'machine', cle: x } : { type: x }));
 /** Chemins changés qui ne servent à rien dans cette fiche (par exemple le pli du coude quand les mains tiennent une barre). */
 export const sansEffet = (f, chemins) => chemins.filter((c) => { const r = regleDe(f, c); return r?.si && lit(f, c) !== undefined && !r.si(PROPRES.test(c) ? vueDroite(f) : f); });
-const TENUS = ['barre', 'halteres', 'machine', 'poulie-haute', 'barre-traction', 'leg-extension'], tenus = (f) => (f.materiel || []).map((m) => m.type).filter((t) => TENUS.includes(t));
+const TENUS = ['barre', 'halteres', 'machine', 'poulie-haute', 'barre-traction', 'leg-extension', 'elastique', 'sangles', 'barre-guidee', 'landmine', 'poulie', 'kettlebell', 'disque', 'barres-paralleles', 'medecine-ball', 'baton', 'sac-a-dos', 'traineau', 'bobine-andrieu', 'cordes-ondulatoires'], tenus = (f) => (f.materiel || []).map((m) => m.type).filter((t) => TENUS.includes(t));
 /** Fiches terminées les plus proches d'une demande, la meilleure d'abord : geste, puis matériel tenu, puis posture. */
 export const modeles = (fiches, { geste, position, materiel }) => { const v = materiel && tenus({ materiel }); return fiches.map((f) => ({ f, s: (geste && f.geste === geste ? 6 : 0) + (position && f.position === position ? 2 : 0) + (v?.length && v.some((t) => tenus(f).includes(t)) ? 3 : 0) })).filter((x) => x.s).sort((a, b) => b.s - a.s); };
 export const manque = (f) => fautes(f)[0] || '';

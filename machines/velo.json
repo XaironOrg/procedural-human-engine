@@ -1,0 +1,80 @@
+{
+  "cle": "velo",
+  "nom": "Vélo ergomètre",
+  "pieces": [
+    {
+      "forme": "boite",
+      "p": [0, 0.035, 0],
+      "d": [0.1, 0.05, 1.15],
+      "nom": "le châssis au sol"
+    },
+    {
+      "forme": "boite",
+      "p": [0, 0.035, -0.52],
+      "d": [0.52, 0.05, 0.07],
+      "decor": true
+    },
+    {
+      "forme": "boite",
+      "p": [0, 0.035, 0.52],
+      "d": [0.52, 0.05, 0.07],
+      "decor": true
+    },
+    {
+      "forme": "disque",
+      "nom": "la roue d’inertie",
+      "p": [0, 0.34, 0.3],
+      "r": 0.22,
+      "l": 0.05,
+      "decor": true
+    },
+    {
+      "forme": "tube",
+      "a": [0, 0.06, -0.18],
+      "b": [0, 0.68, -0.32],
+      "r": 0.025,
+      "matiere": "cadre",
+      "decor": true
+    },
+    {
+      "forme": "coussin",
+      "nom": "la selle",
+      "p": [0, 0.72, -0.32],
+      "d": [0.18, 0.06, 0.26],
+      "appui": true
+    },
+    {
+      "forme": "tube",
+      "a": [0, 0.06, 0.22],
+      "b": [0, 0.98, 0.38],
+      "r": 0.026,
+      "matiere": "cadre",
+      "decor": true
+    },
+    {
+      "forme": "tube",
+      "a": [-0.26, 1.0, 0.32],
+      "b": [0.26, 1.0, 0.32],
+      "r": 0.015,
+      "matiere": "caoutchouc",
+      "tenu": true,
+      "nom": "le guidon"
+    },
+    {
+      "forme": "boite",
+      "p": [0, 1.08, 0.42],
+      "d": [0.22, 0.14, 0.04],
+      "angle": -25,
+      "matiere": "caoutchouc",
+      "decor": true
+    },
+    {
+      "forme": "boite",
+      "p": [0.14, 0.24, 0.02],
+      "d": [0.1, 0.03, 0.14],
+      "matiere": "caoutchouc",
+      "miroir": true,
+      "decor": true
+    }
+  ]
+}
