@@ -66,7 +66,7 @@ export class Mouvement {
         for (;; a += 0.01) {
           const t = cumul + a, C = Math.cos(t), S = Math.sin(t); fin = [seg[i][0] * C - seg[i][1] * S, seg[i][0] * S + seg[i][1] * C];
           const k = borne(((bar[0] - o[0]) * fin[0] + (bar[1] - o[1]) * fin[1]) / (fin[0] ** 2 + fin[1] ** 2), 0, 1), e = Math.hypot(o[0] + fin[0] * k - bar[0], o[1] + fin[1] * k - bar[1]), proche = e < prec; prec = e;
-          if (a > (i ? 1.5 : 1.2) || (a > 0.05 && proche && e < 0.014 + rayon)) break;
+          if (a > (i ? 1.6 : 1.35) || (a > 0.05 && proche && e < 0.011 + rayon)) break;
         }
         out.push([`finger${d}-${i + 1}${c}`, a]); cumul += a; o = [o[0] + fin[0], o[1] + fin[1]];
       }

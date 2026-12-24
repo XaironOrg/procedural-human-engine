@@ -20,7 +20,7 @@ function peau(uni) {
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
       attribute vec4 aM; uniform float uEffort; varying vec4 vM;`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
-        vM = aM; transformed += objectNormal * aM.x * uEffort * smoothstep(0.0, .022, aM.y) * .0045;`); // le muscle gonfle à l'effort
+        vM = aM; transformed += objectNormal * aM.x * uEffort * smoothstep(0.0, .022, aM.y) * .0062;`); // le muscle gonfle à l'effort
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
       varying vec4 vM; uniform float uEffort;
       // vM : x activation, y distance au bord du muscle (m), z coordonnée en travers des fibres, w muscle ou non
@@ -31,11 +31,11 @@ function peau(uni) {
         // rouge vif : muscle principal ; rose clair : muscle secondaire
         vec3 rouge=mix(vec3(.62,.21,.175),mix(vec3(.60,.07,.055),vec3(.60,.008,.010),smoothstep(.55,1.0,.62+.38*uEffort)),fort);
         rouge*=1.0+.17*fib;
-        diffuseColor.rgb*=1.0-.30*creux;
-        diffuseColor.rgb*=1.0+.018*fib;
-        diffuseColor.rgb=mix(diffuseColor.rgb,rouge*(1.0-.35*creux),m0);`)
+        diffuseColor.rgb*=1.0-.13*creux;
+        diffuseColor.rgb*=1.0+.010*fib;
+        diffuseColor.rgb=mix(diffuseColor.rgb,rouge*(1.0-.28*creux),m0);`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-        { float h=fib*mix(.00010,.00022,m0*fort); vec3 sx=dFdx(-vViewPosition), sy=dFdy(-vViewPosition), r1=cross(sy,normal), r2=cross(normal,sx); float dt=dot(sx,r1);
+        { float h=fib*mix(.00005,.00028,m0*fort); vec3 sx=dFdx(-vViewPosition), sy=dFdy(-vViewPosition), r1=cross(sy,normal), r2=cross(normal,sx); float dt=dot(sx,r1);
           normal=normalize(abs(dt)*normal-sign(dt)*(dFdx(h)*r1+dFdy(h)*r2)); }`);
   };
   return m;

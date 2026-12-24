@@ -24,13 +24,13 @@
   },
   "mains": {
     "mode": "prise",
-    "largeur": 0.36,
+    "largeur": 0.42,
     "prise": 0,
-    "poignet": -20,
+    "poignet": -8,
     "coudes": {
-      "x": 0.35,
-      "y": -1,
-      "z": -0.25
+      "x": 0.65,
+      "y": -0.8,
+      "z": -0.35
     }
   },
   "jambes": {
