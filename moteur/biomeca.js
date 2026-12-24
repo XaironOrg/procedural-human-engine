@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { V } from './corps.js';
 import { COTES, MASSE, val, cote, appuiPied, poidsPied } from './mouvement.js';
-import { distances } from './materiel.js';
+import { distances, ciblePrise } from './materiel.js';
 import { GROUPES, DU_CATALOGUE, CARTE, ACTIONS, capables, groupeDe, simple } from './muscles.js';
 
 const G = 9.81, deg = THREE.MathUtils.radToDeg, croix = (a, b) => new THREE.Vector3().crossVectors(a, b), angle = (a, b) => deg(a.angleTo(b));
@@ -26,7 +26,7 @@ export function angles(e, f) {
 export function forceMain(e, f, mat) {
   const r = f.charge?.resistance || 'poids', L = e.cotes['.L'], n = e.tient.length, seule = (F) => (c) => (e.tient.includes(c) ? F(c) : V(0, 0, 0));
   if (r === 'corps') { if (f.jambes.ancre) { const zp = L.avantPied.z, zm = L.prise.z; return seule(() => V(0, MASSE * G * (e.com.z - zp) / (zm - zp) / n, 0)); } return seule(() => V(0, MASSE * G / n, 0)); }
-  if (r === 'cable' && mat?.cablePoint) return seule((c) => { const origine = f.charge?.sur === 'mains' ? e.cotes[c].prise : e.charge, v = mat.cablePoint.clone().sub(origine); return v.lengthSq() > 1e-8 ? v.normalize().multiplyScalar((e.kg * G) / n) : V(0, 0, 0); });
+  if (r === 'cable' && mat?.cablePoint) return seule((c) => { const origine = f.charge?.sur === 'mains' ? (mat.cableCommun ? ciblePrise(e, f) : e.cotes[c].prise) : e.charge, v = mat.cablePoint.clone().sub(origine); return v.lengthSq() > 1e-8 ? v.normalize().multiplyScalar((e.kg * G) / n) : V(0, 0, 0); });
   if (r === 'direction') { const [y, z] = f.charge.direction || [-1, 0], d = V(0, y, z).normalize().multiplyScalar((e.kg * G) / n); return seule(() => d); } // machine : sens dans lequel la poignée repousse les mains
   if (r.startsWith('tibia') || r === 'pieds' || r === 'bassin' || f.charge?.sur === 'dos') return () => V(0, 0, 0);
   return seule(() => V(0, (-e.kg * G) / n, 0));

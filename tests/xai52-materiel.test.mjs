@@ -284,6 +284,29 @@ test('XAI-52 : comportements dynamiques clés (elastique, sangles, barre-guidee,
     assert.ok(poignee, `${type} bilatéral : poignée tenue introuvable`);
     assert.ok(poignee.o.position.distanceTo(attendu) < 1e-6, `${type} bilatéral : poignée écartée du milieu des prises`);
   }
+
+  // Force résultante d'une poulie à câble central en bilatéral (30 kg => 294,3 N) vs élastique deux brins
+  const fPoBi = copie(fiches['curl-halteres']);
+  fPoBi.materiel = [{ type: 'poulie', x: 0, y: 1.51, z: 0.35 }];
+  fPoBi.charge = { ...fPoBi.charge, kg: 30, resistance: 'cable' };
+  mouvement.charge(fPoBi);
+  const mPoBi = new Materiel(fPoBi);
+  mPoBi.prepare(mouvement);
+  const ePoBi = mouvement.pose(1);
+  mPoBi.maj(ePoBi);
+  const FPo = forceMain(ePoBi, fPoBi, mPoBi);
+  assert.ok(Math.abs(FPo('.L').add(FPo('.R')).length() - 30 * 9.81) < 1e-4, 'poulie bilatérale : force résultante doit valoir 30 * 9.81 N');
+  assert.ok(FPo('.L').distanceTo(FPo('.R')) < 1e-6, 'poulie bilatérale : direction commune aux deux mains');
+
+  const fElBi = copie(fiches['curl-halteres']);
+  fElBi.materiel = [{ type: 'elastique', x: 0, y: 1.51, z: 0.35 }];
+  fElBi.charge = { ...fElBi.charge, kg: 30, resistance: 'cable' };
+  mouvement.charge(fElBi);
+  const mElBi = new Materiel(fElBi);
+  mElBi.prepare(mouvement);
+  const eElBi = mouvement.pose(1);
+  const FEl = forceMain(eElBi, fElBi, mElBi);
+  assert.ok(FEl('.L').x < 0 && FEl('.R').x > 0, 'élastique deux brins : composantes latérales opposées vers l’ancre centrale');
 });
 
 test('XAI-52 : exercices contrôlés par biomeca sans erreur (ok === true)', () => {

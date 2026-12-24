@@ -97,7 +97,7 @@ export const materiaux = () => {
 };
 
 const milieu = (k) => (e) => e.cotes['.L'][k].clone().lerp(e.cotes['.R'][k], 0.5);
-const ciblePrise = (e, f) => (e.tient.length === 1 ? e.cotes[e.tient[0]].prise : f.charge?.sur === 'mains' && e.tient.length >= 2 ? milieu('prise')(e) : e.charge);
+export const ciblePrise = (e, f) => (e.tient.length === 1 ? e.cotes[e.tient[0]].prise : f.charge?.sur === 'mains' && e.tient.length >= 2 ? milieu('prise')(e) : e.charge);
 /** Ce qu'une pièce de machine peut suivre. */
 export const CIBLES = { charge: (e) => e.charge.clone(), mains: milieu('prise'), coudes: milieu('coude'), pieds: milieu('avantPied'), chevilles: milieu('cheville'), genoux: milieu('genou') };
 export const FORMES = { boite: ['p', 'd'], coussin: ['p', 'd'], tube: ['a', 'b'], rouleau: ['p'], disque: ['p'], poulie: ['p'], pile: ['p'], cable: ['a'] };
@@ -315,7 +315,7 @@ export class Materiel {
   }
   poulie({ x, y, z }) {
     const p0 = V(x, y, z), kg = this.f.charge?.kg || 30, haut = Math.max(y + 0.15, 2.15), zt = z + (z >= 0 ? 0.22 : -0.22);
-    this.cablePoint = p0;
+    this.cablePoint = p0; this.cableCommun = true;
     this.boite([0.45, 0.05, 0.55], 'cadre', V(x, 0.037, (z + zt) / 2));
     this.boite([0.06, haut, 0.06], 'cadre', V(x, haut / 2 + 0.03, zt));
     this.boite([0.06, 0.06, Math.abs(zt - z) + 0.08], 'cadre', V(x, y, (z + zt) / 2));
