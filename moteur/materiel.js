@@ -262,7 +262,7 @@ export class Materiel {
     this.boite([1.51, 0.06, 0.07], 'cadre', V(0, hauteur + 0.03, z + 0.25));
     const g = new THREE.Group(); this.groupe.add(g);
     const dos = this.f.charge?.sur === 'dos';
-    this.rond(BARRE.tige, 1.36, 'acier', V(0, 0, 0), { parent: g, nom: 'la barre', tenu: true, tol: dos ? 0.03 : 0.015 });
+    this.rond(BARRE.tige, 1.48, 'acier', V(0, 0, 0), { parent: g, nom: 'la barre', tenu: true, tol: dos ? 0.03 : 0.015 });
     for (const s of [-1, 1]) {
       this.boite([0.07, 0.14, 0.07], 'cadre', V(s * 0.64, 0, 0), { parent: g, r: 0.008 });
       this.rond(0.032, 0.02, 'acier', V(s * 0.74, 0, 0), { parent: g, b: 0.004 });

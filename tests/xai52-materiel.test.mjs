@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { fiches, dossier, mouvement, verifie } from '../outils/node.mjs';
 import { MATERIEL, MACHINES, CATALOGUE_MATERIEL, MATIERES, Materiel, materiaux, distances, fautePieces } from '../moteur/materiel.js';
+import { forceMain } from '../moteur/biomeca.js';
 import { fautes, copie, litCatalogue } from '../studio/atelier.js';
 
 const machines = dossier('machines');
@@ -176,6 +177,9 @@ test('XAI-52 : comportements dynamiques clés (elastique, sangles, barre-guidee,
   const mBg = new Materiel(fBg);
   assert.deepEqual(mBg.alertes, []);
   assert.ok(mBg.solides.some((s) => s.nom === 'un disque'));
+  // Continuité géométrique : la tige atteint les bagues intérieures des manchons (±0.73 m)
+  const solBarre = mBg.solides.find((s) => s.nom === 'la barre');
+  assert.ok(solBarre.l >= 0.73, `tige trop courte pour joindre la bague : ${solBarre.l}`);
   mBg.prepare(mouvement);
   const aRad = THREE.MathUtils.degToRad(7), pRail = new THREE.Vector3(0, 0.08, 0.1), dirRail = new THREE.Vector3(0, Math.cos(aRad), Math.sin(aRad)).normalize();
   const grpBarre = mBg.solides.find((s) => s.nom === 'la barre').o.parent;
@@ -248,6 +252,22 @@ test('XAI-52 : comportements dynamiques clés (elastique, sangles, barre-guidee,
   mTr.prepare(mouvement);
   const gTr = mTr.groupe.children.find((o) => o.isGroup);
   assert.ok(Math.abs(gTr.position.z - 1.35) < 1e-6, `traineau z initial attendu 1.35, vu ${gTr.position.z}`);
+
+  // Force câble unilatérale (sur: 'mains') : tire vers l'ancre basse depuis la prise réelle (pas l'origine)
+  for (const type of ['elastique', 'poulie']) {
+    const fUni = copie(fiches['curl-halteres']);
+    fUni.materiel = [{ type, x: 0.3, y: 0.15, z: 0.25 }];
+    fUni.charge = { ...fUni.charge, resistance: 'cable' };
+    fUni.droite = { mainLibre: true };
+    mouvement.charge(fUni);
+    const mUni = new Materiel(fUni);
+    mUni.prepare(mouvement);
+    const e1 = mouvement.pose(1);
+    const fm = forceMain(e1, fUni, mUni);
+    const fL = fm('.L'), fR = fm('.R');
+    assert.ok(fL.y < 0, `${type} unilatéral : la force doit tirer vers le bas depuis prise.y=${e1.cotes['.L'].prise.y}, vu F.y=${fL.y}`);
+    assert.equal(fR.lengthSq(), 0, `${type} unilatéral : la main droite libre ne reçoit aucune force`);
+  }
 });
 
 test('XAI-52 : exercices contrôlés par biomeca sans erreur (ok === true)', () => {
