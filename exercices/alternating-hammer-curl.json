@@ -26,7 +26,7 @@
     "mode": "angles",
     "elevation": [8, 14],
     "plan": [60, 15],
-    "coude": [12, 128],
+    "coude": [12, 120],
     "prise": 90,
     "bascule": [0, 90]
   },
