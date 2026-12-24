@@ -88,7 +88,9 @@ test('demande : valide options, sélection de fiches et refuse les entrées dang
   const cible = neuf(), lien = join(racine, 'lien');
   symlinkSync(cible, lien);
   assert.throws(() => demande(['--sortie', 'lien'], { racine, fichesDisponibles: FICHES_TEST }), /lien symbolique/i);
-  assert.throws(() => demande(['--sortie', 'clips'], { racine: lien, fichesDisponibles: FICHES_TEST }), /racine invalide|lien symbolique/i);
+  for (const badRacine of [lien, `${lien}/`, `${lien}/.`]) {
+    assert.throws(() => demande(['--sortie', 'clips'], { racine: badRacine, fichesDisponibles: FICHES_TEST }), /racine invalide|lien symbolique/i);
+  }
 });
 
 test('demande : refuse --icd et --dist hors racine ou traversant un lien symbolique', () => {
@@ -385,6 +387,16 @@ test('exporteLot : sans ignorerExistants préserve le MP4 existant et continue l
   assert.equal(readFileSync(join(sortie, 'exo-a.mp4'), 'utf8'), 'intact');
   assert.ok(existsSync(join(sortie, 'exo-b.mp4')));
   assert.deepEqual(readdirSync(tmpBase), []);
+
+  // Racine symbolique (même avec `/` ou `/.` final) refusée aussi dans exporteLot()
+  const lienRacine = join(T, `racine-lien-${numero++}`);
+  symlinkSync(racine, lienRacine);
+  for (const badRacine of [lienRacine, `${lienRacine}/`, `${lienRacine}/.`]) {
+    await assert.rejects(
+      () => exporteLot({ cles: [], fiches: FICHES_TEST, sortie: '.', racine: badRacine }),
+      /racine invalide|lien symbolique/i
+    );
+  }
 });
 
 test('CLI : codes retour 0 (lot déjà présent ignoré), 1 (dist absent) et 2 (arguments invalides)', () => {

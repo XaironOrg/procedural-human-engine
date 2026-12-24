@@ -94,13 +94,14 @@ const estDansRacine = (base, cible) => {
   return !(rel === '..' || rel.startsWith('..' + sep) || isAbsolute(rel));
 };
 
-/** Vérifie qu'une racine autorisée existe, est un dossier ordinaire et n'est pas un lien symbolique. */
+/** Vérifie qu'une racine autorisée existe, est un dossier ordinaire et n'est pas un lien symbolique (même avec `/` ou `/.` final). */
 function verifieRacine(racine, etiquette) {
-  const st = lstatSync(racine, { throwIfNoEntry: false });
+  const norm = resolve(racine);
+  const st = lstatSync(norm, { throwIfNoEntry: false });
   if (!st || st.isSymbolicLink() || !st.isDirectory()) {
     throw new Error(`${etiquette} refusé : racine invalide ou lien symbolique (${racine})`);
   }
-  return realpathSync(racine);
+  return realpathSync(norm);
 }
 
 /** Vérifie qu'un chemin de dossier reste dans `racine` et ne traverse aucun lien symbolique existant. */
@@ -126,12 +127,13 @@ function verifieDossierSortie(sortie, racine) {
 function verifieFichierConfine(chemin, racines, etiquette) {
   const brut = resolve(chemin);
   for (const r of racines) {
-    const stRacine = lstatSync(r, { throwIfNoEntry: false });
+    const norm = resolve(r);
+    const stRacine = lstatSync(norm, { throwIfNoEntry: false });
     if (!stRacine) continue;
     if (stRacine.isSymbolicLink() || !stRacine.isDirectory()) {
       throw new Error(`${etiquette} refusé : racine invalide ou lien symbolique (${r})`);
     }
-    const base = realpathSync(r);
+    const base = realpathSync(norm);
     if (!estDansRacine(base, brut)) continue;
     const rel = relative(base, brut);
     if (!rel) continue;
