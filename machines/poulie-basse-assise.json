@@ -36,15 +36,16 @@
     {
       "forme": "boite",
       "nom": "le repose-pied",
-      "p": [0.16, 0.36, 0.87],
-      "d": [0.14, 0.3, 0.03],
-      "angle": -20,
-      "miroir": true
+      "p": [0.17, 0.275, 0.772],
+      "d": [0.14, 0.32, 0.03],
+      "angle": 30,
+      "miroir": true,
+      "appui": true
     },
     {
       "forme": "tube",
-      "a": [0.23, 0.3, 0.93],
-      "b": [0.05, 0.1, 1.1],
+      "a": [0.17, 0.268, 0.785],
+      "b": [0.04, 0.05, 0.96],
       "miroir": true,
       "decor": true,
       "matiere": "cadre"
@@ -76,6 +77,14 @@
     {
       "forme": "poulie",
       "p": [0, 0.72, 1.12]
+    },
+    {
+      "forme": "tube",
+      "a": [0, 0.72, 1.12],
+      "b": [0, 0.72, 1.25],
+      "r": 0.015,
+      "matiere": "cadre",
+      "decor": true
     },
     {
       "forme": "cable",
