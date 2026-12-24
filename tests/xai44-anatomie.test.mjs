@@ -30,7 +30,8 @@ test('squat-barre : prise élargie, torsion d’épaule et poignet réduits', ()
   }
 });
 
-test('prise de barre : les doigts 2 à 5 s’enroulent fermement autour de la prise', () => {
+test('prise de barre : les doigts 2 à 5 entourent la barre de 14 mm sans pénétration aggravée', () => {
+  const attrs = corps.mesh.geometry.attributes;
   for (const cle of ['developpe-couche-barre', 'squat-barre', 'traction']) {
     const f = fiches[cle];
     mouvement.charge(f);
@@ -45,10 +46,20 @@ test('prise de barre : les doigts 2 à 5 s’enroulent fermement autour de la pr
         const d3 = Math.hypot(j3.clone().sub(k.prise).dot(k.main), j3.clone().sub(k.prise).dot(k.paume));
         const minD = Math.min(d2, d3);
         assert.ok(
-          minD <= 0.032,
-          `${cle} ${c} finger${d} trop éloigné de la prise : ${minD.toFixed(4)} m (attendu <= 0.032 m)`
+          minD <= 0.028,
+          `${cle} ${c} finger${d} trop éloigné de la prise : ${minD.toFixed(4)} m (attendu <= 0.028 m)`
         );
       }
+    }
+    if (cle !== 'traction') {
+      let dedans = 0;
+      const p = e.charge.clone();
+      for (let i = 0; i < attrs.position.count; i++) {
+        if (!/^finger[2-5]/.test(corps.B[attrs.skinIndex.getX(i)].name)) continue;
+        corps.mesh.getVertexPosition(i, p).applyMatrix4(corps.mesh.matrixWorld);
+        if (Math.hypot(p.y - e.charge.y, p.z - e.charge.z) < 0.014) dedans++;
+      }
+      assert.ok(dedans <= 900, `${cle} : trop de sommets de doigts dans la barre (${dedans} > 900)`);
     }
   }
 });
