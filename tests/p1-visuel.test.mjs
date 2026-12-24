@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { fiches, mouvement, corps } from '../outils/node.mjs';
-import { Materiel, distances } from '../moteur/materiel.js';
+import { Materiel, MACHINES, distances } from '../moteur/materiel.js';
 
 function directionCamera({ azimut = 40, hauteur = 10 } = {}) {
   const a = THREE.MathUtils.degToRad(azimut);
@@ -103,24 +103,58 @@ test('machine-seated-cable-row : les pieds reposent à plat sur les repose-pieds
 
 test('machine-seated-cable-row : le support de poulie contourne la pile de poids mobile', () => {
   const f = fiches['machine-seated-cable-row'];
-  const machine = f.materiel.find((m) => m.type === 'machine');
-  assert.ok(machine, 'Machine attendue');
+  const machineDef = MACHINES[f.materiel.find((m) => m.type === 'machine')?.cle];
+  assert.ok(machineDef, 'Machine poulie-basse-assise introuvable');
+  const poulieDef = machineDef.pieces.find((q) => q.forme === 'poulie');
+  assert.ok(poulieDef, 'Poulie introuvable');
+  const poulie = new THREE.Vector3(...poulieDef.p);
+
+  const tubesFixes = [];
+  for (const q of machineDef.pieces) {
+    if (q.forme !== 'tube' || q.suit) continue;
+    for (const s of q.miroir ? [1, -1] : [1]) {
+      tubesFixes.push({
+        a: new THREE.Vector3(q.a[0] * s, q.a[1], q.a[2]),
+        b: new THREE.Vector3(q.b[0] * s, q.b[1], q.b[2]),
+        r: q.r || 0.016,
+      });
+    }
+  }
+  const seg = new THREE.Line3();
+  const proj = new THREE.Vector3();
+  const reliePoulie = tubesFixes.some((t) => {
+    seg.set(t.a, t.b);
+    seg.closestPointToPoint(poulie, true, proj);
+    return proj.distanceTo(poulie) <= t.r + 0.005;
+  });
+  assert.ok(reliePoulie, 'Aucun tube fixe ne relie la poulie au cadre');
+
   mouvement.charge(f);
   const mat = new Materiel(f);
   mat.prepare(mouvement);
-  // La pile (largeur 0,19 m, profondeur 0,10 m centrée à z=1,25) occupe x ∈ [-0.095, 0.095], z ∈ [1.20, 1.30]
-  const demiX = 0.095, zMin = 1.20, zMax = 1.30, marge = 0.014;
-  for (const child of mat.groupe.children) {
-    if (!child.isMesh || !child.position) continue;
-    // Seuls les tubes de fixation de la poulie autour de y = 0,72 sont vérifiés
-    if (Math.abs(child.position.y - 0.72) > 0.02) continue;
-    const g = child.geometry;
-    g.computeBoundingBox();
-    const box = g.boundingBox.clone().applyMatrix4(child.matrixWorld);
-    if (box.max.z < zMin) continue; // barre transversale entièrement devant la pile
-    if (box.min.x > demiX + marge || box.max.x < -demiX - marge) continue; // bras latéral hors de la pile
-    if (box.min.z > zMax) continue;
-    assert.fail(`Support de poulie interfère avec la pile : x=[${box.min.x.toFixed(3)},${box.max.x.toFixed(3)}] z=[${box.min.z.toFixed(3)},${box.max.z.toFixed(3)}]`);
+  const pile = mat.groupe.children.find((o) => o.isGroup && o.children.length === 16);
+  assert.ok(pile, 'Pile de 16 poids introuvable');
+
+  const pt = new THREE.Vector3();
+  const box = new THREE.Box3();
+  for (let i = 0; i <= 20; i++) {
+    const p = i / 20;
+    const e = mouvement.pose(p);
+    corps.mesh.updateMatrixWorld(true);
+    mat.maj(e);
+    const plaques = pile.children.map((plaque) => new THREE.Box3().setFromObject(plaque, true));
+    for (const t of tubesFixes) {
+      for (let k = 0; k <= 20; k++) {
+        pt.lerpVectors(t.a, t.b, k / 20);
+        for (const plaqueBox of plaques) {
+          box.copy(plaqueBox).expandByScalar(t.r);
+          assert.ok(
+            !box.containsPoint(pt),
+            `p=${p.toFixed(2)} : tube fixe (${t.a.toArray().map((v) => v.toFixed(3))})->(${t.b.toArray().map((v) => v.toFixed(3))}) traverse une plaque mobile au point ${pt.toArray().map((v) => v.toFixed(3))}`
+          );
+        }
+      }
+    }
   }
 });
 
