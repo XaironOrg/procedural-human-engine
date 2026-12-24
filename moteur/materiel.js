@@ -36,7 +36,7 @@ const disque = (R, e) => { e /= 2; return tourne([[0.0255, -e], [0.04, -e], [0.0
 
 export const materiaux = () => {
   const m = (color, roughness, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
-  return { mousse: m('#54595f', 0.62), cadre: m('#878c92', 0.42, 0.25), caoutchouc: m('#2c2f33', 0.8), acier: m('#c3c7cb', 0.3, 0.85), fonte: m('#4b5056', 0.5, 0.05), cable: m('#22262b', 0.5) };
+  return { mousse: m('#3c4046', 0.78), cadre: m('#727880', 0.46, 0.35), caoutchouc: m('#26292d', 0.85), acier: m('#c8ccd0', 0.26, 0.88), fonte: m('#32363b', 0.68, 0.22), cable: m('#1f2328', 0.55, 0.15) };
 };
 
 const milieu = (k) => (e) => e.cotes['.L'][k].clone().lerp(e.cotes['.R'][k], 0.5);
