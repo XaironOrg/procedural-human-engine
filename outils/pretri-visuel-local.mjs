@@ -2,9 +2,9 @@
 // Extrait 3 images clés (début, milieu, fin) par vidéo et produit un rapport JSON (ok / a_verifier / erreur).
 // Aucune URL Internet publique n'est acceptée (zéro dépense API, zéro fuite hors réseau privé).
 import { spawn } from 'node:child_process';
-import { constants, existsSync, fstatSync, lstatSync, mkdirSync, mkdtempSync, openSync, closeSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { constants, existsSync, fstatSync, lstatSync, mkdirSync, mkdtempSync, openSync, closeSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path';
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
@@ -51,19 +51,31 @@ function verifieParentsSansLien(cheminBrut) {
   return cible;
 }
 
-/** Écrit le rapport JSON sans suivre de lien symbolique (O_NOFOLLOW + fstat) sur le chemin normalisé vérifié. */
+/** Écrit le rapport JSON de façon atomique (O_EXCL + O_NOFOLLOW + rename), refusant symlink, dossier et lien physique. */
 function ecrireRapportSur(rapport, contenu) {
   const cible = verifieParentsSansLien(rapport);
-  const flags = constants.O_WRONLY | constants.O_CREAT | constants.O_TRUNC | (constants.O_NOFOLLOW || 0);
-  const fd = openSync(cible, flags, 0o644);
+  const stEx = lstatSync(cible, { throwIfNoEntry: false });
+  if (stEx?.isSymbolicLink() || stEx?.isDirectory()) {
+    throw new Error(`Fichier --rapport interdit (symlink ou dossier) : ${cible}`);
+  }
+  if (stEx && stEx.nlink > 1) {
+    throw new Error(`Fichier --rapport refusé : lien physique détecté (${cible})`);
+  }
+  const tmp = join(dirname(cible), `.phe-pretri-${process.pid}-${Date.now()}-${Math.random().toString(16).slice(2)}.tmp`);
+  const flags = constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | (constants.O_NOFOLLOW || 0);
+  const fd = openSync(tmp, flags, 0o644);
   try {
     const st = fstatSync(fd);
     if (!st.isFile()) {
-      throw new Error(`Fichier --rapport non ordinaire refusé : ${cible}`);
+      throw new Error(`Fichier temporaire non ordinaire refusé : ${tmp}`);
     }
     writeFileSync(fd, contenu, 'utf8');
-  } finally {
     closeSync(fd);
+    renameSync(tmp, cible);
+  } catch (err) {
+    try { closeSync(fd); } catch { /* déjà fermé */ }
+    try { unlinkSync(tmp); } catch { /* absent */ }
+    throw err;
   }
 }
 
@@ -165,15 +177,18 @@ export async function pretriVisuelLot({
   if (!stVideos || stVideos.isSymbolicLink() || !stVideos.isDirectory()) {
     throw new Error(`Dossier vidéos invalide ou lien symbolique refusé : ${dossierVideos}`);
   }
-  const videosAbs = resolve(dossierVideos);
+  const videosReel = realpathSync(dossierVideos);
   const rapportNormalise = verifieParentsSansLien(rapport);
-  const relRapport = relative(videosAbs, rapportNormalise);
-  if (relRapport === '' || (!relRapport.startsWith('..') && !isAbsolute(relRapport))) {
+  const relRapport = relative(videosReel, rapportNormalise);
+  if (relRapport === '' || (!(relRapport === '..' || relRapport.startsWith(`..${sep}`)) && !isAbsolute(relRapport))) {
     throw new Error(`Fichier --rapport interdit dans le dossier des vidéos sources : ${rapportNormalise}`);
   }
   const stRapport = lstatSync(rapportNormalise, { throwIfNoEntry: false });
   if (stRapport?.isSymbolicLink()) {
     throw new Error(`Fichier --rapport refusé : lien symbolique (${rapportNormalise})`);
+  }
+  if (stRapport && stRapport.nlink > 1) {
+    throw new Error(`Fichier --rapport refusé : lien physique détecté (${rapportNormalise})`);
   }
   const fichiers = readdirSync(dossierVideos).filter((n) => n.endsWith('.mp4')).sort();
   const items = [];

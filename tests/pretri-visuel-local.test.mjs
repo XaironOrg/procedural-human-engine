@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { linkSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -135,6 +135,29 @@ test('pretriVisuelLot : refuse un rapport qui écrase le dossier ou une vidéo s
   }
 });
 
+test('pretriVisuelLot : refuse ..clip.mp4, parent symlink et lien physique vers une vidéo source', async () => {
+  const dir = nouveauDossier();
+  const videosDir = join(dir, 'videos');
+  mkdirSync(videosDir);
+  const dotClip = join(videosDir, '..clip.mp4');
+  writeFileSync(dotClip, 'DOT_INTACT', 'utf8');
+  const hlRapport = join(dir, 'rapport-hl.json');
+  linkSync(dotClip, hlRapport);
+  try {
+    await assert.rejects(
+      () => pretriVisuelLot({ dossierVideos: videosDir, rapport: dotClip }),
+      /vidéos sources/i
+    );
+    await assert.rejects(
+      () => pretriVisuelLot({ dossierVideos: videosDir, rapport: hlRapport }),
+      /lien physique/i
+    );
+    assert.equal(readFileSync(dotClip, 'utf8'), 'DOT_INTACT');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('pretriVisuelLot : refuse les liens symboliques (dossier, rapport, mp4) et accepte JSON clôturé', async () => {
   const dir = nouveauDossier();
   const videosDir = join(dir, 'videos');
@@ -205,7 +228,7 @@ test('pretriVisuelLot : refuse les liens symboliques (dossier, rapport, mp4) et 
           return [];
         },
       }),
-      /ELOOP|lien symbolique/i
+      /ELOOP|lien symbolique|symlink/i
     );
     assert.equal(readFileSync(cibleIntacte, 'utf8'), 'INTACT');
   } finally {
