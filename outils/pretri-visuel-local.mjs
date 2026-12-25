@@ -4,7 +4,7 @@
 import { spawn } from 'node:child_process';
 import { constants, existsSync, fstatSync, lstatSync, mkdirSync, mkdtempSync, openSync, closeSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { basename, dirname, join, resolve } from 'node:path';
+import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
@@ -165,7 +165,12 @@ export async function pretriVisuelLot({
   if (!stVideos || stVideos.isSymbolicLink() || !stVideos.isDirectory()) {
     throw new Error(`Dossier vidéos invalide ou lien symbolique refusé : ${dossierVideos}`);
   }
+  const videosAbs = resolve(dossierVideos);
   const rapportNormalise = verifieParentsSansLien(rapport);
+  const relRapport = relative(videosAbs, rapportNormalise);
+  if (relRapport === '' || (!relRapport.startsWith('..') && !isAbsolute(relRapport))) {
+    throw new Error(`Fichier --rapport interdit dans le dossier des vidéos sources : ${rapportNormalise}`);
+  }
   const stRapport = lstatSync(rapportNormalise, { throwIfNoEntry: false });
   if (stRapport?.isSymbolicLink()) {
     throw new Error(`Fichier --rapport refusé : lien symbolique (${rapportNormalise})`);

@@ -114,6 +114,27 @@ test('pretriVisuelLot : refuse un chemin rapport contenant ".." après un lien s
   }
 });
 
+test('pretriVisuelLot : refuse un rapport qui écrase le dossier ou une vidéo source', async () => {
+  const dir = nouveauDossier();
+  const videosDir = join(dir, 'videos');
+  mkdirSync(videosDir);
+  const video = join(videosDir, 'source.mp4');
+  writeFileSync(video, 'VIDEO_INTACTE', 'utf8');
+  try {
+    await assert.rejects(
+      () => pretriVisuelLot({ dossierVideos: videosDir, rapport: video }),
+      /vidéos sources/i
+    );
+    await assert.rejects(
+      () => pretriVisuelLot({ dossierVideos: videosDir, rapport: join(videosDir, 'rapport.json') }),
+      /vidéos sources/i
+    );
+    assert.equal(readFileSync(video, 'utf8'), 'VIDEO_INTACTE');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('pretriVisuelLot : refuse les liens symboliques (dossier, rapport, mp4) et accepte JSON clôturé', async () => {
   const dir = nouveauDossier();
   const videosDir = join(dir, 'videos');
