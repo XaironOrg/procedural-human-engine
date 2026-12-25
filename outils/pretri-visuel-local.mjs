@@ -173,11 +173,14 @@ export async function pretriVisuelLot({
   tmpBase = tmpdir(),
 }) {
   validerUrlLocale(urlVlm);
+  if (/(^|[\\/])\.\.([\\/]|$)/.test(dossierVideos)) {
+    throw new Error(`Dossier vidéos avec ".." refusé : ${dossierVideos}`);
+  }
   const stVideos = lstatSync(dossierVideos, { throwIfNoEntry: false });
   if (!stVideos || stVideos.isSymbolicLink() || !stVideos.isDirectory()) {
     throw new Error(`Dossier vidéos invalide ou lien symbolique refusé : ${dossierVideos}`);
   }
-  const videosReel = realpathSync(dossierVideos);
+  const videosReel = realpathSync.native(dossierVideos);
   const rapportNormalise = verifieParentsSansLien(rapport);
   const relRapport = relative(videosReel, rapportNormalise);
   if (relRapport === '' || (!(relRapport === '..' || relRapport.startsWith(`..${sep}`)) && !isAbsolute(relRapport))) {
@@ -190,7 +193,7 @@ export async function pretriVisuelLot({
   if (stRapport && stRapport.nlink > 1) {
     throw new Error(`Fichier --rapport refusé : lien physique détecté (${rapportNormalise})`);
   }
-  const fichiers = readdirSync(dossierVideos).filter((n) => n.endsWith('.mp4')).sort();
+  const fichiers = readdirSync(videosReel).filter((n) => n.endsWith('.mp4')).sort();
   const items = [];
   let ok = 0;
   let aVerifier = 0;
@@ -198,7 +201,7 @@ export async function pretriVisuelLot({
 
   for (const nom of fichiers) {
     const cle = basename(nom, '.mp4');
-    const cheminVideo = join(dossierVideos, nom);
+    const cheminVideo = join(videosReel, nom);
     const stItem = lstatSync(cheminVideo, { throwIfNoEntry: false });
     if (!stItem || stItem.isSymbolicLink() || !stItem.isFile()) {
       items.push({ cle, verdict: 'erreur', anomalies: ['lien symbolique ou fichier non ordinaire refusé'] });

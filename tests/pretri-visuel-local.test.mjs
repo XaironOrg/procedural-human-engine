@@ -158,6 +158,25 @@ test('pretriVisuelLot : refuse ..clip.mp4, parent symlink et lien physique vers 
   }
 });
 
+test('pretriVisuelLot : refuse ".." dans --videos (après un lien symbolique)', async () => {
+  const dir = nouveauDossier();
+  const cible = join(dir, 'cible');
+  const sous = join(cible, 'sous');
+  mkdirSync(sous, { recursive: true });
+  const video = join(cible, 'clip.mp4');
+  writeFileSync(video, 'VIDEO_DOTDOT', 'utf8');
+  symlinkSync(sous, join(dir, 'lien'));
+  try {
+    await assert.rejects(
+      () => pretriVisuelLot({ dossierVideos: `${dir}/lien/..`, rapport: video }),
+      /\.\./
+    );
+    assert.equal(readFileSync(video, 'utf8'), 'VIDEO_DOTDOT');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('pretriVisuelLot : refuse les liens symboliques (dossier, rapport, mp4) et accepte JSON clôturé', async () => {
   const dir = nouveauDossier();
   const videosDir = join(dir, 'videos');
