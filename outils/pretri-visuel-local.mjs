@@ -2,15 +2,15 @@
 // Extrait 3 images clés (début, milieu, fin) par vidéo et produit un rapport JSON (ok / a_verifier / erreur).
 // Aucune URL Internet publique n'est acceptée (zéro dépense API, zéro fuite hors réseau privé).
 import { spawn } from 'node:child_process';
-import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { constants, existsSync, fstatSync, lstatSync, mkdirSync, mkdtempSync, openSync, closeSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { basename, join } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
 const HOTES_LOCAUX = new Set(['127.0.0.1', 'localhost', '::1', '[::1]', '10.77.0.1', '10.77.0.2']);
 
-/** Valide strictement qu'une URL VLM pointe vers le réseau local ou le tailnet privé. */
+/** Valide strictement qu'une URL VLM pointe vers loopback ou le câble direct privé (jamais de wildcard ts.net). */
 export function validerUrlLocale(urlBrute) {
   let u;
   try {
@@ -21,11 +21,45 @@ export function validerUrlLocale(urlBrute) {
   if (!['http:', 'https:'].includes(u.protocol)) {
     throw new Error(`Protocole URL VLM interdit (non local) : ${u.protocol}`);
   }
+  if (u.username || u.password) {
+    throw new Error('Identifiants interdits dans l’URL VLM.');
+  }
   const hote = u.hostname.toLowerCase();
-  if (!HOTES_LOCAUX.has(hote) && !hote.endsWith('.ts.net')) {
-    throw new Error(`URL VLM non locale interdite : ${hote} (seuls loopback, 10.77.0.x et *.ts.net sont autorisés)`);
+  if (!HOTES_LOCAUX.has(hote)) {
+    throw new Error(`URL VLM non locale interdite : ${hote} (seuls loopback et 10.77.0.1/10.77.0.2 sont autorisés)`);
   }
   return urlBrute;
+}
+
+/** Vérifie qu'aucun composant existant du dossier parent n'est un lien symbolique. */
+function verifieParentsSansLien(cheminFichier) {
+  const parent = dirname(resolve(cheminFichier));
+  let courant = parent;
+  while (true) {
+    const st = lstatSync(courant, { throwIfNoEntry: false });
+    if (st?.isSymbolicLink()) {
+      throw new Error(`Dossier parent de --rapport refusé : lien symbolique (${courant})`);
+    }
+    const suivant = dirname(courant);
+    if (suivant === courant) break;
+    courant = suivant;
+  }
+}
+
+/** Écrit le rapport JSON sans suivre de lien symbolique (O_NOFOLLOW + fstat). */
+function ecrireRapportSur(rapport, contenu) {
+  verifieParentsSansLien(rapport);
+  const flags = constants.O_WRONLY | constants.O_CREAT | constants.O_TRUNC | (constants.O_NOFOLLOW || 0);
+  const fd = openSync(rapport, flags, 0o644);
+  try {
+    const st = fstatSync(fd);
+    if (!st.isFile()) {
+      throw new Error(`Fichier --rapport non ordinaire refusé : ${rapport}`);
+    }
+    writeFileSync(fd, contenu, 'utf8');
+  } finally {
+    closeSync(fd);
+  }
 }
 
 function executerProgramme(cmd, args) {
@@ -126,6 +160,7 @@ export async function pretriVisuelLot({
   if (!stVideos || stVideos.isSymbolicLink() || !stVideos.isDirectory()) {
     throw new Error(`Dossier vidéos invalide ou lien symbolique refusé : ${dossierVideos}`);
   }
+  verifieParentsSansLien(rapport);
   const stRapport = lstatSync(rapport, { throwIfNoEntry: false });
   if (stRapport?.isSymbolicLink()) {
     throw new Error(`Fichier --rapport refusé : lien symbolique (${rapport})`);
@@ -169,7 +204,7 @@ export async function pretriVisuelLot({
     url_vlm: urlVlm,
     items,
   };
-  writeFileSync(rapport, `${JSON.stringify(bilan, null, 2)}\n`, 'utf8');
+  ecrireRapportSur(rapport, `${JSON.stringify(bilan, null, 2)}\n`);
   return bilan;
 }
 

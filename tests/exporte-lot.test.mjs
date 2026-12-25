@@ -475,3 +475,31 @@ test('exporteLot : exécute plusieurs ouvriers en parallèle sans doublon ni omi
   assert.deepEqual([...vus].sort(), ['exo-a', 'exo-b', 'exo-c', 'exo-d']);
   assert.deepEqual(readdirSync(tmpBase), []);
 });
+
+test('exporteLot : échec au démarrage du 2e Chromium n’exécute aucune fiche et ferme la 1re session', async () => {
+  const racine = neuf(), sortie = join(racine, 'clips');
+  mkdirSync(sortie);
+  let appelsOuvrir = 0;
+  let fermetures = 0;
+  let rendus = 0;
+  await assert.rejects(
+    () => exporteLot({
+      cles: ['exo-a', 'exo-b'],
+      fiches: FICHES_TEST,
+      sortie,
+      racine,
+      parallele: 2,
+      ouvrirSessionImpl: async () => {
+        appelsOuvrir++;
+        if (appelsOuvrir === 2) throw new Error('échec démarrage 2e Chromium');
+        return {
+          rendreSequence: async () => { rendus++; },
+          fermer: async () => { fermetures++; },
+        };
+      },
+    }),
+    /2e Chromium/
+  );
+  assert.equal(rendus, 0);
+  assert.equal(fermetures, 1);
+});

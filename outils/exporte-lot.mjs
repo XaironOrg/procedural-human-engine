@@ -522,7 +522,8 @@ export async function ouvreSession({ gpu, icd, navigateur, dist, racine = proces
 export async function exporteLot({
   cles, fiches, sortie, racine = process.cwd(), w = 1080, h = 1080, ips = 30, boucles = 1,
   gpu = 'vulkan', icd, navigateur, ffmpeg, dist = join(RACINE_PROJET, 'dist', 'index.html'),
-  ignorerExistants = false, parallele = 1, tmpBase = tmpdir(), rendreSequence, log = console.log,
+  ignorerExistants = false, parallele = 1, tmpBase = tmpdir(), rendreSequence,
+  ouvrirSessionImpl = ouvreSession, log = console.log,
 }) {
   if (!Number.isInteger(parallele) || parallele < 1 || parallele > 16) {
     throw new Error(`Paramètre parallele invalide : ${parallele} (entier entre 1 et 16 attendu).`);
@@ -545,6 +546,7 @@ export async function exporteLot({
 
   const nbOuvriers = Math.min(parallele, aFaire.length);
   const sessions = [];
+  const renderers = [];
   let ok = 0;
   let echecs = 0;
   let curseur = 0;
@@ -574,20 +576,31 @@ export async function exporteLot({
     }
   };
 
+  let erreurPrincipale = null;
   try {
-    const taches = [];
+    // 1. Ouvrir TOUTES les sessions avant de distribuer la moindre fiche (aucune fermeture pendant un rendu).
     for (let i = 0; i < nbOuvriers; i++) {
-      let renderer = rendreSequence;
-      if (!renderer) {
-        const session = await ouvreSession({ gpu, icd, navigateur, dist, racine, log, tmpBase });
+      if (rendreSequence) {
+        renderers.push(rendreSequence);
+      } else {
+        const session = await ouvrirSessionImpl({ gpu, icd, navigateur, dist, racine, log, tmpBase });
         sessions.push(session);
-        renderer = session.rendreSequence;
+        renderers.push(session.rendreSequence);
       }
-      taches.push(traiterAvec(renderer));
     }
-    await Promise.all(taches);
+    // 2. Attendre la terminaison complète de TOUS les ouvriers avant la fermeture des sessions.
+    const resultats = await Promise.allSettled(renderers.map((r) => traiterAvec(r)));
+    const rejet = resultats.find((r) => r.status === 'rejected');
+    if (rejet) throw rejet.reason;
+  } catch (err) {
+    erreurPrincipale = err;
+    throw err;
   } finally {
-    await Promise.allSettled(sessions.map((s) => s.fermer()));
+    const fermetures = await Promise.allSettled(sessions.map((s) => s.fermer()));
+    const echecFermeture = fermetures.find((r) => r.status === 'rejected');
+    if (echecFermeture && !erreurPrincipale) {
+      throw new Error(`Échec de fermeture de session Chromium : ${echecFermeture.reason?.message || String(echecFermeture.reason)}`);
+    }
   }
   log(`Bilan lot : ${ok} réussis, ${ignores} ignorés, ${echecs} échecs.`);
   return { ok, ignores, echecs };

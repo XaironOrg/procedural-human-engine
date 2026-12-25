@@ -10,22 +10,24 @@ function nouveauDossier() {
   return mkdtempSync(join(tmpdir(), 'phe-pretri-'));
 }
 
-test('validerUrlLocale : accepte uniquement loopback, câble direct et tailnet privé', () => {
+test('validerUrlLocale : accepte uniquement loopback et câble direct privé (refuse *.ts.net étranger)', () => {
   for (const ok of [
     'http://127.0.0.1:18040/v1/chat/completions',
     'http://localhost:8481/v1/chat/completions',
     'http://10.77.0.1:8481/v1/chat/completions',
-    'https://desktop-linux.taile0aeb9.ts.net:8481/v1/chat/completions',
+    'http://[::1]:18040/v1/chat/completions',
   ]) {
     assert.equal(validerUrlLocale(ok), ok);
   }
   for (const ko of [
+    'https://exemple.autre-tailnet.ts.net/v1/chat/completions',
     'https://api.openai.com/v1/chat/completions',
     'https://generativelanguage.googleapis.com/v1',
     'http://8.8.8.8:8000/v1',
+    'http://user:pass@127.0.0.1:18040/v1',
     'ftp://127.0.0.1/test',
   ]) {
-    assert.throws(() => validerUrlLocale(ko), /URL.*interdit|non locale/i);
+    assert.throws(() => validerUrlLocale(ko), /URL.*interdit|non locale|identifiants/i);
   }
 });
 
@@ -152,6 +154,22 @@ test('pretriVisuelLot : refuse les liens symboliques (dossier, rapport, mp4) et 
     } finally {
       serve.close();
     }
+    // Remplacement TOCTOU du rapport par un symlink pendant le traitement -> refusé via O_NOFOLLOW !
+    const cibleIntacte = join(dir, 'cible-intacte.json');
+    writeFileSync(cibleIntacte, 'INTACT', 'utf8');
+    const rapportToctou = join(dir, 'rapport-toctou.json');
+    await assert.rejects(
+      () => pretriVisuelLot({
+        dossierVideos: videosDir,
+        rapport: rapportToctou,
+        extracteur: async () => {
+          symlinkSync(cibleIntacte, rapportToctou);
+          return [];
+        },
+      }),
+      /ELOOP|lien symbolique/i
+    );
+    assert.equal(readFileSync(cibleIntacte, 'utf8'), 'INTACT');
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
