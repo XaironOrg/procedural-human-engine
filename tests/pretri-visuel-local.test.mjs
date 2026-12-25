@@ -97,6 +97,23 @@ test('extraireImagesCles : refuse un fichier inexistant', async () => {
   }
 });
 
+test('pretriVisuelLot : refuse un chemin rapport contenant ".." après un lien symbolique', async () => {
+  const dir = nouveauDossier();
+  const videosDir = join(dir, 'videos');
+  const ailleurs = join(dir, 'ailleurs', 'sous');
+  mkdirSync(videosDir, { recursive: true });
+  mkdirSync(ailleurs, { recursive: true });
+  symlinkSync(ailleurs, join(dir, 'lien'));
+  try {
+    await assert.rejects(
+      () => pretriVisuelLot({ dossierVideos: videosDir, rapport: `${dir}/lien/../rapport.json` }),
+      /\.\./
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('pretriVisuelLot : refuse les liens symboliques (dossier, rapport, mp4) et accepte JSON clôturé', async () => {
   const dir = nouveauDossier();
   const videosDir = join(dir, 'videos');

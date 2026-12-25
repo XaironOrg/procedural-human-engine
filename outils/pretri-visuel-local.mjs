@@ -31,9 +31,13 @@ export function validerUrlLocale(urlBrute) {
   return urlBrute;
 }
 
-/** Vérifie qu'aucun composant existant du dossier parent n'est un lien symbolique. */
-function verifieParentsSansLien(cheminFichier) {
-  const parent = dirname(resolve(cheminFichier));
+/** Vérifie qu'aucun composant existant (y compris avant résolution de '..') n'est un lien symbolique. */
+function verifieParentsSansLien(cheminBrut) {
+  if (/(^|[\\/])\.\.([\\/]|$)/.test(cheminBrut)) {
+    throw new Error(`Chemin --rapport avec ".." refusé : ${cheminBrut}`);
+  }
+  const cible = resolve(cheminBrut);
+  const parent = dirname(cible);
   let courant = parent;
   while (true) {
     const st = lstatSync(courant, { throwIfNoEntry: false });
@@ -44,17 +48,18 @@ function verifieParentsSansLien(cheminFichier) {
     if (suivant === courant) break;
     courant = suivant;
   }
+  return cible;
 }
 
-/** Écrit le rapport JSON sans suivre de lien symbolique (O_NOFOLLOW + fstat). */
+/** Écrit le rapport JSON sans suivre de lien symbolique (O_NOFOLLOW + fstat) sur le chemin normalisé vérifié. */
 function ecrireRapportSur(rapport, contenu) {
-  verifieParentsSansLien(rapport);
+  const cible = verifieParentsSansLien(rapport);
   const flags = constants.O_WRONLY | constants.O_CREAT | constants.O_TRUNC | (constants.O_NOFOLLOW || 0);
-  const fd = openSync(rapport, flags, 0o644);
+  const fd = openSync(cible, flags, 0o644);
   try {
     const st = fstatSync(fd);
     if (!st.isFile()) {
-      throw new Error(`Fichier --rapport non ordinaire refusé : ${rapport}`);
+      throw new Error(`Fichier --rapport non ordinaire refusé : ${cible}`);
     }
     writeFileSync(fd, contenu, 'utf8');
   } finally {
@@ -160,10 +165,10 @@ export async function pretriVisuelLot({
   if (!stVideos || stVideos.isSymbolicLink() || !stVideos.isDirectory()) {
     throw new Error(`Dossier vidéos invalide ou lien symbolique refusé : ${dossierVideos}`);
   }
-  verifieParentsSansLien(rapport);
-  const stRapport = lstatSync(rapport, { throwIfNoEntry: false });
+  const rapportNormalise = verifieParentsSansLien(rapport);
+  const stRapport = lstatSync(rapportNormalise, { throwIfNoEntry: false });
   if (stRapport?.isSymbolicLink()) {
-    throw new Error(`Fichier --rapport refusé : lien symbolique (${rapport})`);
+    throw new Error(`Fichier --rapport refusé : lien symbolique (${rapportNormalise})`);
   }
   const fichiers = readdirSync(dossierVideos).filter((n) => n.endsWith('.mp4')).sort();
   const items = [];
@@ -204,7 +209,7 @@ export async function pretriVisuelLot({
     url_vlm: urlVlm,
     items,
   };
-  ecrireRapportSur(rapport, `${JSON.stringify(bilan, null, 2)}\n`);
+  ecrireRapportSur(rapportNormalise, `${JSON.stringify(bilan, null, 2)}\n`);
   return bilan;
 }
 
