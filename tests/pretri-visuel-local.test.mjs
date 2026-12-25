@@ -191,8 +191,22 @@ test('pretriVisuelLot : refuse les liens symboliques (dossier, rapport, mp4) et 
   symlinkSync(videosDir, dossierLien);
 
   try {
+    const sousReel = join(videosDir, 'sous');
+    mkdirSync(sousReel);
     await assert.rejects(
       () => pretriVisuelLot({ dossierVideos: dossierLien, rapport: join(dir, 'r1.json') }),
+      /lien symbolique/i
+    );
+    await assert.rejects(
+      () => pretriVisuelLot({ dossierVideos: `${dossierLien}/`, rapport: join(dir, 'r1.json') }),
+      /lien symbolique/i
+    );
+    await assert.rejects(
+      () => pretriVisuelLot({ dossierVideos: `${dossierLien}/.`, rapport: join(dir, 'r1.json') }),
+      /lien symbolique/i
+    );
+    await assert.rejects(
+      () => pretriVisuelLot({ dossierVideos: `${dossierLien}/sous`, rapport: join(dir, 'r1.json') }),
       /lien symbolique/i
     );
     await assert.rejects(

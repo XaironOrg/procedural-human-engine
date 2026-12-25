@@ -176,11 +176,22 @@ export async function pretriVisuelLot({
   if (/(^|[\\/])\.\.([\\/]|$)/.test(dossierVideos)) {
     throw new Error(`Dossier vidéos avec ".." refusé : ${dossierVideos}`);
   }
-  const stVideos = lstatSync(dossierVideos, { throwIfNoEntry: false });
+  const dossierVideosNormalise = resolve(dossierVideos);
+  const stVideos = lstatSync(dossierVideosNormalise, { throwIfNoEntry: false });
   if (!stVideos || stVideos.isSymbolicLink() || !stVideos.isDirectory()) {
     throw new Error(`Dossier vidéos invalide ou lien symbolique refusé : ${dossierVideos}`);
   }
-  const videosReel = realpathSync.native(dossierVideos);
+  let courantVideos = dirname(dossierVideosNormalise);
+  while (true) {
+    const stAncetre = lstatSync(courantVideos, { throwIfNoEntry: false });
+    if (stAncetre?.isSymbolicLink()) {
+      throw new Error(`Dossier vidéos invalide ou lien symbolique refusé : ${dossierVideos}`);
+    }
+    const suivant = dirname(courantVideos);
+    if (suivant === courantVideos) break;
+    courantVideos = suivant;
+  }
+  const videosReel = realpathSync.native(dossierVideosNormalise);
   const rapportNormalise = verifieParentsSansLien(rapport);
   const relRapport = relative(videosReel, rapportNormalise);
   if (relRapport === '' || (!(relRapport === '..' || relRapport.startsWith(`..${sep}`)) && !isAbsolute(relRapport))) {
