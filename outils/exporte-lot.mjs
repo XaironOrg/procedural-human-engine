@@ -25,6 +25,7 @@ Réglages :
   --ffmpeg <programme> (ffmpeg)
   --dist <index.html> (dist/index.html, confiné à la racine projet ou courante)
   --ignorer-existants (saute les fichiers .mp4 ordinaires déjà présents)
+  --parallele <n> (nombre d'ouvriers Chromium parallèles, entier 1..16, défaut 1)
 Sans nom de fiche, exporte toutes les fiches du dossier exercices/.`;
 
 const ICD_NVIDIA = '/usr/share/vulkan/icd.d/nvidia_icd.json';
@@ -243,8 +244,16 @@ export function demande(argv, { racine = process.cwd(), fichesDisponibles = char
       ffmpeg: { type: 'string' },
       dist: { type: 'string' },
       'ignorer-existants': { type: 'boolean', default: false },
+      parallele: { type: 'string', default: '1' },
     },
   });
+  if (!/^\d+$/.test(v.parallele)) {
+    throw new Error(`Option --parallele invalide : ${v.parallele} (entier entre 1 et 16 attendu).`);
+  }
+  const parallele = Number(v.parallele);
+  if (!Number.isInteger(parallele) || parallele < 1 || parallele > 16) {
+    throw new Error(`Option --parallele hors plage : ${v.parallele} (entier entre 1 et 16 attendu).`);
+  }
   if (!v.sortie) throw new Error('Option --sortie obligatoire.');
   if (!/^\d+x\d+$/.test(v.format)) {
     throw new Error('Format refusé : largeur x hauteur attendues, par exemple 1080x1080.');
@@ -294,6 +303,7 @@ export function demande(argv, { racine = process.cwd(), fichesDisponibles = char
     ffmpeg: v.ffmpeg,
     dist,
     ignorerExistants: Boolean(v['ignorer-existants']),
+    parallele,
     cles,
     fiches: fichesDisponibles,
   };
@@ -512,8 +522,12 @@ export async function ouvreSession({ gpu, icd, navigateur, dist, racine = proces
 export async function exporteLot({
   cles, fiches, sortie, racine = process.cwd(), w = 1080, h = 1080, ips = 30, boucles = 1,
   gpu = 'vulkan', icd, navigateur, ffmpeg, dist = join(RACINE_PROJET, 'dist', 'index.html'),
-  ignorerExistants = false, tmpBase = tmpdir(), rendreSequence, log = console.log,
+  ignorerExistants = false, parallele = 1, tmpBase = tmpdir(), rendreSequence,
+  ouvrirSessionImpl = ouvreSession, log = console.log,
 }) {
+  if (!Number.isInteger(parallele) || parallele < 1 || parallele > 16) {
+    throw new Error(`Paramètre parallele invalide : ${parallele} (entier entre 1 et 16 attendu).`);
+  }
   const dossierSortie = prepareDossierSortie(sortie, racine);
   const aFaire = [];
   let ignores = 0;
@@ -530,17 +544,17 @@ export async function exporteLot({
   }
   if (!aFaire.length) return { ok: 0, ignores, echecs: 0 };
 
-  let session = null;
-  let renderer = rendreSequence;
+  const nbOuvriers = Math.min(parallele, aFaire.length);
+  const sessions = [];
+  const renderers = [];
   let ok = 0;
   let echecs = 0;
+  let curseur = 0;
 
-  try {
-    if (!renderer) {
-      session = await ouvreSession({ gpu, icd, navigateur, dist, racine, log, tmpBase });
-      renderer = session.rendreSequence;
-    }
-    for (const cle of aFaire) {
+  const traiterAvec = async (renderer) => {
+    while (curseur < aFaire.length) {
+      const idx = curseur++;
+      const cle = aFaire[idx];
       const fiche = fiches[cle];
       const mp4Cible = join(dossierSortie, `${cle}.mp4`);
       const t0 = Date.now();
@@ -560,8 +574,33 @@ export async function exporteLot({
         rmSync(dossierPng, { recursive: true, force: true });
       }
     }
+  };
+
+  let erreurPrincipale = null;
+  try {
+    // 1. Ouvrir TOUTES les sessions avant de distribuer la moindre fiche (aucune fermeture pendant un rendu).
+    for (let i = 0; i < nbOuvriers; i++) {
+      if (rendreSequence) {
+        renderers.push(rendreSequence);
+      } else {
+        const session = await ouvrirSessionImpl({ gpu, icd, navigateur, dist, racine, log, tmpBase });
+        sessions.push(session);
+        renderers.push(session.rendreSequence);
+      }
+    }
+    // 2. Attendre la terminaison complète de TOUS les ouvriers avant la fermeture des sessions.
+    const resultats = await Promise.allSettled(renderers.map((r) => traiterAvec(r)));
+    const rejet = resultats.find((r) => r.status === 'rejected');
+    if (rejet) throw rejet.reason;
+  } catch (err) {
+    erreurPrincipale = err;
+    throw err;
   } finally {
-    await session?.fermer();
+    const fermetures = await Promise.allSettled(sessions.map((s) => s.fermer()));
+    const echecFermeture = fermetures.find((r) => r.status === 'rejected');
+    if (echecFermeture && !erreurPrincipale) {
+      throw new Error(`Échec de fermeture de session Chromium : ${echecFermeture.reason?.message || String(echecFermeture.reason)}`);
+    }
   }
   log(`Bilan lot : ${ok} réussis, ${ignores} ignorés, ${echecs} échecs.`);
   return { ok, ignores, echecs };

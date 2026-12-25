@@ -415,3 +415,91 @@ test('CLI : codes retour 0 (lot déjà présent ignoré), 1 (dist absent) et 2 (
   const r1 = spawnSync(process.execPath, [CLI, '--sortie', 'clips', '--navigateur', join(cwd1, 'nav-absent'), 'developpe-couche-barre'], { encoding: 'utf8', cwd: cwd1 });
   assert.equal(r1.status, 1);
 });
+
+test('demande : validation stricte de --parallele (1..16, défaut 1)', () => {
+  const rDef = demande(['--sortie', 'clips', 'exo-a'], { racine: neuf(), fichesDisponibles: FICHES_TEST });
+  assert.equal(rDef.parallele, 1);
+  const r4 = demande(['--sortie', 'clips', '--parallele', '4', 'exo-a'], { racine: neuf(), fichesDisponibles: FICHES_TEST });
+  assert.equal(r4.parallele, 4);
+  for (const mauvais of ['0', '-2', '17', 'abc', '2.5']) {
+    assert.throws(
+      () => demande(['--sortie', 'clips', '--parallele', mauvais, 'exo-a'], { racine: neuf(), fichesDisponibles: FICHES_TEST }),
+      /--parallele/i
+    );
+  }
+});
+
+test('exporteLot : exécute plusieurs ouvriers en parallèle sans doublon ni omission et nettoie tout', async () => {
+  const racine = neuf(), sortie = join(racine, 'clips'), tmpBase = join(racine, 'tmp');
+  mkdirSync(sortie);
+  mkdirSync(tmpBase);
+  const fiches = {
+    ...FICHES_TEST,
+    'exo-c': { cle: 'exo-c', tempo: { depart: 0, aller: 0.1, arrivee: 0, retour: 0.1 } },
+    'exo-d': { cle: 'exo-d', tempo: { depart: 0, aller: 0.1, arrivee: 0, retour: 0.1 } },
+  };
+  const ffmpeg = fauxFfmpeg(racine, { w: 1080, h: 1080, ips: 30, images: 6 });
+  let actifs = 0;
+  let picActifs = 0;
+  const vus = [];
+  const res = await exporteLot({
+    cles: ['exo-a', 'exo-b', 'exo-c', 'exo-d'],
+    fiches,
+    sortie,
+    racine,
+    w: 1080,
+    h: 1080,
+    ips: 30,
+    boucles: 1,
+    gpu: 'vulkan',
+    parallele: 2,
+    ffmpeg,
+    tmpBase,
+    rendreSequence: async (fiche, dossierPng) => {
+      actifs++;
+      picActifs = Math.max(picActifs, actifs);
+      vus.push(fiche.cle);
+      try {
+        await new Promise((r) => setTimeout(r, 40));
+        CYCLE.forEach((v, i) => writeFileSync(join(dossierPng, nomImage(i)), uni(v)));
+        return { images: CYCLE.length, duree: 0.2 };
+      } finally {
+        actifs--;
+      }
+    },
+  });
+  assert.equal(res.ok, 4);
+  assert.equal(res.ignores, 0);
+  assert.equal(res.echecs, 0);
+  assert.equal(picActifs, 2);
+  assert.deepEqual([...vus].sort(), ['exo-a', 'exo-b', 'exo-c', 'exo-d']);
+  assert.deepEqual(readdirSync(tmpBase), []);
+});
+
+test('exporteLot : échec au démarrage du 2e Chromium n’exécute aucune fiche et ferme la 1re session', async () => {
+  const racine = neuf(), sortie = join(racine, 'clips');
+  mkdirSync(sortie);
+  let appelsOuvrir = 0;
+  let fermetures = 0;
+  let rendus = 0;
+  await assert.rejects(
+    () => exporteLot({
+      cles: ['exo-a', 'exo-b'],
+      fiches: FICHES_TEST,
+      sortie,
+      racine,
+      parallele: 2,
+      ouvrirSessionImpl: async () => {
+        appelsOuvrir++;
+        if (appelsOuvrir === 2) throw new Error('échec démarrage 2e Chromium');
+        return {
+          rendreSequence: async () => { rendus++; },
+          fermer: async () => { fermetures++; },
+        };
+      },
+    }),
+    /2e Chromium/
+  );
+  assert.equal(rendus, 0);
+  assert.equal(fermetures, 1);
+});
