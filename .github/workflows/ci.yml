@@ -60,11 +60,11 @@ jobs:
           node-version-file: .node-version
           package-manager-cache: false # aucun cache partagé entre exécutions
 
-      - name: Cache des binaires CI
+      - name: Cache des archives d'outils CI
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
-          path: ${{ runner.temp }}/outils
-          key: phe-outils-${{ env.ACTIONLINT_VERSION }}-${{ env.ZIZMOR_VERSION }}-${{ env.GITLEAKS_VERSION }}
+          path: ${{ runner.temp }}/outils-archives
+          key: phe-outils-${{ env.ACTIONLINT_SHA256 }}-${{ env.ZIZMOR_SHA256 }}-${{ env.GITLEAKS_SHA256 }}
 
       - name: Version de Node (.node-version)
         run: |
@@ -83,27 +83,32 @@ jobs:
           logs="$(mktemp -d)"
           trap 'rm -rf "$logs"' EXIT
 
-          # Téléchargement des binaires absents du cache en parallèle
-          pids_dl=()
-          if [ ! -x "$RUNNER_TEMP/outils/actionlint" ]; then
-            ci/binaire.sh \
-              "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz" \
-              "$ACTIONLINT_SHA256" actionlint "$RUNNER_TEMP/outils" &
-            pids_dl+=($!)
-          fi
-          if [ ! -x "$RUNNER_TEMP/outils/zizmor" ]; then
-            ci/binaire.sh \
-              "https://github.com/zizmorcore/zizmor/releases/download/v${ZIZMOR_VERSION}/zizmor-x86_64-unknown-linux-gnu.tar.gz" \
-              "$ZIZMOR_SHA256" zizmor "$RUNNER_TEMP/outils" &
-            pids_dl+=($!)
-          fi
-          if [ ! -x "$RUNNER_TEMP/outils/gitleaks" ]; then
-            ci/binaire.sh \
-              "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" \
-              "$GITLEAKS_SHA256" gitleaks "$RUNNER_TEMP/outils" &
-            pids_dl+=($!)
-          fi
-          for p in "${pids_dl[@]}"; do wait "$p"; done
+          # Préparation des archives en parallèle avec vérification SHA-256 systématique avant extraction
+          mkdir -p "$RUNNER_TEMP/outils-archives" "$RUNNER_TEMP/outils"
+          preparer_binaire() {
+            local nom="$1" url="$2" sha="$3" membre="$4"
+            local archive="$RUNNER_TEMP/outils-archives/${nom}-${sha}.tar.gz"
+            if [ ! -f "$archive" ] || ! printf '%s  %s\n' "$sha" "$archive" | sha256sum --check --strict --quiet - 2>/dev/null; then
+              local tmp
+              tmp="$(mktemp "$RUNNER_TEMP/${nom}.XXXXXX")"
+              curl --fail --silent --show-error --location --retry 3 --output "$tmp" "$url"
+              printf '%s  %s\n' "$sha" "$tmp" | sha256sum --check --strict --quiet -
+              mv -f "$tmp" "$archive"
+            fi
+            printf '%s  %s\n' "$sha" "$archive" | sha256sum --check --strict --quiet -
+            tar --extract --gzip --file "$archive" --directory "$RUNNER_TEMP/outils" "$membre"
+          }
+
+          preparer_binaire actionlint \
+            "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz" \
+            "$ACTIONLINT_SHA256" actionlint & p_dl_act=$!
+          preparer_binaire zizmor \
+            "https://github.com/zizmorcore/zizmor/releases/download/v${ZIZMOR_VERSION}/zizmor-x86_64-unknown-linux-gnu.tar.gz" \
+            "$ZIZMOR_SHA256" zizmor & p_dl_ziz=$!
+          preparer_binaire gitleaks \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" \
+            "$GITLEAKS_SHA256" gitleaks & p_dl_git=$!
+          for p in "$p_dl_act" "$p_dl_ziz" "$p_dl_git"; do wait "$p"; done
 
           verifier_espaces() {
             if git grep -nIE '[[:blank:]]+$'; then
