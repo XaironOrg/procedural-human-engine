@@ -1,6 +1,5 @@
 # CI de procedural-human-engine, sur le standard de XaironOrg/usine-essai (docs/standard-cicd.md).
-# Un seul job, `controles` : les étapes tournent en séquence, de la moins chère à la plus chère, et le job s'arrête
-# au premier échec. Sans `needs` ni `if`, rien ne peut être sauté.
+# Un seul job, `controles` : sans `needs` ni `if`, rien ne peut être sauté.
 name: ci
 
 on:
@@ -44,7 +43,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 0 # gitleaks lit les commits de la PR
+          fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 0 }}
 
       - name: Déclencheur manuel limité à main
         # Un lancement manuel sur la branche d'une PR donnerait un `controles` vert sans lire ses commits.
@@ -59,7 +58,13 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
-          package-manager-cache: false # aucun cache partagé entre exécutions
+          package-manager-cache: false
+
+      - name: Cache des binaires CI
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ${{ runner.temp }}/outils
+          key: phe-outils-${{ env.ACTIONLINT_VERSION }}-${{ env.ZIZMOR_VERSION }}-${{ env.GITLEAKS_VERSION }}
 
       - name: Version de Node (.node-version)
         run: |
@@ -70,50 +75,74 @@ jobs:
             exit 1
           fi
 
-      - name: Espaces (blancs en fin de ligne)
-        run: |
-          if git grep -nIE '[[:blank:]]+$'; then
-            echo "::error::blancs en fin de ligne"
-            exit 1
-          fi
-
-      - name: actionlint
-        run: |
-          ci/binaire.sh \
-            "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz" \
-            "$ACTIONLINT_SHA256" actionlint "$RUNNER_TEMP/outils"
-          "$RUNNER_TEMP/outils/actionlint"
-
-      - name: zizmor
-        run: |
-          ci/binaire.sh \
-            "https://github.com/zizmorcore/zizmor/releases/download/v${ZIZMOR_VERSION}/zizmor-x86_64-unknown-linux-gnu.tar.gz" \
-            "$ZIZMOR_SHA256" zizmor "$RUNNER_TEMP/outils"
-          "$RUNNER_TEMP/outils/zizmor" --offline --persona pedantic --min-severity medium --format github .
-
-      - name: gitleaks
+      - name: Contrôles statiques, garde des tests et npm ci (en parallèle)
         env:
           EVENEMENT: ${{ github.event_name }}
           AVANT: ${{ github.event.before }}
         run: |
-          ci/binaire.sh \
-            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" \
-            "$GITLEAKS_SHA256" gitleaks "$RUNNER_TEMP/outils"
-          "$RUNNER_TEMP/outils/gitleaks" dir . --redact --no-banner --exit-code 1
-          # Sur une PR, HEAD est le commit de fusion : HEAD^1..HEAD couvre tous les commits de la branche.
-          # Sur un push, AVANT..HEAD couvre les commits poussés (tout l'historique si AVANT est inconnu).
-          if [ "$EVENEMENT" = pull_request ]; then
-            "$RUNNER_TEMP/outils/gitleaks" git . --log-opts="HEAD^1..HEAD" --redact --no-banner --exit-code 1
-          elif [ "$EVENEMENT" = push ]; then
-            if git cat-file -e "$AVANT^{commit}" 2>/dev/null; then plage="$AVANT..HEAD"; else plage=HEAD; fi
-            "$RUNNER_TEMP/outils/gitleaks" git . --log-opts="$plage" --redact --no-banner --exit-code 1
+          logs="$(mktemp -d)"
+          trap 'rm -rf "$logs"' EXIT
+
+          # Téléchargement des binaires absents du cache en parallèle
+          pids_dl=()
+          if [ ! -x "$RUNNER_TEMP/outils/actionlint" ]; then
+            ci/binaire.sh \
+              "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz" \
+              "$ACTIONLINT_SHA256" actionlint "$RUNNER_TEMP/outils" &
+            pids_dl+=($!)
           fi
+          if [ ! -x "$RUNNER_TEMP/outils/zizmor" ]; then
+            ci/binaire.sh \
+              "https://github.com/zizmorcore/zizmor/releases/download/v${ZIZMOR_VERSION}/zizmor-x86_64-unknown-linux-gnu.tar.gz" \
+              "$ZIZMOR_SHA256" zizmor "$RUNNER_TEMP/outils" &
+            pids_dl+=($!)
+          fi
+          if [ ! -x "$RUNNER_TEMP/outils/gitleaks" ]; then
+            ci/binaire.sh \
+              "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" \
+              "$GITLEAKS_SHA256" gitleaks "$RUNNER_TEMP/outils" &
+            pids_dl+=($!)
+          fi
+          for p in "${pids_dl[@]}"; do wait "$p"; done
 
-      - name: Tests de la garde des tests
-        run: node --test 'ci/tests/*.test.mjs'
+          verifier_espaces() {
+            if git grep -nIE '[[:blank:]]+$'; then
+              echo "::error::blancs en fin de ligne"
+              return 1
+            fi
+          }
 
-      - name: npm ci
-        run: npm ci --ignore-scripts
+          verifier_gitleaks() {
+            "$RUNNER_TEMP/outils/gitleaks" dir . --redact --no-banner --exit-code 1
+            if [ "$EVENEMENT" = pull_request ]; then
+              "$RUNNER_TEMP/outils/gitleaks" git . --log-opts="HEAD^1..HEAD" --redact --no-banner --exit-code 1
+            elif [ "$EVENEMENT" = push ]; then
+              if [ -n "$AVANT" ] && git cat-file -e "$AVANT^{commit}" 2>/dev/null; then plage="$AVANT..HEAD"; else plage=HEAD; fi
+              "$RUNNER_TEMP/outils/gitleaks" git . --log-opts="$plage" --redact --no-banner --exit-code 1
+            fi
+          }
+
+          verifier_espaces >"$logs/espaces.log" 2>&1 & p_esp=$!
+          "$RUNNER_TEMP/outils/actionlint" >"$logs/actionlint.log" 2>&1 & p_act=$!
+          "$RUNNER_TEMP/outils/zizmor" --offline --persona pedantic --min-severity medium --format github . >"$logs/zizmor.log" 2>&1 & p_ziz=$!
+          verifier_gitleaks >"$logs/gitleaks.log" 2>&1 & p_git=$!
+          node --test 'ci/tests/*.test.mjs' >"$logs/garde.log" 2>&1 & p_gar=$!
+          npm ci --ignore-scripts >"$logs/npmci.log" 2>&1 & p_npm=$!
+
+          echec=0
+          for nom_pid in "espaces:$p_esp" "actionlint:$p_act" "zizmor:$p_ziz" "gitleaks:$p_git" "garde:$p_gar" "npmci:$p_npm"; do
+            nom="${nom_pid%%:*}"
+            pid="${nom_pid##*:}"
+            if ! wait "$pid"; then
+              echo "::error::échec $nom"
+              cat "$logs/$nom.log"
+              echec=1
+            else
+              echo "ok $nom"
+              cat "$logs/$nom.log"
+            fi
+          done
+          exit "$echec"
 
       - name: npm test
         run: npm test 2>&1 | tee "$RUNNER_TEMP/tests.txt" # pipefail : un échec de npm test arrête le job
